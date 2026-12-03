@@ -14,7 +14,7 @@ const C={navy:'#0b2545',navy2:'#13315c',gold:'#c9a227',mf:'#c8102e',fb:'#1877f2'
 Chart.defaults.font.family='Inter, system-ui, sans-serif';Chart.defaults.font.size=11.5;Chart.defaults.color='#4b5b70';
 Chart.defaults.plugins.legend.labels.boxWidth=10;Chart.defaults.plugins.legend.labels.usePointStyle=true;Chart.defaults.maintainAspectRatio=false;
 const charts={};
-function mk(id,cfg){ if(charts[id]) charts[id].destroy(); charts[id]=new Chart($(id),cfg); return charts[id]; }
+function mk(id,cfg){ const sc=cfg.options&&cfg.options.scales; if(sc&&sc.y1&&!sc.y) sc.y={position:'left'}; if(sc&&sc.y1) sc.y1.position='right'; if(charts[id]) charts[id].destroy(); charts[id]=new Chart($(id),cfg); return charts[id]; }
 const kpi=(label,val,sub,color)=>`<div class="kpi" style="--c:${color||C.navy2}"><small>${label}</small><b class="num">${val}</b><span>${sub||''}</span></div>`;
 $('corte').textContent=D.meta_updated;
 
