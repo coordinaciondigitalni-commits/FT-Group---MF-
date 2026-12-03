@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FT Group · Mundo Flete · Dashboard de desempeño digital 2026</title>
+<meta name="description" content="Desempeño orgánico y pagado de FT Group y Mundo Flete en Facebook, Instagram, LinkedIn, Meta Ads y GA4. 2026.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--ink:#0d1b2e;--ink2:#1d3352;--muted:#5b6b80;--line:#e3e8ef;--bg:#f4f6f9;--panel:#fff;
+--navy:#0b2545;--navy2:#13315c;--gold:#c9a227;--gold-l:#f1e3b0;--ft:#13315c;--mf:#c8102e;--mf2:#1f6fb2;
+--fb:#1877f2;--ig:#d62976;--li:#0a66c2;--ga:#f9ab00;--ok:#1e8e5a;--warn:#c2410c;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:var(--navy2)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+nav.top{position:sticky;top:0;z-index:30;background:rgba(11,37,69,.97);backdrop-filter:blur(8px);border-bottom:3px solid var(--gold)}
+nav.top .wrap{display:flex;gap:4px;align-items:center;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none}
+nav.top .brand{color:#fff;font-weight:800;margin-right:12px;white-space:nowrap;font-size:13px;letter-spacing:.02em}
+nav.top .brand b{color:var(--gold)}
+nav.top a{color:rgba(255,255,255,.82);text-decoration:none;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;white-space:nowrap}
+nav.top a:hover,nav.top a.on{background:var(--gold);color:#1b1400}
+header.hero{margin-top:18px;border-radius:22px;overflow:hidden;position:relative;color:#fff;
+background:radial-gradient(800px 420px at 90% 0%,rgba(201,162,39,.30),transparent 60%),linear-gradient(125deg,#0b2545 0%,#13315c 55%,#1d3f73 100%);box-shadow:0 18px 40px rgba(11,37,69,.25)}
+header.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--gold),#f1e3b0,var(--mf),var(--li),var(--gold))}
+.hero-in{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;padding:34px 36px 40px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4vw,48px);line-height:1.05;margin:10px 0 14px}
+.hero p.lead{font-size:15px;color:rgba(255,255,255,.88);max-width:62ch;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+.tag.g{background:var(--gold);color:#1b1400;border-color:var(--gold)}
+.hero-side{display:grid;gap:10px;align-content:center}
+.hstat{display:grid;grid-template-columns:1fr auto;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-left:5px solid var(--c,var(--gold));border-radius:14px;padding:12px 16px}
+.hstat small{display:block;color:rgba(255,255,255,.7);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.hstat span{font-size:13px;color:rgba(255,255,255,.88)}
+.hstat b{font-size:26px;font-weight:800}
+section.sec{margin-top:34px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.sec-h h2{font-family:"Playfair Display",Georgia,serif;font-size:30px;margin:0;color:var(--navy)}
+.sec-h .k{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px}
+.sec-h p{margin:4px 0 0;color:var(--muted);max-width:80ch}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;box-shadow:0 1px 2px rgba(13,27,46,.04)}
+.card h3{margin:0 0 4px;font-size:15px;color:var(--navy)}.card .sub{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--navy))}
+.kpi small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font-size:26px;font-weight:800;margin-top:4px;color:var(--ink)}
+.kpi span{font-size:12px;color:var(--muted)}
+.delta.up{color:var(--ok);font-weight:700}.delta.dn{color:var(--warn);font-weight:700}
+.chart{position:relative;height:280px}.chart.s{height:220px}.chart.l{height:340px}
+.ins{background:linear-gradient(180deg,#fffaf0,#fff);border:1px solid #f0e2b6;border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px}
+.ins h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#7a5d00}
+.ins p,.ins li{margin:0 0 6px;font-size:13.5px}.ins ul{margin:0;padding-left:18px}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;border-top:3px solid var(--navy2)}
+.q .t{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy2);margin-bottom:6px}
+.q p{margin:0;font-size:13.3px}
+.seg{display:inline-flex;background:#e9edf3;border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;font:600 12.5px Inter,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;color:var(--ink2)}
+.seg button.on{background:var(--navy);color:#fff}
+.seg.mf button.on{background:var(--mf)}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}
+table.t th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid var(--line);padding:8px 8px;position:sticky;top:0;background:#fff}
+table.t td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t tr:hover td{background:#f8fafc}
+.tw{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef2f7;color:var(--ink2);white-space:nowrap}
+.pill.fb{background:#e7f0fe;color:var(--fb)}.pill.ig{background:#fbe6f0;color:var(--ig)}.pill.li{background:#e6f0fa;color:var(--li)}
+.pill.best{background:var(--gold);color:#1b1400}
+.bar{height:8px;border-radius:999px;background:#eef2f7;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--navy2)}
+.copy{max-width:520px;color:var(--ink2)}
+.funnel{display:grid;grid-template-columns:150px 1fr 60px;gap:6px 10px;align-items:center;font-size:12.5px}
+.funnel .f{height:16px;border-radius:4px;background:linear-gradient(90deg,var(--navy2),#4a6fa5)}
+.brandbar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--muted)}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.plan .card{border-top:4px solid var(--c)}
+.plan ol{margin:6px 0 0;padding-left:18px}.plan li{margin-bottom:8px;font-size:13.5px}
+footer{margin:40px 0 30px;color:var(--muted);font-size:12px}
+.conf{background:#0b2545;color:#cfd8e6;border-radius:12px;padding:12px 16px;margin-top:12px;font-size:12px}
+@media(max-width:1000px){.hero-in,.g2,.g3,.g4,.g5,.qa,.plan{grid-template-columns:1fr}.g4.keep,.g5.keep{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+ <span class="brand">FT GROUP <b>·</b> MUNDO FLETE</span>
+ <a href="#resumen">Resumen</a><a href="#organico">Orgánico FB · IG</a><a href="#preguntas">Respuestas clave</a><a href="#linkedin">LinkedIn orgánico</a>
+ <a href="#meta">Pauta Meta</a><a href="#liads">Pauta LinkedIn</a><a href="#ga4">GA4</a><a href="#plan">Próximo mes</a><a href="#notas">Notas</a>
+</div></nav>
+<div class="wrap">
+<header class="hero" id="top"><div class="hero-in">
+ <div>
+  <div class="eyebrow">Inteligencia de marca · Desempeño digital 2026</div>
+  <h1>De la visibilidad a la conversación de negocio</h1>
+  <p class="lead">Lectura integrada de <b>FT Group</b> y <b>Mundo Flete</b>: comunidad orgánica en Facebook, Instagram y LinkedIn, inversión en Meta Ads y LinkedIn Ads, y su efecto en el sitio web medido con GA4. El objetivo es aprender qué contenido construye confianza B2B y qué inversión se convierte en oportunidades comerciales.</p>
+  <div class="tags"><span class="tag g">Ene – Nov 2026</span><span class="tag">Dic 1–2 parcial</span><span class="tag">Facebook</span><span class="tag">Instagram</span><span class="tag">LinkedIn</span><span class="tag">Meta Ads</span><span class="tag">LinkedIn Ads</span><span class="tag">GA4</span></div>
+ </div>
+ <div class="hero-side" id="heroStats"></div>
+</div></header>
+
+<!-- RESUMEN -->
+<section class="sec" id="resumen">
+ <div class="sec-h"><div><span class="k">01 · Resumen ejecutivo</span><h2>Lo que nos dice el año</h2>
+ <p>Indicadores acumulados 2026 y los cinco aprendizajes que deben orientar las decisiones de contenido e inversión.</p></div></div>
+ <div class="grid g4 keep" id="kpis"></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Embudo de captación FT Group</h3><p class="sub">Inversión pagada (Meta + LinkedIn) frente a leads registrados en el sitio (GA4, evento generate_lead).</p><div class="chart"><canvas id="cFunnel"></canvas></div></div>
+  <div class="ins"><h4>Hallazgos estratégicos</h4><ul id="hallazgos">
+   <li><b>La captación despegó cuando la pauta pasó a conversión.</b> Octubre y noviembre concentran 144 de los 181 leads del año en GA4 (80%). En Meta, el costo por cliente potencial bajó de $569.84 en junio a $23.50 en octubre y $26.92 en noviembre.</li>
+   <li><b>El rostro del liderazgo convierte.</b> El video de Laura (PPV_AD2_EOS_CRECIMIENTO_LAURA_V1) generó los 26 leads de noviembre en Meta, a $17.17 cada uno, y fue también el anuncio con mejor CTR en LinkedIn (2.37% frente a 1.32% de la versión de Jesse).</li>
+   <li><b>El alcance de FT depende de la pauta.</b> En Facebook, el 98.9% de las visualizaciones de FT del año vino de anuncios. Instagram tiene una base orgánica más sana (23%). La comunidad orgánica es la tarea pendiente.</li>
+   <li><b>Mundo Flete tiene una comunidad más genuina.</b> El 79% de sus visualizaciones en Facebook son orgánicas y su tasa de interacción en Instagram promedia 11.7%. En LinkedIn, sus publicaciones de cultura, liderazgo y eventos tienen tasas de interacción medianas de 26% a 42%, y las de servicio aduanero, 11.8%.</li>
+   <li><b>El video pierde a la audiencia en los primeros segundos.</b> En Meta, según el mes, solo entre 9% y 26% de las reproducciones llega al 25% del video y entre 1% y 6% lo completa. El gancho inicial es la mayor palanca de mejora.</li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- ORGANICO -->
+<section class="sec" id="organico">
+ <div class="sec-h"><div><span class="k">02 · Orgánico Facebook e Instagram</span><h2>Comunidad, alcance y conversación</h2>
+ <p>ER (engagement rate) = interacciones ÷ alcance (espectadores en Facebook, alcance en Instagram) × 100. Se separan visualizaciones orgánicas y de anuncios para no atribuir a la comunidad lo que compró la pauta.</p></div>
+ <div class="seg" id="segOrg"><button data-b="FT" class="on">FT Group</button><button data-b="MF">Mundo Flete</button></div></div>
+ <div class="grid g4 keep" id="orgKpis"></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Visualizaciones orgánicas vs. de anuncios · Facebook</h3><p class="sub">Mensual 2026 (escala logarítmica para comparar ambas magnitudes).</p><div class="chart"><canvas id="cOrgFB"></canvas></div></div>
+  <div class="card"><h3>Visualizaciones orgánicas vs. de anuncios · Instagram</h3><p class="sub">Mensual 2026.</p><div class="chart"><canvas id="cOrgIG"></canvas></div></div>
+  <div class="card"><h3>Engagement rate mensual</h3><p class="sub">Interacciones ÷ alcance × 100, por red.</p><div class="chart"><canvas id="cER"></canvas></div></div>
+  <div class="card"><h3>Noviembre día a día</h3><p class="sub">Visualizaciones e interacciones diarias en Facebook e Instagram.</p><div class="chart"><canvas id="cDaily"></canvas></div></div>
+ </div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Publicaciones de noviembre · ranking por interacción</h3><p class="sub">Una fila por red. Las publicaciones cruzadas aparecen separadas en Facebook e Instagram.</p><div class="tw"><table class="t" id="tNov"></table></div></div>
+  <div class="card"><h3>Formatos de noviembre</h3><p class="sub">Promedio de visualizaciones (barras) y ER (línea) por formato.</p><div class="chart"><canvas id="cFmt"></canvas></div>
+   <h3 style="margin-top:14px">Creativos destacados del año</h3><div class="tw" style="max-height:220px"><table class="t" id="tTop"></table></div></div>
+ </div>
+ <div class="grid g3" style="margin-top:14px">
+  <div class="card"><h3>Audiencia Facebook · edad y género</h3><div class="chart s"><canvas id="cAgeFB"></canvas></div></div>
+  <div class="card"><h3>Audiencia Instagram · edad y género</h3><div class="chart s"><canvas id="cAgeIG"></canvas></div></div>
+  <div class="card"><h3>Ciudades principales</h3><div id="cities"></div><p class="note" id="msgs"></p></div>
+ </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section class="sec" id="preguntas">
+ <div class="sec-h"><div><span class="k">03 · Respuestas a las preguntas del equipo</span><h2>Ahora sí: en qué mejorar</h2>
+ <p>Cada tarjeta responde una de las preguntas de trabajo con la evidencia de Facebook, Instagram y LinkedIn.</p></div>
+ <div class="seg" id="segQA"><button data-b="FT" class="on">FT Group</button><button data-b="MF">Mundo Flete</button></div></div>
+ <div class="qa" id="qa"></div>
+</section>
+
+<!-- LINKEDIN -->
+<section class="sec" id="linkedin">
+ <div class="sec-h"><div><span class="k">04 · LinkedIn orgánico</span><h2>La red donde decide el comprador B2B</h2>
+ <p>Impresiones, clics, reacciones, comentarios y reposts diarios de las páginas de empresa, más el análisis de cada publicación por tema y llamado a la acción. La tasa de interacción de LinkedIn incluye los clics.</p></div>
+ <div class="seg" id="segLI"><button data-b="FT" class="on">FT Group</button><button data-b="MF">Mundo Flete</button></div></div>
+ <div class="grid g4 keep" id="liKpis"></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Impresiones mensuales</h3><p class="sub">Orgánicas vs. patrocinadas y tasa de interacción orgánica.</p><div class="chart"><canvas id="cLI"></canvas></div></div>
+  <div class="card"><h3>Nuevos seguidores y visitas a la página</h3><p class="sub">Mensual 2026.</p><div class="chart"><canvas id="cLIfol"></canvas></div></div>
+  <div class="card"><h3>Temas que conectan</h3><p class="sub">Publicaciones por tema: impresiones promedio (barras) y tasa de interacción mediana (línea).</p><div class="chart"><canvas id="cTh"></canvas></div></div>
+  <div class="card"><h3>Fortaleza de los llamados a la acción</h3><p class="sub">Tasa de interacción mediana según el tipo de CTA del copy.</p><div class="chart"><canvas id="cCta"></canvas></div></div>
+ </div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Mejores copys del año</h3><p class="sub">Publicaciones con 200+ impresiones, ordenadas por tasa de interacción.</p><div class="tw"><table class="t" id="tLI"></table></div></div>
+  <div class="card"><h3>Quién nos sigue</h3><p class="sub">Seguidores por función, nivel e industria.</p><div class="grid g2"><div class="chart s"><canvas id="cFunc"></canvas></div><div class="chart s"><canvas id="cSen"></canvas></div></div><div class="chart s" style="margin-top:10px"><canvas id="cInd"></canvas></div></div>
+ </div>
+</section>
+
+<!-- META ADS -->
+<section class="sec" id="meta">
+ <div class="sec-h"><div><span class="k">05 · Pauta Meta · FT Group</span><h2>Cada anuncio, cada mes, validado</h2>
+ <p>Fuente: exportaciones de Administrador de anuncios (campañas y anuncios, desglose diario, 1 jun – 2 dic 2026). El gasto por anuncio se validó contra el gasto por campaña; cuadra al centavo salvo tres campañas cuyos anuncios Meta no exportó.</p></div></div>
+ <div class="grid g5 keep" id="metaKpis"></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Inversión, leads y costo por lead</h3><p class="sub">Mensual.</p><div class="chart"><canvas id="cMeta"></canvas></div></div>
+  <div class="card"><h3>Consumo de video</h3><p class="sub">% de reproducciones que llega a cada punto del video, por mes.</p><div class="chart"><canvas id="cVid"></canvas></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="brandbar"><h3 style="margin:0">Anuncios por mes</h3><select id="selMes" style="font:600 13px Inter;padding:6px 10px;border-radius:8px;border:1px solid var(--line)"></select><span class="note" id="valid"></span></div>
+  <div class="tw"><table class="t" id="tAds"></table></div></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Retención del video · anuncios con 1,000+ reproducciones</h3><p class="sub">Curva de abandono: reproducciones → 25% → 50% → 75% → 95% → 100%.</p><div class="chart l"><canvas id="cRet"></canvas></div></div>
+  <div class="ins"><h4>Lectura de la pauta</h4><ul>
+   <li><b>De alcance a captación.</b> Junio invirtió $569.84 en alcance (3.0 millones de impresiones, CPM $0.19) con 1 lead. Desde octubre la pauta optimiza a clientes potenciales: 49 leads en dos meses.</li>
+   <li><b>Conversaciones de WhatsApp: volumen sin calidad.</b> Agosto generó 414 conversaciones a $1.18, pero GA4 registró solo 5 leads ese mes. Conviene medir cuántas conversaciones terminan en reunión antes de volver a invertir en ese objetivo.</li>
+   <li><b>Concentración en un ganador.</b> En noviembre, Laura V1 recibió 64% del gasto y generó 100% de los leads. Los videos de Jesse atrajeron clics (936 en total) pero no convirtieron: el mensaje "Tracción" no está cerrando.</li>
+   <li><b>Gancho del video.</b> La retención al 25% bajó de 25.5% (agosto) a 12.2% (noviembre). Los primeros 3 segundos deben mostrar el problema del dueño de empresa, no el logo ni la introducción.</li>
+   <li><b>Brecha de datos.</b> FTG_RCH_EMPREDEDOR_JUNIO, FTG_RCH_FT-GROUP_JUNIO y parte de FTG_RCH_FT-GROUP_OCTUBRE no traen detalle por anuncio ($524 en total); sí están completas por campaña.</li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- LINKEDIN ADS -->
+<section class="sec" id="liads">
+ <div class="sec-h"><div><span class="k">06 · Pauta LinkedIn · FT Group</span><h2>Precisión B2B a mayor costo</h2>
+ <p>Reporte de rendimiento por anuncio de Campaign Manager (mensual). Mundo Flete no invierte en pauta.</p></div></div>
+ <div class="grid g5 keep" id="liaKpis"></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Inversión, clics y CTR mensual</h3><div class="chart"><canvas id="cLIA"></canvas></div></div>
+  <div class="ins"><h4>Lectura de LinkedIn Ads</h4><ul>
+   <li><b>CPC de $0.54 frente a $0.07 en Meta.</b> LinkedIn es unas ocho veces más caro por clic, pero llega a cargos y empresas que Meta no filtra. Su rol es el posicionamiento ante decisores, no el volumen.</li>
+   <li><b>Pocas conversiones registradas.</b> Hubo 6 conversiones en el año con $1,854 invertidos. Revisar que el Insight Tag y el evento de conversión estén activos en la landing de EOS antes de escalar.</li>
+   <li><b>Los mejores titulares invitan a un autodiagnóstico.</b> "Conocé tu Etapa ➡️" (Laura, CTR 2.37%) superó a "Pasá a la acción" (Jesse, 1.32%). En octubre, PPV_FTG_V2 logró el mejor CTR del año, 2.82%.</li>
+   <li><b>Recomendación:</b> probar formularios nativos (Lead Gen Forms) con segmentación por cargo (Owner, CEO, Director, Gerente General) y tamaño de empresa 51–500.</li>
+  </ul></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Anuncios por mes</h3><div class="tw"><table class="t" id="tLIA"></table></div></div>
+</section>
+
+<!-- GA4 -->
+<section class="sec" id="ga4">
+ <div class="sec-h"><div><span class="k">07 · Google Analytics 4 · metodosft.com</span><h2>El sitio como punto de conversión</h2>
+ <p>Datos desde el 16 de junio de 2026 (inicio de la propiedad). Lead = evento generate_lead.</p></div></div>
+ <div class="grid g4 keep" id="gaKpis"></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Sesiones y leads diarios</h3><div class="chart"><canvas id="cGA"></canvas></div></div>
+  <div class="card"><h3>Canales por mes</h3><p class="sub">Sesiones por canal (barras apiladas) y leads totales.</p><div class="chart"><canvas id="cGAch"></canvas></div></div>
+ </div>
+ <div class="ins" style="margin-top:14px"><h4>Lectura de GA4</h4><ul>
+  <li><b>Menos tráfico, más intención.</b> Noviembre tuvo menos de la mitad de sesiones que agosto (3,293 frente a 7,225), pero 15 veces más leads (75 frente a 5). La tasa de lead subió de 0.07% a 2.28%.</li>
+  <li><b>Paid Social sostiene el negocio.</b> Aportó 69 de los 75 leads de noviembre. Con $1,000 invertidos ese mes en Meta y LinkedIn, el costo por lead en el sitio fue de unos $14.5.</li>
+  <li><b>Picos con causa.</b> El 16, 17 y 18 de noviembre sumaron 43 leads, en línea con los días de más clientes potenciales del anuncio de Laura. El sitio responde a la pauta del mismo día.</li>
+  <li><b>Oportunidad orgánica.</b> Organic Search y Organic Social aportan menos del 5% de las sesiones. Contenido de blog EOS y enlaces desde LinkedIn pueden diversificar la fuente de leads.</li>
+ </ul></div>
+</section>
+
+<!-- PLAN -->
+<section class="sec" id="plan">
+ <div class="sec-h"><div><span class="k">08 · Comentarios estratégicos · diciembre 2026 – enero 2027</span><h2>Hacia dónde vamos el próximo mes</h2>
+ <p>Recomendaciones accionables a partir de la evidencia del año.</p></div></div>
+ <div class="plan">
+  <div class="card" style="--c:var(--navy2)"><h3>FT Group</h3><ol>
+   <li><b>Escalar el formato ganador:</b> video del líder en primera persona (Laura) con un problema concreto del dueño de empresa en los primeros 3 segundos. Producir 3 variantes de gancho y probarlas con el mismo presupuesto.</li>
+   <li><b>Contenido de prueba B2B:</b> casos de clientes con resultados (antes/después de implementar EOS), testimonios en video y datos propios. Es lo que el comprador busca antes de agendar.</li>
+   <li><b>Autodiagnóstico como CTA principal:</b> "Conocé tu etapa" funcionó mejor que "Pasá a la acción". Llevar ese llamado a orgánico con un carrusel de 5 señales y enlace al diagnóstico.</li>
+   <li><b>Reconstruir el orgánico en Facebook:</b> 2 Reels y 1 carrusel por semana, pensados para guardarse y compartirse (listas, herramientas EOS, plantillas). Meta: ER orgánico mayor a 3%.</li>
+   <li><b>LinkedIn para decisores:</b> mantener "Conversemos" (mediana de 5.5% frente a 3.1% sin CTA) y activar Lead Gen Forms segmentados por cargo.</li>
+   <li><b>Cierre de año:</b> campaña "Planificá 2027 con tracción" con sesión gratuita de planificación anual (Rocas 2027) y la alianza con la Universidad Thomas More como prueba de autoridad.</li>
+  </ol></div>
+  <div class="card" style="--c:var(--mf)"><h3>Mundo Flete</h3><ol>
+   <li><b>Personas detrás de la carga:</b> el contenido de cultura y equipo (aniversario, Día del Progreso) es el de mayor interacción en LinkedIn y Facebook. Una pieza por semana con colaboradores reales.</li>
+   <li><b>Servicio con utilidad:</b> "Una importación bien planificada comienza con las preguntas correctas" logró el mejor ER de noviembre en Instagram (16.2%). Convertirlo en una serie de checklist de importación en carrusel.</li>
+   <li><b>Agentes internacionales en inglés:</b> en LinkedIn hay seguidores en Shenzhen, Miami y Costa Rica, y el post en inglés de octubre tuvo 88% de interacción. Publicar 2 piezas al mes en inglés para forwarders.</li>
+   <li><b>CTA directo a WhatsApp:</b> los posts con "Escríbenos / +505" tienen una mediana de 42.7% de interacción en LinkedIn, frente a 3.6% sin CTA. Incluirlo en todo post de servicio.</li>
+   <li><b>Reels de proceso:</b> el Reel de septiembre alcanzó 35,318 visualizaciones y 172 seguidores en Instagram. Repetir el formato con el paso a paso de un despacho aduanero.</li>
+   <li><b>Evaluar una pauta mínima:</b> con su ER orgánico, $150–200 al mes en Meta para captar importadores PYME en Managua y Masaya serían eficientes.</li>
+  </ol></div>
+ </div>
+</section>
+
+<section class="sec" id="notas">
+ <div class="sec-h"><div><span class="k">09 · Notas de las cifras</span><h2>Metodología y fuentes</h2></div></div>
+ <div class="card"><ul style="margin:0;padding-left:18px;font-size:13px">
+  <li><b>Fuentes:</b> Meta Business Suite (Insights por cuenta y por publicación), Administrador de anuncios de Meta (exportaciones del 1 jun al 2 dic 2026), LinkedIn Page Analytics y Campaign Manager (exportaciones al 1 dic 2026), Google Analytics 4 (informe de adquisición de tráfico).</li>
+  <li><b>ER orgánico</b> = interacciones ÷ alcance × 100. Las interacciones mensuales de Facebook de FT incluyen interacciones con publicaciones promocionadas, por eso agosto (9.0%) sale alto.</li>
+  <li><b>LinkedIn:</b> la tasa de interacción de LinkedIn = (clics + reacciones + comentarios + reposts) ÷ impresiones, por eso puede superar el 100% cuando un post recibe muchos clics. Las fechas de LinkedIn se exportan en formato mes/día/año y se convirtieron a día/mes/año.</li>
+  <li><b>Alcance:</b> no se suma entre días ni entre campañas. El alcance mensual de Meta Ads es el que reporta el Administrador de anuncios para el mes completo.</li>
+  <li><b>Temas y CTA de LinkedIn</b> se clasificaron por palabras clave del copy. Una publicación puede pertenecer a más de un tema.</li>
+  <li><b>Actualización:</b> los datos se actualizan a diario en la hoja "Data FT Group - MF" (GA4 9:30 a.m. y 5:00 p.m.; Meta y LinkedIn 10:00 a.m.). Corte de este dashboard: <span id="corte"></span>.</li>
+ </ul>
+ <div class="conf">Información confidencial de FT Group y Mundo Flete. Uso interno; no distribuir sin autorización.</div></div>
+</section>
+<footer>Dashboard elaborado para el equipo de Marketing · FT Group y Mundo Flete · 2026 · <a href="#top">Volver arriba ↑</a></footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
