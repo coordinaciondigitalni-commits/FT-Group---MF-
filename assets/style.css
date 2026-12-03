@@ -154,3 +154,26 @@ body.ft .q{border-top-color:#3e5f8f}
 footer{color:var(--onmut);font-size:12px;text-align:center;padding:30px 0}
 @media(max-width:600px){.ch{height:250px}.hero-in{padding:20px}.cities div{grid-template-columns:96px 1fr 42px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side-fill{transition:none}}
+
+/* portada de cada informe */
+.cover{min-height:calc(100vh - 32px);margin-top:16px;border-radius:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:clamp(28px,6vw,88px);position:relative;overflow:hidden;scroll-margin-top:16px}
+body.ft .cover{background:radial-gradient(620px 380px at 88% 12%,rgba(143,176,220,.28),transparent 60%),radial-gradient(520px 320px at 0% 100%,rgba(62,95,143,.4),transparent 60%),linear-gradient(140deg,#24385a,#101d30 70%);color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+body.mf .cover{background:linear-gradient(140deg,#fff 0%,#fff 60%,#f7d4d6 100%);color:#1b3762;border-left:10px solid #e50f19;box-shadow:0 18px 50px rgba(27,55,98,.12)}
+.cover::after{content:"";position:absolute;right:-120px;bottom:-140px;width:520px;height:520px;border-radius:50%;background:var(--cvlogo) center/cover;opacity:.07;pointer-events:none}
+body.ft .cover::after{--cvlogo:url(logo_ft.jpg)}body.mf .cover::after{--cvlogo:url(logo_mf.jpg)}
+.cv-logo{width:clamp(110px,14vw,170px);height:clamp(110px,14vw,170px);border-radius:30px;object-fit:cover;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.cover small{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-top:8px}
+body.ft .cover small{color:#8fb0dc}body.mf .cover small{color:#e50f19}
+.cover h1{margin:0;font-size:clamp(40px,6.4vw,84px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.cv-sub{margin:0;font-size:clamp(16px,1.7vw,21px);font-weight:700}
+.cv-chan{margin:0;font-size:14px;font-weight:600;opacity:.75}
+.cv-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cv-meta span{font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px}
+body.ft .cv-meta span{border:1px solid rgba(255,255,255,.28)}body.mf .cv-meta span{border:1px solid #d6deea;background:#fff}
+.cv-go{margin-top:14px;font-weight:800;font-size:14.5px;padding:13px 24px;border-radius:999px;text-decoration:none}
+body.ft .cv-go{background:#fff;color:#101d30}body.mf .cv-go{background:#e50f19;color:#fff}
+.cv-go:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media(max-width:600px){.cover{min-height:88vh;border-left-width:6px}}
+.cv-year{position:absolute;left:clamp(22px,4vw,56px);bottom:clamp(16px,3vw,36px);font-weight:900;font-size:clamp(54px,8.5vw,124px);line-height:.85;letter-spacing:-.03em;pointer-events:none}
+body.ft .cv-year{color:#8fb0dc}body.mf .cv-year{color:#e50f19}
+.cover{padding-bottom:clamp(120px,14vw,190px)}
