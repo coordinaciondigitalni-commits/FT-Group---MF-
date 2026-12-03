@@ -43,15 +43,15 @@ const gaLeads=sum(ga.daily,'l'), gaSes=sum(ga.daily,'s');
 const gl=m=>ga.daily.filter(d=>d.d.startsWith(m)).reduce((s,d)=>s+d.l,0), gs=m=>ga.daily.filter(d=>d.d.startsWith(m)).reduce((s,d)=>s+d.s,0);
 const novM=meta.monthly.find(m=>m.m==='2026-11'), octM=meta.monthly.find(m=>m.m==='2026-10');
 const visOrg=sum(org.fb,'vo')+sum(org.ig,'vo'), intOrg=sum(org.fb,'int')+sum(org.ig,'int'), folAll=sum(org.fb,'fol')+sum(org.ig,'fol')+sum(L.monthly,'folTot');
-$('corte').textContent=D.meta_updated;
+$('corte').textContent=D.meta_updated;if($('corteCv'))$('corteCv').textContent=D.meta_updated;
 
 // ---------------- índice ----------------
 const SECS=B==='FT'?[
- {g:'General'},{id:'portada',t:'Portada'},{id:'resumen',t:'Resumen ejecutivo'},{id:'redes',t:'Redes comparadas',i:'Comparar'},
+ {g:'General'},{id:'portada',t:'Portada'},{id:'cifras',t:'Cifras clave'},{id:'resumen',t:'Resumen ejecutivo'},{id:'redes',t:'Redes comparadas',i:'Comparar'},
  {g:'Orgánico'},{id:'fb',t:'Facebook',i:'FB'},{id:'ig',t:'Instagram',i:'IG'},{id:'li',t:'LinkedIn',i:'LI'},
  {g:'Pauta y sitio web'},{id:'meta',t:'Pauta Meta',i:'Ads'},{id:'galeria',t:'Galería de anuncios',i:'Ads'},{id:'liads',t:'Pauta LinkedIn',i:'Ads'},{id:'ga4',t:'Sitio web · GA4',i:'Web'},
  {g:'Cierre'},{id:'qa',t:'Respuestas clave',i:'Q&A'},{id:'plan',t:'Próximo mes'},{id:'notas',t:'Notas'}]:[
- {g:'General'},{id:'portada',t:'Portada'},{id:'resumen',t:'Resumen ejecutivo'},{id:'redes',t:'Redes comparadas',i:'Comparar'},
+ {g:'General'},{id:'portada',t:'Portada'},{id:'cifras',t:'Cifras clave'},{id:'resumen',t:'Resumen ejecutivo'},{id:'redes',t:'Redes comparadas',i:'Comparar'},
  {g:'Orgánico'},{id:'fb',t:'Facebook',i:'FB'},{id:'ig',t:'Instagram',i:'IG'},{id:'li',t:'LinkedIn',i:'LI'},
  {g:'Cierre'},{id:'qa',t:'Respuestas clave',i:'Q&A'},{id:'plan',t:'Próximo mes'},{id:'notas',t:'Notas'}];
 (function(){let h='';SECS.forEach(s=>{if(s.g){h+=`<span class="side-h">${s.g}</span>`;return;}h+=`<a class="side-a" href="#${s.id}" data-t="${s.id}"><span class="side-dot"></span><span>${s.t}</span>${s.i?`<i>${s.i}</i>`:''}</a>`;});$('side-list').insertAdjacentHTML('beforeend',h);
