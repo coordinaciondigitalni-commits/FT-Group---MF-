@@ -26,9 +26,16 @@ const ICO={
  loop:'<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>',
  web:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
  chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>'};
-const lcard=(t,ic,ins,acc,imp,plat)=>`<article class="lc"><header><div><span class="lp">${plat||''}</span><h5>${t}</h5></div><i class="ico">${ICO[ic]||ICO.target}</i></header>
- <div class="lb"><h6>Aprendizaje</h6><p>${ins}</p></div><div class="lb"><h6>Acción</h6><p>${acc}</p></div><div class="lb"><h6>Impacto esperado</h6><p>${imp}</p></div></article>`;
-const lgrid=(title,cards)=>`<div class="lgrid-w"><div class="lgrid-t">${title}</div><div class="lgrid">${cards.join('')}</div></div>`;
+let SPK=[];
+const lcard=(t,ic,ins,acc,imp,plat,mt)=>{let top='';if(mt){const id='spk'+SPK.length;SPK.push({id,...mt});
+ top=`<div class="lm${mt.type==='bar'?' bar':''}"><div class="lmv"><small>${mt.label}</small><b class="num">${mt.val}</b>${hasN(mt.cur)&&hasN(mt.prev)?`<span>${delta(mt.cur,mt.prev,mt.inv).replace(/<i>.*<\/i>/,'')}<i> vs ${mt.vs||'oct'}</i></span>`:`<span><i>${mt.note||''}</i></span>`}</div><div class="lms"><canvas id="${id}"></canvas></div></div>`;}
+ return `<article class="lc"><header><div><span class="lp">${plat||''}</span><h5>${t}</h5></div><i class="ico">${ICO[ic]||ICO.target}</i></header>${top}
+ <div class="lbs"><div class="lb"><h6>Aprendizaje</h6><p>${ins}</p></div><div class="lb"><h6>Acción</h6><p>${acc}</p></div><div class="lb"><h6>Impacto esperado</h6><p>${imp}</p></div></div></article>`;};
+function drawSpk(){SPK.forEach(s=>{const el=$(s.id);if(!el)return;const bar=s.type==='bar';const n=s.series.length;
+ mk(s.id,{type:bar?'bar':'line',data:{labels:s.labels,datasets:[{data:s.series,borderColor:ACC,borderWidth:2,tension:.35,fill:!bar,pointRadius:s.series.map((x,i)=>!bar&&i===n-1?3.5:0),pointBackgroundColor:ACC,
+  backgroundColor:bar?s.series.map((x,i)=>i===0?ACC:SOFT):(c=>grad(c,ACC)),borderRadius:bar?4:0,barThickness:bar?10:undefined}]},
+  options:{indexAxis:bar?'y':'x',animation:{duration:600},plugins:{legend:{display:false},tooltip:{displayColors:false,callbacks:{label:c=>(s.fmt||f0)(c.raw)}}},scales:{x:{display:!!bar&&false,grid:{display:false}},y:{display:!!bar,grid:{display:false},border:{display:false},ticks:{font:{size:9.5},color:'#6b7b92'},beginAtZero:true}},layout:{padding:{top:4,right:4}}}});});SPK=[];}
+const lgrid=(title,cards)=>`<div class="lgrid-w"><div class="lgrid-t">${title}</div><div class="lgrid n${cards.length}">${cards.join('')}</div></div>`;
 
 // ---------- estilo de gráficos ----------
 const grad=(ctx,col)=>{const a=ctx.chart.chartArea;if(!a)return col+'33';const g=ctx.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,col+'55');g.addColorStop(1,col+'05');return g;};
@@ -117,34 +124,49 @@ function rLI(){const c=liM(MS),p=liM(prevM(MS));
 
 // ---------- aprendizajes por plataforma y globales (siempre sobre el último mes cerrado) ----------
 function learnings(){
- const pc=(a,b)=>b?((a-b)/b*100):null, sg=v=>(v>=0?'+':'−')+f1(Math.abs(v))+'%';
+ const pc=(a,b)=>b?((a-b)/b*100):null;
  const L1=liM(LM),L0=liM('2026-10'),o=D.org[B],fb1=o.fb.find(r=>r.m===LM),fb0=o.fb.find(r=>r.m==='2026-10'),ig1=o.ig.find(r=>r.m===LM),ig0=o.ig.find(r=>r.m==='2026-10');
- const topInd=L.demo.ind[0],topSize=L.demo.size[0];
+ const S=(k,src,f)=>MSET.map(m=>{const r=src(m);return r?(f?f(r):r[k]):null;});
+ const short=s=>s.length>22?s.slice(0,21)+'…':s;
+ const pctF=x=>pct(x),usdF=x=>usd(x);
  const out={};
- out.li=[lcard('Alcance vs. conversación','people',`Noviembre cerró con ${f0(L1.io)} impresiones orgánicas (${sg(pc(L1.io,L0.io))} vs octubre) y ${f0(L1.uo)} miembros alcanzados; la interacción pasó de ${pct(L0.ero)} a ${pct(L1.ero)}.`,
-   B==='FT'?'Publicar contenido de método con una pregunta al lector y cerrar con "Conversemos / agenda".':'Cerrar cada post de servicio con "Escríbenos / +505" y alternar con historias de equipo.',
-   'Sostener la interacción por encima de 5% y convertir alcance en visitas a la página.','LinkedIn orgánico'),
-  lcard('La audiencia ya es B2B','target',`La industria con más seguidores es ${esc(topInd[0])} (${f0(topInd[1])}) y el tamaño más frecuente, ${esc(topSize[0])} empleados (${f0(topSize[1])}).`,
-   B==='FT'?'Usar esos segmentos como guía de temas: casos de empresas medianas y grandes con problemas de ejecución.':'Hablar a operaciones y compras de empresas grandes: tiempos, aduana y costos de importación.',
-   'Más publicaciones relevantes para el decisor y más seguidores calificados.','LinkedIn orgánico')];
- out.fb=[lcard('Facebook orgánico','chat',`${f0(fb1.vo)} visualizaciones orgánicas en noviembre (${sg(pc(fb1.vo,fb0.vo))}) con ER de ${pct(fb1.er)}.`,B==='FT'?'Usar Facebook como prueba social: casos y testimonios en video.':'Publicar Reels cortos de operación real (carga, aduana, entrega).','Recuperar volumen orgánico sin depender de la pauta.','Facebook'),
-  lcard('Instagram orgánico','image',`${f0(ig1.vo)} visualizaciones orgánicas (${sg(pc(ig1.vo,ig0.vo))}) y ER de ${pct(ig1.er)}; ${f0(ig1.fol)} seguidores nuevos.`,'Mantener el formato que más interacción logra y publicar con frecuencia fija.','Crecer comunidad con un ER sostenido por encima de 3%.','Instagram')];
+ out.li=[lcard('Alcance vs. conversación','people',`Más impresiones que en octubre, pero la interacción bajó de ${pct(L0.ero)} a ${pct(L1.ero)}.`,
+   B==='FT'?'Posts de método con una pregunta al lector y cierre "Conversemos / agenda".':'Cerrar cada post de servicio con "Escríbenos / +505".',
+   'Interacción sostenida por encima de 5%.','LinkedIn orgánico',
+   {label:'Impresiones orgánicas · nov',val:f0(L1.io),cur:L1.io,prev:L0.io,series:S('io',liM),labels:mlab}),
+  lcard('La audiencia ya es B2B','target',`${esc(L.demo.ind[0][0])} es la industria con más seguidores.`,
+   B==='FT'?'Casos de empresas medianas y grandes con problemas de ejecución.':'Hablar a operaciones y compras: tiempos, aduana y costos.',
+   'Más seguidores calificados y decisores.','LinkedIn orgánico',
+   {label:'Seguidores por industria',val:f0(L.demo.ind[0][1]),note:'top: '+esc(short(L.demo.ind[0][0])),type:'bar',series:L.demo.ind.slice(0,5).map(x=>x[1]),labels:L.demo.ind.slice(0,5).map(x=>short(x[0]))})];
+ out.fb=[lcard('Facebook orgánico','chat',`ER de ${pct(fb1.er)} en noviembre.`,B==='FT'?'Usar Facebook como prueba social: casos y testimonios en video.':'Reels cortos de operación real: carga, aduana y entrega.','Recuperar volumen orgánico sin depender de la pauta.','Facebook',
+   {label:'Visualizaciones orgánicas · nov',val:f0(fb1.vo),cur:fb1.vo,prev:fb0.vo,series:o.fb.filter(r=>r.m>='2026-06').map(r=>r.vo),labels:mlab}),
+  lcard('Instagram orgánico','image',`ER de ${pct(ig1.er)} y ${f0(ig1.fol)} seguidores nuevos en noviembre.`,'Repetir el formato con más interacción y publicar con frecuencia fija.','Crecer comunidad con ER sostenido mayor a 3%.','Instagram',
+   {label:'Visualizaciones orgánicas · nov',val:f0(ig1.vo),cur:ig1.vo,prev:ig0.vo,series:o.ig.filter(r=>r.m>='2026-06').map(r=>r.vo),labels:mlab})];
  if(B==='FT'){const m1=metaM(LM),m0=metaM('2026-10'),g1=gaM(LM),g0=gaM('2026-10'),a1=liaM(LM),a0=liaM('2026-10');
-  out.meta=[lcard('Optimizar a conversión cuesta más, pero filtra','funnel',`La inversión subió ${sg(pc(m1.spend,m0.spend))} y el alcance cayó ${sg(pc(m1.reach,m0.reach))}: el CPM pasó de ${usd(m0.cpmc)} a ${usd(m1.cpmc)}. Aun así, los clientes potenciales subieron de ${f0(m0.leads)} a ${f0(m1.leads)}.`,'Mantener la optimización al evento Lead FT Group y medir por costo por lead, no por CPM.','Aprendizaje del algoritmo con usuarios que convierten, no solo con clics.','Meta Ads'),
-   lcard('Visitas con más intención','trend',`Las visitas a la landing bajaron de ${f0(m0.lpv)} a ${f0(m1.lpv)}, pero la tasa visita → lead subió de ${pct(m0.leads/m0.lpv*100)} a ${pct(m1.leads/m1.lpv*100)}.`,'Separar campañas por servicio y comparar CVR y CPL de cada landing.','Saber qué servicio y qué landing generan leads con más eficiencia.','Meta Ads'),
-   lcard('Creativos orientados a conversión','image','Los creativos con una persona hablando a cámara y un problema concreto concentran los leads del periodo.','Producir variantes del creativo ganador: propuesta de valor + problema empresarial + CTA a la primera sesión.','Pasar de optimizar por CTR a identificar qué creativo genera intención.','Meta Ads')];
-  out.lia=[lcard('Precisión B2B a mayor costo','people',`Noviembre: ${usd(a1.spend)} en LinkedIn, ${f0(a1.impr)} impresiones y CPC promedio de ${usd(a1.cpc)} (octubre ${usd(a0.cpc)}). CPM de ${usd(a1.cpm)} frente a ${usd(m1.cpmc)} en Meta.`,'Priorizar cargos, seniority, funciones, industrias y tamaños vinculados al decisor.','Más tráfico de decisores y mayor probabilidad de reunión.','LinkedIn Ads'),
-   lcard('Clics que sí llegan al sitio','web',`De ${f0(a1.clk)} clics en noviembre, ${f0(a1.lp)} fueron clics a la landing (validado con el reporte por conjunto de anuncios): en las campañas de visitas al sitio, cada clic pagado lleva a la landing.`,'Corregir la importación del reporte por anuncio y medir la pauta por clics a la landing y conversiones.','Un costo real por visita al sitio para comparar con Meta.','LinkedIn Ads')];
-  out.ga=[lcard('Menos tráfico, más leads','web',`Las sesiones bajaron ${sg(pc(g1.s,g0.s))} (${f0(g1.s)}), pero los leads subieron de ${f0(g0.l)} a ${f0(g1.l)}: la tasa de lead pasó de ${pct(g0.l/g0.s*100)} a ${pct(g1.l/g1.s*100)}.`,'Seguir midiendo el sitio por leads y tasa de lead, no por volumen de sesiones.','Una base de medición confiable para decidir inversión por CPL.','GA4'),
-   lcard('Engagement por debajo del objetivo','loop',`El engagement rate fue ${pct(g1.er)} (octubre ${pct(g0.er)}). Paid Social trae la mayoría de las sesiones y de los leads.`,'Activar remarketing a visitantes de landings de servicios, excluyendo a quienes ya completaron Lead FT Group.','Recuperar usuarios con intención previa y mejorar la eficiencia del funnel.','GA4')];}
+  const ag={};meta.ads.filter(x=>x.m===LM).forEach(x=>{const k=nm(x.ad);ag[k]=(ag[k]||0)+(+x.leads||0);});const topAds=Object.entries(ag).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const LMS=MSET.filter(m=>la.some(x=>x.m===m));
+  out.meta=[lcard('Optimizar a conversión filtra','funnel',`Menos alcance y CPM más alto (${usd(m1.cpmc)}), pero más leads que en octubre.`,'Optimizar al evento Lead FT Group y medir por CPL, no por CPM.','El algoritmo aprende de quien convierte, no de quien solo hace clic.','Meta Ads',
+    {label:'Clientes potenciales · nov',val:f0(m1.leads),cur:m1.leads,prev:m0.leads,series:S('leads',metaM),labels:mlab}),
+   lcard('Visitas con más intención','trend',`Menos visitas a la landing, pero cada visita convierte más.`,'Separar campañas por servicio y comparar CVR y CPL por landing.','Saber qué servicio genera leads con más eficiencia.','Meta Ads',
+    {label:'Visita → lead · nov',val:pct(m1.leads/m1.lpv*100),cur:m1.leads/m1.lpv,prev:m0.leads/m0.lpv,series:S(null,metaM,r=>r.lpv?+(r.leads/r.lpv*100).toFixed(2):null),labels:mlab,fmt:pctF}),
+   lcard('Creativos que convierten','image','Los anuncios con una persona hablando a cámara concentran los leads.','Variantes del ganador: propuesta de valor + problema + CTA a la primera sesión.','Pasar de optimizar CTR a optimizar intención.','Meta Ads',
+    {label:'Leads del mejor anuncio · nov',val:f0(topAds[0]?topAds[0][1]:0),note:topAds[0]?esc(short(topAds[0][0].replace(/^PP[VL]_/,''))):'',type:'bar',series:topAds.map(x=>x[1]),labels:topAds.map(x=>short(x[0].replace(/^PP[VL]_/,'')))})];
+  out.lia=[lcard('Precisión B2B a mayor costo','people',`CPM de ${usd(a1.cpm)} frente a ${usd(m1.cpmc)} en Meta, a cambio de llegar al decisor.`,'Segmentar por cargo, seniority, industria y tamaño de empresa.','Más tráfico de decisores y más reuniones.','LinkedIn Ads',
+    {label:'Average CPC · nov',val:usd(a1.cpc),cur:a1.cpc,prev:a0.cpc,inv:1,series:LMS.map(m=>{const r=liaM(m);return r&&r.cpc?+r.cpc.toFixed(2):null;}),labels:LMS.map(ml),fmt:usdF}),
+   lcard('Clics que sí llegan al sitio','web','En campañas de visitas al sitio, cada clic pagado llegó a la landing (validado con el reporte por conjunto).','Corregir la importación del reporte por anuncio y medir por clics a la landing.','Costo real por visita para comparar con Meta.','LinkedIn Ads',
+    {label:'Clics a la landing · nov',val:f0(a1.lp),cur:a1.lp,prev:a0.lp,series:LMS.map(m=>{const r=liaM(m);return r?r.lp:null;}),labels:LMS.map(ml)})];
+  out.ga=[lcard('Menos tráfico, más leads','web',`La mitad de sesiones que octubre, pero la tasa de lead subió de ${pct(g0.l/g0.s*100)} a ${pct(g1.l/g1.s*100)}.`,'Medir el sitio por leads y tasa de lead, no por volumen.','Base confiable para decidir inversión por CPL.','GA4',
+    {label:'Leads del sitio · nov',val:f0(g1.l),cur:g1.l,prev:g0.l,series:S('l',gaM),labels:mlab}),
+   lcard('Engagement bajo el objetivo','loop','Paid Social trae la mayoría de sesiones y leads, con baja interacción.','Remarketing a visitantes de landings de servicios, excluyendo leads.','Recuperar usuarios con intención previa.','GA4',
+    {label:'Engagement rate · nov',val:pct(g1.er),cur:g1.er,prev:g0.er,series:S('er',gaM).map(x=>x==null?null:+x.toFixed(1)),labels:mlab,fmt:pctF})];}
  return out;}
 function placeLearn(){const Lr=learnings();const put=(id,arr,t)=>{const s=$(id);if(s&&arr)s.insertAdjacentHTML('beforeend',lgrid(t,arr));};
  put('li',Lr.li,'Aprendizajes · LinkedIn orgánico');put('fb',[Lr.fb[0]],'Aprendizajes · Facebook');put('ig',[Lr.fb[1]],'Aprendizajes · Instagram');
  if(B==='FT'){put('meta',Lr.meta,'Aprendizajes · Meta Ads');put('liads',Lr.lia,'Aprendizajes · LinkedIn Ads');put('ga4',Lr.ga,'Aprendizajes · GA4');}
- const s=$('aprendizajes');if(!s)return;
+ const s=$('aprendizajes');if(!s){drawSpk();return;}
  const focus=B==='FT'?'Consolidar la transición de la pauta hacia generación de leads: optimizar audiencias, inversión y creativos hacia usuarios con mayor intención, y medir cada plataforma por clics a la landing, leads y CPL.':'Convertir la comunidad orgánica en conversaciones comerciales: más contenido de servicio con CTA directo, LinkedIn para empresas importadoras y una base para iniciar pauta.';
- const all=B==='FT'?[Lr.meta[0],Lr.meta[1],Lr.lia[0],Lr.lia[1],Lr.ga[0],Lr.ga[1],Lr.li[0],Lr.fb[0],Lr.fb[1]]:[Lr.li[0],Lr.li[1],Lr.fb[0],Lr.fb[1]];
- s.insertAdjacentHTML('beforeend',`<div class="focus"><div><small>Foco de diciembre</small><p>${focus}</p></div><i class="ico">${ICO.target}</i></div><p class="lintro">Estos aprendizajes salen del análisis de noviembre frente a octubre y marcan las principales oportunidades para generar más leads calificados y mejorar la eficiencia de la inversión el próximo mes.</p>${lgrid('Hallazgos globales · '+NAME+' por plataforma',all)}`);}
+ const G=learnings();const all=B==='FT'?[G.meta[0],G.meta[1],G.lia[0],G.lia[1],G.ga[0],G.ga[1],G.li[0],G.fb[0],G.fb[1]]:[G.li[0],G.li[1],G.fb[0],G.fb[1]];
+ s.insertAdjacentHTML('beforeend',`<div class="focus"><div><small>Foco de diciembre</small><p>${focus}</p></div><i class="ico">${ICO.target}</i></div><p class="lintro">Estos aprendizajes salen del análisis de noviembre frente a octubre y marcan las principales oportunidades para generar más leads calificados y mejorar la eficiencia de la inversión el próximo mes.</p>${lgrid('Hallazgos globales · '+NAME+' por plataforma',all)}`);drawSpk();}
 
 // ---------- montaje ----------
 function renderAll(){if(B==='FT'){rGA();rMeta();rLIA();}rLI();}

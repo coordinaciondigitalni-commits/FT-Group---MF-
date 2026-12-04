@@ -237,3 +237,27 @@ body.ft .lb h6{color:#3e5f8f}
 .focus .ico{width:56px;height:56px}.focus .ico svg{width:36px;height:36px}
 .lintro{color:var(--onmut);font-size:13px;margin:14px 0 0}
 body.ft .lc,body.ft .focus{border-bottom-color:#5b8fd6}
+
+/* ===== v2.1: tarjetas de aprendizaje con métrica y mini gráfico ===== */
+.lgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lgrid.n2,.lgrid.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lgrid.n1{grid-template-columns:1fr}
+@media(min-width:1500px){.lgrid.n4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){.lgrid,.lgrid.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.lgrid,.lgrid.n2,.lgrid.n4{grid-template-columns:1fr}}
+.lc{transition:transform .2s ease,box-shadow .2s ease}
+.lc:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(16,29,48,.22)}
+.lm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end;background:var(--ice);border-radius:12px;padding:10px 12px}
+.lmv small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.lmv b{display:block;font-size:26px;font-weight:700;color:var(--p1);line-height:1.1;margin:3px 0 2px}
+.lmv span{font-size:11px;white-space:nowrap}.lmv em{font-style:normal;font-weight:800}.lmv em.gd{color:#1f8a5b}.lmv em.bd{color:#d1121b}.lmv i{font-style:normal;color:var(--mut)}
+.lms{position:relative;height:64px;min-width:0}
+.lm:has(canvas[id]) .lms{height:64px}
+.lbs{display:grid;gap:8px}
+.lb p{font-size:12.4px}
+.lgrid.n1 .lc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,2fr);gap:14px 22px;align-items:start}
+.lgrid.n1 .lc header{grid-column:1}
+.lgrid.n1 .lc .lm{grid-column:1}
+.lgrid.n1 .lc .lbs{grid-column:2;grid-row:1/span 2;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-self:center}
+@media(max-width:900px){.lgrid.n1 .lc{grid-template-columns:1fr}.lgrid.n1 .lc .lbs{grid-column:1;grid-row:auto;grid-template-columns:1fr}}
+.lm.bar{grid-template-columns:1fr}.lm.bar .lms{height:112px}
