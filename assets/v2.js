@@ -4,19 +4,20 @@
 const {D,B,R,C,NAME,mk,f0,f1,f2,usd,pct,ml,mL,esc,$,sum,chips,bindChips}=window.APP;
 const X=window.EXT||{liaLP:[],liaReach:{},liaSeg:{},ga:{}};const XG=X.ga||{};
 const LM='2026-11';
-const MSET=['2026-06','2026-07','2026-08','2026-09','2026-10','2026-11'];
+const MSET=['2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
+const DEC=X.dec||{};const isPart=m=>m==='2026-12';
 const prevM=m=>{const i=MSET.indexOf(m);return i>0?MSET[i-1]:null;};
 const ACC=B==='FT'?'#5b8fd6':'#e50f19', NAVY=C.p1, SOFT=B==='FT'?'#c9d6ea':'#c7d3e6';
 const hasN=v=>v!=null&&!isNaN(v);
 
 // ---------- piezas de UI ----------
-const delta=(cur,prev,inv)=>{if(!hasN(cur)||!hasN(prev)||!prev)return `<em class="dz">sin comparativo</em>`;
+const delta=(cur,prev,inv)=>{if(MS==='2026-12')return `<em class="dz">mes en curso · sin comparar</em>`;if(!hasN(cur)||!hasN(prev)||!prev)return `<em class="dz">sin comparativo</em>`;
  const v=(cur-prev)/prev*100,up=v>=0,good=inv?!up:up;return `<em class="${good?'gd':'bd'}">${up?'↑':'↓'} ${f1(Math.abs(v))}%</em><i>vs ${ml(prevM(MS)||'2026-10')}</i>`;};
 let MS=LM;
 const mcard=(l,v,cur,prev,o={})=>`<div class="mc${o.pend?' pend':''}"><small>${l}</small><b class="num">${o.pend?'—':v}</b><span>${o.pend?`<em class="dz">${o.pend}</em>`:delta(cur,prev,o.inv)}</span></div>`;
-const msel=()=>`<label class="msel"><span>Mes</span><select class="mselect" aria-label="Mes del análisis">${MSET.map(m=>`<option value="${m}"${m===MS?' selected':''}>${mL(m)} 2026</option>`).join('')}</select></label>`;
+const msel=()=>`<label class="msel"><span>Mes</span><select class="mselect" aria-label="Mes del análisis">${MSET.map(m=>`<option value="${m}"${m===MS?' selected':''}>${mL(m)} 2026${isPart(m)?' (parcial)':''}</option>`).join('')}</select></label>`;
 const box=(id,t,s,body,cls)=>`<div class="card v2 ${cls||''}"><div class="v2h"><h4>${t}</h4>${s?`<p class="sub">${s}</p>`:''}</div>${body||`<div class="ch"><canvas id="${id}"></canvas></div>`}</div>`;
-const pend=(src,what)=>`<div class="pendbox"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><b>Pendiente de extraer de ${src}</b><span>${what}</span></div>`;
+const pend=(src,what)=>isPart(MS)?`<div class="pendbox"><b>Diciembre está en curso</b><span>Este detalle se agrega al cierre del mes. Elige noviembre u otro mes cerrado para verlo.</span></div>`:`<div class="pendbox"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><b>Pendiente de extraer de ${src}</b><span>${what}</span></div>`;
 const ICO={
  trend:'<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6"/></svg>',
  funnel:'<svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>',
@@ -46,7 +47,7 @@ const mlab=MSET.map(ml);
 const fmtT=s=>{if(!hasN(s))return '—';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return [h,m,x].map(v=>String(v).padStart(2,'0')).join(':');};
 
 // ---------- datos agregados ----------
-const meta=D.meta, la=D.liAds, ga=D.ga, L=D.li[B];
+const meta=D.meta, la=[...D.liAds,...(DEC.liAds||[])], ga={...D.ga,daily:[...D.ga.daily,...(DEC.ga||[])]}, L={...D.li[B],monthly:[...D.li[B].monthly,...((DEC.li&&DEC.li[B])?[DEC.li[B]]:[])]};
 const metaM=m=>{const r=meta.monthly.find(x=>x.m===m);if(!r)return null;return {...r,cpcl:r.clk?r.spend/r.clk:null,cpmc:r.impr?r.spend/r.impr*1000:null,freq:r.reach?r.impr/r.reach:null};};
 const nm=s=>String(s||'').replace(/\s+/g,' ').trim();
 const liaM=m=>{const r=la.filter(a=>a.m===m);if(!r.length)return null;const o={m,spend:sum(r,'spend'),impr:sum(r,'impr'),clk:sum(r,'clk'),conv:sum(r,'conv')};
@@ -59,7 +60,7 @@ function blockGA(){const sec=$('ga4');if(!sec)return;sec.querySelector('.sh').in
  <div class="grid g2">${box('v2gaU','Usuarios por día','Usuarios activos de cada día del mes.','<div id="v2gaUw"></div>')}${box('v2gaV','Visitas por día','Sesiones de cada día del mes frente al mes anterior.')}</div>
  <div class="grid g2" style="margin-top:var(--gap)">${box('v2gaLP','Top landing pages','Páginas de entrada con más sesiones en el mes.','<div id="v2gaLPw"></div>')}${box('v2gaEV','Top events','Eventos con más disparos en el mes.','<div id="v2gaEVw"></div>')}</div></div>`);}
 function rGA(){const c=gaM(MS),p=gaM(prevM(MS));if(!c)return;
- $('v2gaK').innerHTML=[mcard('Total de usuarios',f0(c.u),c.u,p&&p.u,{pend:hasN(c.u)?null:'pendiente GA4'}),mcard('Sesiones',f0(c.s),c.s,p&&p.s),mcard('Leads',f0(c.l),c.l,p&&p.l),mcard('Engagement rate',pct(c.er),c.er,p&&p.er),mcard('Tiempo de interacción',fmtT(c.t),c.t,p&&p.t,{pend:hasN(c.t)?null:'pendiente GA4'})].join('');
+ $('v2gaK').innerHTML=[mcard('Total de usuarios',f0(c.u),c.u,p&&p.u,{pend:hasN(c.u)?null:(isPart(MS)?'al cierre del mes':'sin dato')}),mcard('Sesiones',f0(c.s),c.s,p&&p.s),mcard('Leads',f0(c.l),c.l,p&&p.l),mcard('Engagement rate',pct(c.er),c.er,p&&p.er),mcard('Tiempo de interacción',fmtT(c.t),c.t,p&&p.t,{pend:hasN(c.t)?null:(isPart(MS)?'al cierre del mes':'sin dato')})].join('');
  const ud=(XG.usersDaily||[]).filter(d=>d.d.startsWith(MS));
  if(ud.length){$('v2gaUw').innerHTML='<div class="ch"><canvas id="v2gaU"></canvas></div>';mk('v2gaU',{type:'line',data:{labels:ud.map(d=>d.d.slice(8)),datasets:[{label:'Usuarios',data:ud.map(d=>d.u),borderColor:NAVY,backgroundColor:c=>grad(c,NAVY),fill:true,tension:.35,pointRadius:0,borderWidth:2.4}]},options:{plugins:{legend:{display:false}},scales:{x:gx,y:gy()}}});}
  else $('v2gaUw').innerHTML=pend('Google Analytics','Informe de usuarios activos por día. Se completa al iniciar sesión en GA4.');
@@ -80,21 +81,21 @@ function rMeta(){const c=metaM(MS),p=metaM(prevM(MS));if(!c)return;
  mk('v2mVC',{type:'bar',data:{labels:mlab,datasets:[{label:'Landing visits',data:M.map(r=>r&&r.lpv),backgroundColor:hl(MSET,SOFT,NAVY),borderRadius:6},{label:'Conversaciones',type:'line',data:M.map(r=>r&&r.conv),borderColor:ACC,backgroundColor:ACC,yAxisID:'y1',tension:.3,pointRadius:3,borderWidth:2.4},{label:'Clientes potenciales',type:'line',data:M.map(r=>r&&r.leads),borderColor:'#1f8a5b',backgroundColor:'#1f8a5b',yAxisID:'y1',tension:.3,pointRadius:3,borderWidth:2.4}]},options:{interaction:{mode:'index',intersect:false},scales:{x:gx,y:gy(),y1:{grid:{display:false},border:{display:false},beginAtZero:true}}}});
  const F=['spend','impr','clk','lpv','conv','leads'];const g={};meta.ads.filter(a=>a.m===MS).forEach(a=>{const k=nm(a.ad);const o=g[k]=g[k]||{ad:k,camp:a.camp,...Object.fromEntries(F.map(f=>[f,0]))};F.forEach(f=>o[f]+=+a[f]||0);});
  const ads=Object.values(g).sort((a,b)=>(b.leads-a.leads)||(b.lpv-a.lpv)).slice(0,6);const IMGS=window.ADIMG||{};
- $('v2mTs').textContent=`Ordenados por clientes potenciales y visitas a la landing · ${mL(MS)}. ${Object.keys(IMGS).length?'':'Sin acceso a las imágenes de Meta: se muestra el nombre del anuncio.'}`;
- $('v2mT').innerHTML=ads.map((a,i)=>topCard(i,a.ad,a.camp,IMGS[a.ad],[['Inversión',usd(a.spend)],['Leads',f0(a.leads)],['CPL',a.leads?usd(a.spend/a.leads):'—'],['Landing',f0(a.lpv)],['CTR',pct(a.impr?a.clk/a.impr*100:null)],['Conv.',f0(a.conv)]])).join('')||'<p class="note">Sin anuncios activos este mes.</p>';}
-const topCard=(i,name,sub,img,mets)=>`<article class="tc"><div class="tci">${img?`<img src="${R}${esc(img)}" alt="Creativo ${esc(name)}" loading="lazy">`:`<div class="tcn"><span>#${i+1}</span><b>${esc(name.replace(/_/g,' '))}</b></div>`}</div><div class="tcb"><div class="tct"><b>${esc(name)}</b>${i===0?'<span class="pill r">Top</span>':''}</div><small>${esc(sub||'')}</small><div class="tcm">${mets.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div></div></article>`;
+ $('v2mTs').textContent=`Ordenados por clientes potenciales y visitas a la landing · ${mL(MS)}. ${Object.keys(IMGS).length?'':'Meta no permite descargar las imágenes de los anuncios: cada tarjeta trae su nombre, los meses en que estuvo activo y el enlace a la Biblioteca de anuncios.'}`;
+ $('v2mT').innerHTML=ads.map((a,i)=>topCard(i,a.ad,a.camp,IMGS[a.ad],[['Inversión',usd(a.spend)],['Leads',f0(a.leads)],['CPL',a.leads?usd(a.spend/a.leads):'—'],['Landing',f0(a.lpv)],['CTR',pct(a.impr?a.clk/a.impr*100:null)],['Conv.',f0(a.conv)]],IMGS[a.ad]?null:[X.metaLib,'Buscar en la Biblioteca de anuncios de Meta'])).join('')||'<p class="note">Sin anuncios activos este mes.</p>';}
+const topCard=(i,name,sub,img,mets,lk)=>`<article class="tc"><div class="tci">${img?`<img src="${R}${esc(img)}" alt="Creativo ${esc(name)}" loading="lazy">`:`<div class="tcn"><span>#${i+1}</span><b>${esc(name.replace(/_/g,' '))}</b></div>`}</div><div class="tcb"><div class="tct"><b>${esc(name)}</b>${i===0?'<span class="pill r">Top</span>':''}</div><small>${esc(sub||'')}</small><div class="tcm">${mets.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>${lk?`<a class="tcl" href="${esc(lk[0])}" target="_blank" rel="noopener">${lk[1]} ↗</a>`:''}</div></article>`;
 
 function blockLIA(){const sec=$('liads');if(!sec)return;sec.querySelector('.sh').insertAdjacentHTML('afterend',`<div class="v2top"><div class="v2bar"><div><b>LinkedIn Ads · FT Group</b><span>Pauta B2B: inversión, alcance y clics al sitio</span></div>${msel()}</div><div class="mcs" id="v2aK"></div>
  <div class="grid g3">${box('v2aRI','Reach vs impresiones','Impresiones por mes y alcance de miembros únicos.')}${box('v2aLP','Clics a la landing page','Clics totales frente a clics que llegaron al sitio.')}${box('v2aCC','Average CPC vs average CPM','Costo medio por clic y por mil impresiones.')}</div>
  <div class="grid g2" style="margin-top:var(--gap)">${box('v2aSG','Segmentos de la audiencia pagada','Empresa, industria y tamaño de empresa de quienes vieron los anuncios en el mes elegido (Campaign Manager).',chips('v2aSk',[['company','Empresa'],['industry','Industria'],['size','Tamaño']],'company')+'<div id="v2aSw"></div>')}
- <div class="card v2"><div class="v2h"><h4>Top creativos del mes</h4><p class="sub">Ordenados por clics. Sin acceso a las imágenes de Campaign Manager: se muestra el nombre del anuncio.</p></div><div class="tops one" id="v2aT"></div></div></div></div>`);
+ <div class="card v2"><div class="v2h"><h4>Top creativos del mes</h4><p class="sub">Ordenados por clics. Cada tarjeta abre el anuncio en la Biblioteca de anuncios de LinkedIn.</p></div><div class="tops one" id="v2aT"></div></div></div></div>`);
  bindChips('v2aSk',k=>{SG=k;rSeg();});}
 let SG='company';
 function rSeg(){const a=(((X.liaSeg||{})[MS]||{})[SG]||[]).slice(0,10);const lab={company:'Empresa',industry:'Industria',size:'Tamaño de empresa'}[SG];
  if(!a.length){$('v2aSw').innerHTML=pend('LinkedIn Campaign Manager','Informe demográfico de '+lab.toLowerCase()+' (impresiones y clics por segmento).');return;}
  $('v2aSw').innerHTML='<div class="ch l"><canvas id="v2aSG"></canvas></div>';mk('v2aSG',{type:'bar',data:{labels:a.map(x=>x[0].length>30?x[0].slice(0,29)+'…':x[0]),datasets:[{label:'Impresiones',data:a.map(x=>x[1]),backgroundColor:a.map((x,i)=>i===0?ACC:NAVY),borderRadius:6,barThickness:14},...(a[0].length>2?[{label:'Clics',data:a.map(x=>x[2]||0),backgroundColor:SOFT,borderRadius:6,barThickness:14}]:[])]},options:{indexAxis:'y',scales:{x:gy(),y:{grid:{display:false},border:{display:false}}}}});}
 function rLIA(){const LMS=MSET.filter(m=>la.some(a=>a.m===m));const c=liaM(MS),p=liaM(prevM(MS));
- $('v2aK').innerHTML=c?[mcard('Spent',usd(c.spend),c.spend,p&&p.spend),mcard('Reach',f0(c.reach),c.reach,p&&p.reach,{pend:hasN(c.reach)?null:'pendiente Campaign Manager'}),mcard('Impresiones',f0(c.impr),c.impr,p&&p.impr),mcard('Landing visits',f0(c.lp),c.lp,p&&p.lp,{pend:hasN(c.lp)?null:'n/d: exportación desalineada'}),mcard('Average CPC',usd(c.cpc),c.cpc,p&&p.cpc,{inv:1})].join(''):`<p class="note">Sin pauta en LinkedIn en ${mL(MS)}.</p>`;
+ $('v2aK').innerHTML=c?[mcard('Spent',usd(c.spend),c.spend,p&&p.spend),mcard('Reach',f0(c.reach),c.reach,p&&p.reach,{pend:hasN(c.reach)?null:(isPart(MS)?'al cierre del mes':'sin dato')}),mcard('Impresiones',f0(c.impr),c.impr,p&&p.impr),mcard('Landing visits',f0(c.lp),c.lp,p&&p.lp,{pend:hasN(c.lp)?null:'sin dato del mes'}),mcard('Average CPC',usd(c.cpc),c.cpc,p&&p.cpc,{inv:1})].join(''):`<p class="note">Sin pauta en LinkedIn en ${mL(MS)}.</p>`;
  const M=LMS.map(liaM),lb=LMS.map(ml);
  mk('v2aRI',{type:'bar',data:{labels:lb,datasets:[{label:'Impresiones',data:M.map(r=>r.impr),backgroundColor:hl(LMS,SOFT,NAVY),borderRadius:6},{label:'Reach',type:'line',data:M.map(r=>r.reach),borderColor:ACC,backgroundColor:ACC,tension:.3,pointRadius:3,spanGaps:true}]},options:{scales:{x:gx,y:gy()}}});
  mk('v2aLP',{type:'bar',data:{labels:lb,datasets:[{label:'Clics',data:M.map(r=>r.clk),backgroundColor:hl(LMS,SOFT,NAVY),borderRadius:6},{label:'Clics a la landing',data:M.map(r=>r.lp),backgroundColor:hl(LMS,ACC+'88',ACC),borderRadius:6}]},options:{scales:{x:gx,y:gy()}}});
@@ -102,8 +103,8 @@ function rLIA(){const LMS=MSET.filter(m=>la.some(a=>a.m===m));const c=liaM(MS),p
  rSeg();
  const g={};la.filter(a=>a.m===MS).forEach(a=>{const k=nm(a.ad);const o=g[k]=g[k]||{ad:k,head:a.head,camp:a.camp,spend:0,impr:0,clk:0,conv:0};['spend','impr','clk','conv'].forEach(f=>o[f]+=+a[f]||0);});
  const lpBy={};(X.liaLP||[]).filter(a=>a.m===MS).forEach(a=>lpBy[nm(a.ad)]=(lpBy[nm(a.ad)]||0)+a.lp);
- const ads=Object.values(g).filter(a=>a.impr>0).sort((a,b)=>b.clk-a.clk).slice(0,4);
- $('v2aT').innerHTML=ads.map((a,i)=>topCard(i,a.ad,a.head||a.camp,null,[['Spent',usd(a.spend)],['Impr.',f0(a.impr)],['Clics',f0(a.clk)],['CTR',pct(a.clk/a.impr*100)],['CPC',usd(a.clk?a.spend/a.clk:null)],['Landing',hasN(lpBy[a.ad])?f0(lpBy[a.ad]):'—']])).join('')||'<p class="note">Sin anuncios activos este mes.</p>';}
+ const ads=Object.values(g).filter(a=>a.impr>0).sort((a,b)=>b.clk-a.clk).slice(0,4);const IDS=X.liaAdIds||{};
+ $('v2aT').innerHTML=ads.map((a,i)=>topCard(i,a.ad,a.head||a.camp,null,[['Spent',usd(a.spend)],['Impr.',f0(a.impr)],['Clics',f0(a.clk)],['CTR',pct(a.clk/a.impr*100)],['CPC',usd(a.clk?a.spend/a.clk:null)],['Landing',hasN(lpBy[a.ad])?f0(lpBy[a.ad]):'—']],(IDS[a.ad]||[]).length?['https://www.linkedin.com/ad-library/detail/'+IDS[a.ad][0],'Ver anuncio en LinkedIn']:null)).join('')||'<p class="note">Sin anuncios activos este mes.</p>';}
 
 function blockLI(){const sec=$('li');if(!sec)return;sec.querySelector('.sh').insertAdjacentHTML('afterend',`<div class="v2top"><div class="v2bar"><div><b>LinkedIn orgánico · ${NAME}</b><span>Alcance, clics y audiencia de la página</span></div>${msel()}</div><div class="mcs" id="v2lK"></div>
  <div class="grid g3">${box('v2lRI','Reach vs impresiones','Impresiones orgánicas frente a miembros únicos alcanzados.')}${box('v2lCL','Clics orgánicos','Clics en publicaciones y CTR (clics ÷ impresiones).')}${box('v2lER','Interacción vs visitas a la página','En orgánico no hay CPC ni CPM: se compara interacción y tráfico a la página.')}</div>
@@ -171,7 +172,7 @@ function placeLearn(){const Lr=learnings();const put=(id,arr,t)=>{const s=$(id);
 // ---------- montaje ----------
 function renderAll(){if(B==='FT'){rGA();rMeta();rLIA();}rLI();}
 if(B==='FT'){blockGA();blockMeta();blockLIA();}blockLI();
-document.querySelectorAll('.mselect').forEach(s=>s.addEventListener('change',e=>{MS=e.target.value;document.querySelectorAll('.mselect').forEach(x=>x.value=MS);renderAll();}));
+document.addEventListener('change',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('mselect')){MS=e.target.value;document.querySelectorAll('.mselect').forEach(x=>{if(x.value!==MS)x.value=MS;});renderAll();}});
 renderAll();placeLearn();
 const nu=document.querySelector('#notas ul');if(nu)nu.insertAdjacentHTML('beforeend',`<li><b>Tarjetas del mes:</b> el porcentaje compara el mes elegido con el mes anterior. En costos (CPC), una flecha hacia abajo es buena noticia.</li>${B==='FT'?`<li><b>GA4:</b> usuarios totales y por día, tiempo medio de interacción por usuario activo, páginas de destino y eventos extraídos de Google Analytics el 4 de diciembre de 2026 (junio empieza el 16, cuando se creó la propiedad). Engagement rate = sesiones con interacción ÷ sesiones. Un lead puede contar varias veces: noviembre tuvo 75 eventos generate_lead de 26 usuarios</li><li><b>Meta Ads:</b> CPC = costo por clic en el enlace; conversiones = clientes potenciales (evento Lead FT Group). Septiembre no trae alcance en la exportación.</li><li><b>LinkedIn Ads:</b> reach, clics a la landing y segmentos por empresa, industria y tamaño validados en Campaign Manager el 4 de diciembre de 2026, mes a mes (la inversión y las impresiones cuadran con la hoja). La exportación por anuncio de la hoja trae columnas desalineadas desde Conversions: conviene corregir esa importación</li>`:''}<li><b>LinkedIn orgánico:</b> no tiene inversión, CPC ni CPM; en su lugar se muestran alcance (impresiones únicas), clics, interacción y visitas a la página. Los segmentos son de seguidores.</li>`);
 })();
