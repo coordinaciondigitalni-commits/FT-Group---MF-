@@ -50,10 +50,10 @@ const SECS=B==='FT'?[
  {g:'General'},{id:'portada',t:'Portada'},{id:'cifras',t:'Cifras clave'},{id:'resumen',t:'Resumen ejecutivo'},{id:'redes',t:'Redes comparadas',i:'Comparar'},
  {g:'Orgánico'},{id:'fb',t:'Facebook',i:'FB'},{id:'ig',t:'Instagram',i:'IG'},{id:'li',t:'LinkedIn',i:'LI'},
  {g:'Pauta y sitio web'},{id:'meta',t:'Pauta Meta',i:'Ads'},{id:'galeria',t:'Galería de anuncios',i:'Ads'},{id:'liads',t:'Pauta LinkedIn',i:'Ads'},{id:'ga4',t:'Sitio web · GA4',i:'Web'},
- {g:'Cierre'},{id:'qa',t:'Respuestas clave',i:'Q&A'},{id:'plan',t:'Próximo mes'},{id:'notas',t:'Notas'}]:[
+ {g:'Cierre'},{id:'aprendizajes',t:'Aprendizajes del mes',i:'Learn'},{id:'qa',t:'Respuestas clave',i:'Q&A'},{id:'plan',t:'Próximo mes'},{id:'notas',t:'Notas'}]:[
  {g:'General'},{id:'portada',t:'Portada'},{id:'cifras',t:'Cifras clave'},{id:'resumen',t:'Resumen ejecutivo'},{id:'redes',t:'Redes comparadas',i:'Comparar'},
  {g:'Orgánico'},{id:'fb',t:'Facebook',i:'FB'},{id:'ig',t:'Instagram',i:'IG'},{id:'li',t:'LinkedIn',i:'LI'},
- {g:'Cierre'},{id:'qa',t:'Respuestas clave',i:'Q&A'},{id:'plan',t:'Próximo mes'},{id:'notas',t:'Notas'}];
+ {g:'Cierre'},{id:'aprendizajes',t:'Aprendizajes del mes',i:'Learn'},{id:'qa',t:'Respuestas clave',i:'Q&A'},{id:'plan',t:'Próximo mes'},{id:'notas',t:'Notas'}];
 (function(){let h='';SECS.forEach(s=>{if(s.g){h+=`<span class="side-h">${s.g}</span>`;return;}h+=`<a class="side-a" href="#${s.id}" data-t="${s.id}"><span class="side-dot"></span><span>${s.t}</span>${s.i?`<i>${s.i}</i>`:''}</a>`;});$('side-list').insertAdjacentHTML('beforeend',h);
  $('mnav').innerHTML=SECS.filter(s=>s.id).map(s=>`<a href="#${s.id}" data-t="${s.id}">${s.t}</a>`).join('')+`<a href="${R}${B==='FT'?'mf':'ft'}/index.html">${B==='FT'?'Mundo Flete':'FT Group'} →</a>`;})();
 
@@ -129,6 +129,7 @@ if(B==='FT'){
  ${card('Canales por mes','',chips('gaCk',[['s','Sesiones'],['l','Leads'],['e','Con interacción']],'s',1)+cv('cGAch'))}</div>
  ${find2(['<b>Menos tráfico, más intención.</b> Noviembre tuvo menos de la mitad de sesiones que agosto ('+f0(gs('2026-11'))+' frente a '+f0(gs('2026-08'))+'), pero '+f0(gl('2026-11'))+' leads frente a '+f0(gl('2026-08'))+'.','<b>Paid Social sostiene el negocio:</b> aportó 69 de los 75 leads de noviembre.','<b>Picos con causa.</b> El 16, 17 y 18 de noviembre sumaron 43 leads, en línea con los mejores días del anuncio de Laura.'],['Diversificar la fuente de leads: Organic Search y Organic Social aportan menos del 5% de las sesiones.','Crear una página de autodiagnóstico EOS como destino de anuncios y orgánico.','Marcar con UTM todos los enlaces de redes orgánicas.'])}</section>`;
 }
+H+=`<section class="sec" id="aprendizajes">${sh(null,'Aprendizajes del mes: hallazgos globales por plataforma','Cada tarjeta resume lo que aprendimos, la acción que proponemos y el impacto esperado.')}</section>`;
 H+=`<section class="sec" id="qa">${sh(null,'Respuestas clave','Cada tarjeta responde una de las preguntas del equipo con evidencia de Facebook, Instagram y LinkedIn.')}<div class="qa" id="qaG"></div></section>`;
 H+=`<section class="sec" id="plan">${sh(null,'Hacia dónde vamos: diciembre 2026 – enero 2027','Acciones concretas a partir de la evidencia del año, para mejorar y crecer.')}<div class="card"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><img src="${LOGO}" alt="" style="width:44px;height:44px;border-radius:10px"><h4>${NAME}: plan del próximo mes</h4></div><ol class="plan" id="planL" style="margin:0;padding-left:20px"></ol></div></section>`;
 H+=`<section class="sec" id="notas">${sh(null,'Notas de las cifras','Metodología y fuentes.')}<div class="card"><ul class="plan" style="margin:0;padding-left:18px">
@@ -310,4 +311,5 @@ function onScroll(){let cur=ids[0];const y=window.scrollY+window.innerHeight*.3;
  let past=true;links.forEach(a=>{const on=a.dataset.t===cur;a.classList.toggle('on',on);a.classList.toggle('past',past&&!on);if(on)past=false;});
  mlinks.forEach(a=>a.classList.toggle('on',a.dataset.t===cur));const act=links.find(a=>a.dataset.t===cur);if(act&&fill)fill.style.height=(act.offsetTop+act.offsetHeight/2-12)+'px';}
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+window.APP={D,B,R,C,NAME,mk,f0,f1,f2,usd,pct,ml,mL,esc,$,sum,chips,bindChips};
 })();
