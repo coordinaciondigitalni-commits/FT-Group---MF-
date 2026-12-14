@@ -26,7 +26,7 @@ const card=(t,ic,ins,acc,imp,plat)=>`<article class="lc"><header><div><span clas
 const box=(id,t,s)=>`<div class="card v2"><div class="v2h"><h4>${t}</h4><p class="sub">${s}</p></div><div class="ch"><canvas id="${id}"></canvas></div></div>`;
 
 sec.innerHTML=`<div class="sh"><div class="k">FT Group · <span class="plat">Pauta Meta y LinkedIn</span></div><h3>Cierre de pauta 2026 · hallazgos y recomendaciones para 2027</h3>
-<p>La pauta se detuvo el 14 de diciembre de 2026: las campañas de Meta (Nicaragua y Guatemala) quedaron desactivadas y la cuenta de LinkedIn Ads en pausa por un problema con el método de pago. Periodo analizado: junio a diciembre de 2026 (diciembre hasta el 14).</p></div>
+<p>La pauta de Meta (Nicaragua y Guatemala) y de LinkedIn Ads cerró el 14 de diciembre de 2026. Periodo analizado: junio a diciembre de 2026 (diciembre hasta el 14).</p></div>
 <div class="mcs">${[
  tile('Inversión total en pauta',usd(mSp+lSp),'Meta '+usd(mSp)+' · LinkedIn '+usd(lSp)),
  tile('Meta · clientes potenciales',f0(mLd),'CPL del año '+usd(mSp/mLd)),
@@ -59,12 +59,12 @@ sec.innerHTML=`<div class="sh"><div class="k">FT Group · <span class="plat">Pau
   'Activar la conversión "diagnóstico enviado" con el Insight Tag o usar formularios Lead Gen de LinkedIn; usarlo para audiencias de empresas de 200+ empleados y las industrias que más interactúan, con un tope de costo por lead. Asignarle 25–30% del presupuesto hasta que demuestre leads.',
   'Conversiones medidas en LinkedIn desde enero y costo por lead definido antes de subir la inversión.','LinkedIn'),
  card('Un lead no es una persona: hay que medir calidad','chart',
-  `Los ${f0(dic.leads)} clientes potenciales de Meta en diciembre y los eventos generate_lead de GA4 cuentan envíos, no personas: al 9 de diciembre, los 42 eventos generate_lead del mes venían de solo 8 usuarios. Hoy no hay forma de saber cuántos leads se convirtieron en reuniones o clientes.`,
-  'Separar en GA4 la fuente Meta y LinkedIn (utm_source), deduplicar leads por correo y registrar en el CRM el avance (lead calificado, reunión, propuesta, cliente) para medir "Más allá del CPL".',
+  `Los ${f0(dic.leads)} clientes potenciales de Meta en diciembre y los eventos generate_lead de GA4 cuentan envíos, no personas: al 9 de diciembre, los 42 eventos generate_lead del mes venían de solo 8 usuarios. Todos los anuncios ya llevan UTM, pero hoy no se sabe cuántos leads se convirtieron en reuniones o clientes.`,
+  'Guardar los UTM de cada anuncio junto con el lead en el formulario y el CRM, deduplicar leads por correo y registrar su avance (lead calificado, reunión, propuesta, cliente) para comparar campañas y anuncios "Más allá del CPL".',
   'Reportar en 2027 costo por lead calificado y por cliente, no solo CPL.','Meta y LinkedIn'),
- card('Antes de reactivar: resolver pagos y calendario','target',
-  'La cuenta de LinkedIn Ads está en pausa por un problema con el método de pago; las campañas de Meta terminaron el 14 de diciembre.',
-  'Actualizar la tarjeta en LinkedIn, definir presupuesto mensual 2027 (sugerido: 70% Meta / 30% LinkedIn), y reactivar en la segunda semana de enero con creativos nuevos y la medición del punto anterior lista.',
+ card('Antes de reactivar: presupuesto y calendario','target',
+  'La pauta de Meta y LinkedIn cerró el 14 de diciembre; la última quincena del año tuvo el CPL más alto desde octubre.',
+  'Definir presupuesto mensual 2027 (sugerido: 70% Meta / 30% LinkedIn), y reactivar en la segunda semana de enero con creativos nuevos y el seguimiento de leads del punto anterior listo.',
   'Pauta activa desde el 11 de enero de 2027 con medición completa.','Meta y LinkedIn')
 ].join('')}</div>
 <p class="note" style="margin-top:12px">* Diciembre hasta el 14. CPL de Meta = inversión ÷ clientes potenciales reportados por Meta (evento Lead). Fuentes: Administrador de anuncios de Meta, LinkedIn Campaign Manager y GA4, validados contra la Google Sheet "Data FT Group - MF".</p>`;
