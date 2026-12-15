@@ -348,3 +348,6 @@ body.ft .lc,body.ft .focus{border-bottom-color:#5b8fd6}
 .ddsum span{font-size:11px;color:var(--mut)}
 .dd .ch.l{height:320px}
 @media (max-width:760px){.ddsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.lc{display:flex;flex-direction:column}.lc .lbs{flex:1}
+.grid>.card>.tops,.grid>.card>.lgrid{flex:1 1 auto}

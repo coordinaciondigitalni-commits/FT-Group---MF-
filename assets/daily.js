@@ -47,6 +47,10 @@ if(B==='FT'){
 // Ajuste de cuadrícula: la última tarjeta de una fila incompleta ocupa el ancho restante
 window.__fixGrid=()=>document.querySelectorAll('.grid').forEach(g=>{const k=[...g.children].filter(x=>getComputedStyle(x).display!=='none'&&!x.hasAttribute('data-span-fixed'));const cols=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length;if(cols<2||!k.length)return;
  [...g.children].forEach(x=>{if(x.dataset.autospan){x.style.gridColumn='';delete x.dataset.autospan;}});
- const rem=k.length%cols;if(rem){const last=k[k.length-1];last.style.gridColumn=rem===1?'1 / -1':'span '+(cols-rem+1);last.dataset.autospan=1;}});
+ const rem=k.length%cols;if(rem){const last=k[k.length-1];last.style.gridColumn=rem===1?'1 / -1':'span '+(cols-rem+1);last.dataset.autospan=1;}
+ // si una tarjeta queda más baja que su fila, su gráfico crece para ocuparla (sin huecos en blanco)
+ requestAnimationFrame(()=>k.forEach(c=>{const chs=[...c.querySelectorAll('.ch')].filter(x=>x.offsetHeight>0);if(!chs.length)return;const ch=chs[chs.length-1];if(ch.dataset.h0)ch.style.height=ch.dataset.h0+'px';else ch.dataset.h0=ch.offsetHeight;
+  const b=c.getBoundingClientRect();let used=0;[...c.children].forEach(x=>{const r=x.getBoundingClientRect();if(r.height)used=Math.max(used,r.bottom-b.top)});const pad=parseFloat(getComputedStyle(c).paddingBottom)||0;const gap=b.height-used-pad;
+  if(gap>24){ch.style.height=Math.min(ch.offsetHeight+gap,520)+'px';ch.style.flex='none';}}));});
 window.addEventListener('load',()=>{__fixGrid();setTimeout(__fixGrid,1500);});window.addEventListener('resize',()=>{clearTimeout(window.__fgT);window.__fgT=setTimeout(__fixGrid,200);});
 })();
