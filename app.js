@@ -115,7 +115,7 @@ H+=`<section class="sec" id="creativos"></section>`;
 if(B==='FT'){
  H+=`<section class="sec" id="meta">${sh('Meta Ads','Pauta en Meta: cada anuncio, cada mes, validado','Exportaciones del Administrador de anuncios (1 jun – 2 dic 2026). El gasto por anuncio se validó contra el gasto por campaña.')}
  <div class="kpis" id="metaK"></div>
- <div class="grid g2">${card('Evolución mensual de la pauta','Diciembre incluye solo el 1 y 2. Barras resaltadas: etapa de captación (oct–nov).',chips('metaMk',[['spend','Inversión'],['leads','Leads'],['cpl','Costo por lead'],['conv','Conversaciones'],['lpv','Visitas a landing'],['ctr','CTR %'],['cpc','CPC'],['cpm','CPM'],['reach','Alcance']],'spend')+cv('cMeta'))}
+ <div class="grid g2">${card('Evolución mensual de la pauta','Diciembre llega al 14, día en que cerró la pauta. Barras resaltadas: etapa de captación (oct–dic).',chips('metaMk',[['spend','Inversión'],['leads','Leads'],['cpl','Costo por lead'],['conv','Conversaciones'],['lpv','Visitas a landing'],['ctr','CTR %'],['cpc','CPC'],['cpm','CPM'],['reach','Alcance']],'spend')+cv('cMeta'))}
  ${card('Consumo de video','% de reproducciones que llega a cada punto del video.',chips('vidK',[['line','Tendencia'],['bar','Embudo del mes']],'line',1)+`<select id="vidM" aria-label="Mes del embudo" style="display:none;margin-bottom:8px"></select>`+cv('cVid'))}</div>
  <div class="grid g2" style="margin-top:var(--gap)">${card('Inversión vs. resultados por anuncio','Cada burbuja es un anuncio acumulado. Tamaño = clics.',chips('bubK',[['leads','Leads'],['conv','Conversaciones'],['lpv','Visitas a landing']],'leads')+cv('cBub','l'))}
  ${card('Retención del video','Anuncios con 1,000+ reproducciones: curva de abandono.',cv('cRet','l'))}</div>
