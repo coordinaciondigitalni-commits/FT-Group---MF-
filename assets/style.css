@@ -319,3 +319,11 @@ body.ft .lc,body.ft .focus{border-bottom-color:#5b8fd6}
 .tcl,.lnk{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:#2b66b3;text-decoration:none}
 .tcl:hover,.lnk:hover{text-decoration:underline}
 .ph .lnk{color:#fff;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;margin-top:6px}
+
+/* creativos reales */
+.ad .im>img{object-position:top center}
+.ad.oc .im{aspect-ratio:4/5}
+.gal .ad .im:has(>img){aspect-ratio:4/5;background:#eef2f7}
+.ad .cp{font-size:11.5px;color:#3b4a5e;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lim .lvi{background:#eef2f7;overflow:hidden}.lim .lvi img{width:100%;height:auto;display:block}
+.tci img{object-position:top center}
