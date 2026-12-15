@@ -331,7 +331,7 @@ body.ft .lc,body.ft .focus{border-bottom-color:#5b8fd6}
 /* ===== Pulido de diseño: sin espacios vacíos ===== */
 .grid{align-items:stretch}
 .grid>.card{display:flex;flex-direction:column;min-width:0}
-.grid>.card>.ch,.grid>.card>div>.ch{flex:1 1 auto;height:auto;min-height:260px;max-height:420px}
+.grid>.card>.ch,.grid>.card>div>.ch{flex:1 1 auto;height:auto;min-height:260px}
 .grid>.card>.ch.s{min-height:210px}
 .grid>.card>.tbl,.grid>.card>.tw{flex:1 1 auto}
 .card h4{line-height:1.3}
