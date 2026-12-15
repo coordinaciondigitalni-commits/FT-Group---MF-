@@ -17,10 +17,10 @@ function widget(cfg){
   <div class="ddsum" id="${id}-s"></div><div class="ch l"><canvas id="${id}-c"></canvas></div>${cfg.note?`<p class="note" style="margin-top:8px">${cfg.note}</p>`:''}</div>`;
  const init=()=>{const sel=$(id+'-m');sel.value=months[months.length-1];let K=String(cfg.metrics[0][0]);
   const draw=()=>{const m=sel.value,[i,lab,fmt]=cfg.metrics.find(x=>String(x[0])===K);
-   const days=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),map={};cfg.rows.filter(r=>r[0].startsWith(m)).forEach(r=>map[r[0]]=r[i]);
+   const dim=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),map={};cfg.rows.filter(r=>r[0].startsWith(m)).forEach(r=>map[r[0]]=r[i]);const lastD=Math.max(...cfg.rows.filter(r=>r[0].startsWith(m)).map(r=>+r[0].slice(8))),days=m===months[months.length-1]?lastD:dim;
    const ds=[...Array(days)].map((_,k)=>m+'-'+String(k+1).padStart(2,'0')),vals=ds.map(d=>map[d]===undefined||map[d]===null?null:+map[d]);
    const got=vals.filter(v=>v!=null),tot=got.reduce((a,b)=>a+b,0),best=got.length?Math.max(...got):0,bi=vals.indexOf(best),F=v=>fmt==='usd'?usd(v):f0(v);
-   $(id+'-s').innerHTML=`<div><small>Suma de los días</small><b>${F(tot)}</b></div><div><small>Promedio diario</small><b>${F(got.length?tot/got.length:0)}</b></div><div><small>Mejor día</small><b>${got.length?F(best):'—'}</b><span>${bi>=0?(bi+1)+' de '+MN[+m.slice(5,7)-1]:''}</span></div><div><small>Días con datos</small><b>${got.length}</b><span>de ${days}</span></div>`;
+   $(id+'-s').innerHTML=`<div><small>Suma de los días</small><b>${F(tot)}</b></div><div><small>Promedio diario</small><b>${F(got.length?tot/got.length:0)}</b></div><div><small>Mejor día</small><b>${got.length?F(best):'—'}</b><span>${bi>=0?(bi+1)+' de '+MN[+m.slice(5,7)-1]:''}</span></div><div><small>Días con datos</small><b>${got.length}</b><span>de ${dim}${days<dim?' · datos al '+days+' de '+MN[+m.slice(5,7)-1]:''}</span></div>`;
    mk(id+'-c',{type:'bar',data:{labels:ds.map(d=>+d.slice(8)),datasets:[{label:lab,data:vals,backgroundColor:vals.map(v=>v===best&&v>0?C.hi:(cfg.color||C.p1)),borderRadius:4},{label:'Promedio 7 días',type:'line',data:ma7(vals),borderColor:C.hi,backgroundColor:C.hi,pointRadius:0,tension:.35,borderWidth:2.2,spanGaps:true}]},
     options:{scales:{x:{grid:{display:false},title:{display:true,text:MN[+m.slice(5,7)-1]}},y:{beginAtZero:true,ticks:{callback:v=>fmt==='usd'?'$'+v:v.toLocaleString('en-US')}}},plugins:{tooltip:{callbacks:{title:c=>c[0].label+' de '+MN[+m.slice(5,7)-1],label:c=>c.dataset.label+': '+(c.raw==null?'sin dato':F(c.raw))}}}}});};
   sel.onchange=draw;A.bindChips(id+'-k',k=>{K=k;draw();});draw();};
@@ -31,10 +31,10 @@ const cardOf=id=>{const c=$(id);return c&&c.closest('.card');};
 const gridOf=id=>{const c=$(id);return c&&(c.closest('.grid')||c.closest('.card'));};
 // Facebook e Instagram: reemplaza la tarjeta de "Noviembre día a día"
 const O=(DY.org||{})[B]||{};
-[['fb','Facebook','Espectadores'],['ig','Instagram','Alcance']].forEach(([n,nm,rk])=>{const old=cardOf(n+'-d');if(!old||!O[n])return;
+[['fb','Facebook','Espectadores'],['ig','Instagram','Alcance']].forEach(([n,nm,rk])=>{const old=cardOf(n+'-d');if(!old||!O[n])return;const grid=old.closest('.grid');
  const w=widget({title:nm+' · día a día',rows:O[n],color:NC[n]||C.p1,metrics:[[1,'Visualizaciones'],[2,rk],[3,'Interacciones'],[4,'Clics en el enlace'],[5,'Visitas al perfil'],[6,'Seguidores nuevos']],
   note:'Meta Business Suite entrega el detalle diario de noviembre y diciembre (diciembre al 14). Los meses anteriores están en la evolución mensual.'+(n==='ig'?' En Instagram las visualizaciones diarias pueden no sumar exactamente el total del mes que reporta Meta.':'')});
- if(!w)return;old.insertAdjacentHTML('afterend',w.html);old.remove();w.init();});
+ if(!w)return;old.remove();(grid||document.body).insertAdjacentHTML('afterend',w.html);w.init();});
 // LinkedIn orgánico (y patrocinado en FT)
 const L=(DY.li||{})[B];
 if(L){const mets=[[1,'Impresiones orgánicas'],[3,'Impresiones únicas'],[4,'Clics orgánicos'],[6,'Interacciones orgánicas']];if(B==='FT')mets.splice(1,0,[2,'Impresiones patrocinadas']),mets.push([5,'Clics patrocinados']);
@@ -44,4 +44,9 @@ if(B==='FT'){
  const mp={};(L||[]).forEach(r=>{if(r[2]||r[5])mp[r[0]]=[r[0],r[2],r[5],null]});(DY.liads||[]).forEach(r=>{mp[r[0]]=[r[0],r[2],r[3],r[1]]});
  place(widget({title:'LinkedIn Ads · día a día',rows:Object.values(mp).sort((a,b)=>a[0].localeCompare(b[0])),color:NC.li||C.p3,metrics:[[1,'Impresiones'],[2,'Clics'],[3,'Inversión','usd']],note:'Impresiones y clics patrocinados diarios de LinkedIn Page Analytics (todo el año). La inversión diaria está disponible para diciembre (Campaign Manager); en los demás meses la inversión se muestra mensual.'}),gridOf('cLIA'),'afterend');
 }
+// Ajuste de cuadrícula: la última tarjeta de una fila incompleta ocupa el ancho restante
+window.__fixGrid=()=>document.querySelectorAll('.grid').forEach(g=>{const k=[...g.children].filter(x=>getComputedStyle(x).display!=='none'&&!x.hasAttribute('data-span-fixed'));const cols=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length;if(cols<2||!k.length)return;
+ [...g.children].forEach(x=>{if(x.dataset.autospan){x.style.gridColumn='';delete x.dataset.autospan;}});
+ const rem=k.length%cols;if(rem){const last=k[k.length-1];last.style.gridColumn=rem===1?'1 / -1':'span '+(cols-rem+1);last.dataset.autospan=1;}});
+window.addEventListener('load',()=>{__fixGrid();setTimeout(__fixGrid,1500);});window.addEventListener('resize',()=>{clearTimeout(window.__fgT);window.__fgT=setTimeout(__fixGrid,200);});
 })();
