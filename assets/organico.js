@@ -50,3 +50,5 @@ if(B==='FT'&&gal&&X.length){
  <div class="gal">${X.map(a=>`<article class="ad"><div class="im"><img src="${R}${esc(a.img)}" alt="Creativo ${esc(a.ad)}" loading="lazy"></div><div class="bd"><div class="nm">${esc(a.ad)}</div><div class="mt"><div><small>Inversión 2026</small><b>${usd(a.spend)}</b></div></div></div></article>`).join('')}</div>`);
 }
 })();
+// Métricas: al pasar el cursor o tocar una tarjeta se ve su detalle completo
+window.addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.kpi,.mc,.kt,.kb').forEach(e=>{if(!e.title)e.title=e.innerText.replace(/\s*\n\s*/g,' · ').trim();}),1500));

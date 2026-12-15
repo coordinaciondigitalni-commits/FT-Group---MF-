@@ -24,7 +24,11 @@ Chart.defaults.font.family='Montserrat, system-ui, sans-serif';Chart.defaults.fo
 Chart.defaults.plugins.legend.labels.boxWidth=10;Chart.defaults.plugins.legend.labels.usePointStyle=true;Chart.defaults.maintainAspectRatio=false;
 Chart.defaults.plugins.tooltip.backgroundColor=C.p1;Chart.defaults.plugins.tooltip.titleFont={weight:'700'};Chart.defaults.elements.bar.borderRadius=6;
 const charts={};
-function mk(id,cfg){const sc=cfg.options&&cfg.options.scales;
+Chart.defaults.interaction={mode:'index',intersect:false,axis:'x'};Chart.defaults.hover={mode:'index',intersect:false};
+Chart.defaults.plugins.tooltip.padding=10;Chart.defaults.plugins.tooltip.boxPadding=4;Chart.defaults.plugins.tooltip.usePointStyle=true;
+Chart.defaults.plugins.tooltip.callbacks.label=function(c){const v=c.parsed&&typeof c.parsed==='object'?(c.chart.options.indexAxis==='y'?c.parsed.x:(c.parsed.y??c.parsed.r??c.raw)):c.raw;const n=typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:Math.abs(v)<100&&v%1?2:0}):v;const l=c.dataset.label||c.label||'';return (l?l+': ':'')+(n??'—')+(/%/.test(l)?(/%$/.test(String(n))?'':'%'):'');};
+function mk(id,cfg){cfg.options=cfg.options||{};const T=cfg.type,O=cfg.options;if(T==='doughnut'||T==='pie'||T==='bubble'||T==='scatter'){O.interaction={mode:'nearest',intersect:true,...(O.interaction||{})};O.hover={mode:'nearest',intersect:true};}else if(O.indexAxis==='y'){O.interaction={mode:'index',intersect:false,axis:'y',...(O.interaction||{})};O.hover={mode:'index',intersect:false,axis:'y'};}
+ const sc=cfg.options&&cfg.options.scales;
   if(sc&&sc.y1){const ns={};if(sc.x)ns.x=sc.x;ns.y=sc.y||{};ns.y1={...sc.y1,position:'right',grid:{display:false}};cfg.options.scales=ns;cfg.data.datasets.forEach(d=>{if(!d.yAxisID)d.yAxisID='y'});}
   if(charts[id])charts[id].destroy(); charts[id]=new Chart($(id),cfg); return charts[id];}
 const kpi=(l,v,s,c)=>`<div class="kpi" style="--c:${c||C.p1}"><small>${l}</small><b class="num">${v}</b><span>${s||''}</span></div>`;
