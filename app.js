@@ -52,7 +52,7 @@ $('corte').textContent=D.meta_updated;if($('corteCv'))$('corteCv').textContent=D
 // ---------------- índice ----------------
 const SECS=B==='FT'?[
  {g:'General'},{id:'portada',t:'Portada'},{id:'cifras',t:'Cifras clave'},{id:'resumen',t:'Resumen ejecutivo'},{id:'kpis',t:'Marco de KPIs',i:'KPI'},{id:'redes',t:'Redes comparadas',i:'Comparar'},
- {g:'Orgánico'},{id:'fb',t:'Facebook',i:'FB'},{id:'ig',t:'Instagram',i:'IG'},{id:'li',t:'LinkedIn',i:'LI'},{id:'creativos',t:'Creativos orgánicos 2026',i:'Galería'},
+ {g:'Orgánico'},{id:'fb',t:'Facebook',i:'FB'},{id:'ig',t:'Instagram',i:'IG'},{id:'li',t:'LinkedIn',i:'LI'},{id:'tiktok',t:'TikTok',i:'TT'},{id:'creativos',t:'Creativos orgánicos 2026',i:'Galería'},
  {g:'Pauta y sitio web'},{id:'meta',t:'Pauta Meta',i:'Ads'},{id:'galeria',t:'Galería de anuncios',i:'Ads'},{id:'liads',t:'Pauta LinkedIn',i:'Ads'},{id:'ga4',t:'Sitio web · GA4',i:'Web'},{id:'cierre',t:'Cierre pauta 2026 · 2027',i:'Ads'},
  {g:'Cierre'},{id:'aprendizajes',t:'Aprendizajes del mes',i:'Learn'},{id:'qa',t:'Respuestas clave',i:'Q&A'},{id:'plan',t:'Próximo mes'},{id:'notas',t:'Notas'}]:[
  {g:'General'},{id:'portada',t:'Portada'},{id:'cifras',t:'Cifras clave'},{id:'resumen',t:'Resumen ejecutivo'},{id:'kpis',t:'Marco de KPIs',i:'KPI'},{id:'redes',t:'Redes comparadas',i:'Comparar'},
@@ -111,6 +111,7 @@ ${card('Temas que conectan','Publicaciones de 2026 agrupadas por tema del copy.'
 ${card('Fortaleza de los llamados a la acción','Interacción mediana según el CTA del copy. Gris: sin CTA.',cv('li-cta','l'))}</div>
 <div class="grid g2" style="margin-top:var(--gap)">${card('Quién nos sigue','Seguidores de la página.',chips('li-sk',[['func','Función'],['sen','Nivel'],['ind','Industria'],['size','Tamaño de empresa'],['loc','Ubicación']],'func')+cv('li-s'))}<div id="li-h" style="margin-top:calc(-1*var(--gap))"></div></div></section>`;
 
+if(B==='FT')H+=`<section class="sec" id="tiktok"></section>`;
 H+=`<section class="sec" id="creativos"></section>`;
 if(B==='FT'){
  H+=`<section class="sec" id="meta">${sh('Meta Ads','Pauta en Meta: cada anuncio, cada mes, validado','Exportaciones del Administrador de anuncios (1 jun – 2 dic 2026). El gasto por anuncio se validó contra el gasto por campaña.')}
