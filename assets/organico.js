@@ -11,7 +11,7 @@ if(sec&&P.length){
  const months=[...new Set(P.map(p=>p.d.slice(0,7)))].sort().reverse();
  const tot=k=>P.reduce((a,p)=>a+(+p[k]||0),0);
  sec.innerHTML=`<div class="sh"><div class="k">${A.NAME} · <span class="plat">Facebook e Instagram</span></div><h3>Creativos orgánicos 2026</h3>
- <p>Todas las publicaciones del año en el feed de Facebook e Instagram, con su imagen y sus resultados según Meta Business Suite (al 15 de diciembre de 2026). No incluye historias. Las publicaciones cruzadas (publicadas a la vez en Facebook e Instagram) aparecen en dos tarjetas, una por red, con el resultado de cada plataforma por separado.</p></div>
+ <p>Todas las publicaciones del año en el feed de Facebook e Instagram, con su imagen y sus resultados según Meta Business Suite (al 20 de diciembre de 2026). No incluye historias. Las publicaciones cruzadas (publicadas a la vez en Facebook e Instagram) aparecen en dos tarjetas, una por red, con el resultado de cada plataforma por separado.</p></div>
  <div class="mcs">
   <div class="mc"><small>Publicaciones</small><b class="num">${f0(P.length)}</b><span><i>${P.filter(p=>p.fmt==='Reel'||p.fmt==='Video').length} reels o videos</i></span></div>
   <div class="mc"><small>Visualizaciones</small><b class="num">${f0(tot('views'))}</b><span><i>suma de todas las publicaciones</i></span></div>

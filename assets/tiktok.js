@@ -20,7 +20,7 @@ sec.innerHTML=`<div class="sh"><div class="k">FT Group · <span class="plat">Tik
 <a class="lnk" href="${esc(v.url)}" target="_blank" rel="noopener">Ver video en TikTok ↗</a></div></article>`).join('')}</div></div>
 ${box('tt-src','Fuente de tráfico','% de espectadores del video por origen.')}${box('tt-gen','Espectadores por género','% de espectadores.')}</div>
 <div class="grid" style="margin-top:var(--gap)">${box('tt-age','Espectadores por edad','% de espectadores del video por rango de edad.')}</div>
-<p class="note" style="margin-top:10px">Las visualizaciones de video de la cuenta (${f0(S(1))}) son mayores que las del video en su página (${f0(vids.reduce((a,v)=>a+v.views,0))}) porque TikTok cuenta en el total de la cuenta también las reproducciones repetidas y las de otras superficies. "Completo" = % de espectadores que vieron el video entero.</p>`;
+<p class="note" style="margin-top:10px">Visualizaciones de video de la cuenta (${f0(S(1))}) y del video en su ficha (${f0(vids.reduce((a,v)=>a+v.views,0))}) vienen de dos pantallas distintas de TikTok Analytics y no tienen por qué coincidir. "Completo" = % de espectadores que vieron el video entero.</p>`;
 const P=C.p1,ACC='#5b8fd6';
 const tr=T.traffic.slice(),rest=Math.max(0,+(100-tr.reduce((a,r)=>a+r[1],0)).toFixed(1));if(rest>0)tr.push(['Otras fuentes',rest]);
 mk('tt-src',{type:'doughnut',data:{labels:tr.map(r=>r[0]),datasets:[{data:tr.map(r=>r[1]),backgroundColor:[P,ACC,'#c9d6ea','#8fb0dc'],borderWidth:0}]},options:{cutout:'62%',plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>' '+c.label+': '+f1(c.parsed)+'%'}}}}});
