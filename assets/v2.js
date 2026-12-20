@@ -87,7 +87,7 @@ const topCard=(i,name,sub,img,mets,lk)=>`<article class="tc"><div class="tci">${
 
 function blockLIA(){const sec=$('liads');if(!sec)return;sec.querySelector('.sh').insertAdjacentHTML('afterend',`<div class="v2top"><div class="v2bar"><div><b>LinkedIn Ads · FT Group</b><span>Pauta B2B: inversión, alcance y clics al sitio</span></div>${msel()}</div><div class="mcs" id="v2aK"></div>
  <div class="grid g3">${box('v2aRI','Reach vs impresiones','Impresiones por mes y alcance de miembros únicos.')}${box('v2aLP','Clics a la landing page','Clics totales frente a clics que llegaron al sitio.')}${box('v2aCC','Average CPC vs average CPM','Costo medio por clic y por mil impresiones.')}</div>
- <div class="grid g2" style="margin-top:var(--gap)">${box('v2aSG','Segmentos de la audiencia pagada','Empresa, industria y tamaño de empresa de quienes vieron los anuncios en el mes elegido (Campaign Manager).',chips('v2aSk',[['company','Empresa'],['industry','Industria'],['size','Tamaño']],'company')+'<div id="v2aSw"></div>')}
+ <div class="grid g2" style="margin-top:var(--gap)">${box('v2aSG','Segmentos de la audiencia pagada','Empresa, industria y tamaño de empresa de quienes vieron los anuncios en el mes elegido.',chips('v2aSk',[['company','Empresa'],['industry','Industria'],['size','Tamaño']],'company')+'<div id="v2aSw"></div>')}
  <div class="card v2"><div class="v2h"><h4>Top creativos del mes</h4><p class="sub">Ordenados por clics. Cada tarjeta abre el anuncio en la Biblioteca de anuncios de LinkedIn.</p></div><div class="tops one" id="v2aT"></div></div></div></div>`);
  bindChips('v2aSk',k=>{SG=k;rSeg();});}
 let SG='company';
@@ -154,7 +154,7 @@ function learnings(){
     {label:'Leads del mejor anuncio · nov',val:f0(topAds[0]?topAds[0][1]:0),note:topAds[0]?esc(short(topAds[0][0].replace(/^PP[VL]_/,''))):'',type:'bar',series:topAds.map(x=>x[1]),labels:topAds.map(x=>short(x[0].replace(/^PP[VL]_/,'')))})];
   out.lia=[lcard('Precisión B2B a mayor costo','people',`CPM de ${usd(a1.cpm)} frente a ${usd(m1.cpmc)} en Meta, a cambio de llegar al decisor.`,'Segmentar por cargo, seniority, industria y tamaño de empresa.','Más tráfico de decisores y más reuniones.','LinkedIn Ads',
     {label:'Average CPC · nov',val:usd(a1.cpc),cur:a1.cpc,prev:a0.cpc,inv:1,series:LMS.map(m=>{const r=liaM(m);return r&&r.cpc?+r.cpc.toFixed(2):null;}),labels:LMS.map(ml),fmt:usdF}),
-   lcard('Clics que sí llegan al sitio','web','Desde agosto, cada clic pagado llega a la landing (validado en Campaign Manager); en junio solo 43%.','Mantener objetivo de visitas o conversiones y medir por costo por visita a la landing.','Costo real por visita para comparar con Meta.','LinkedIn Ads',
+   lcard('Clics que sí llegan al sitio','web','Desde agosto, cada clic pagado llega a la landing; en junio solo 43%.','Mantener objetivo de visitas o conversiones y medir por costo por visita a la landing.','Costo real por visita para comparar con Meta.','LinkedIn Ads',
     {label:'Clics a la landing · nov',val:f0(a1.lp),cur:a1.lp,prev:a0.lp,series:LMS.map(m=>{const r=liaM(m);return r?r.lp:null;}),labels:LMS.map(ml)})];
   out.ga=[lcard('Menos tráfico, más leads','web',`La mitad de sesiones que octubre, pero la tasa de lead subió de ${pct(g0.l/g0.s*100)} a ${pct(g1.l/g1.s*100)}.`,'Medir el sitio por leads y tasa de lead, no por volumen.','Base confiable para decidir inversión por CPL.','GA4',
     {label:'Leads del sitio · nov',val:f0(g1.l),cur:g1.l,prev:g0.l,series:S('l',gaM),labels:mlab}),

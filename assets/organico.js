@@ -11,7 +11,7 @@ if(sec&&P.length){
  const months=[...new Set(P.map(p=>p.d.slice(0,7)))].sort().reverse();
  const tot=k=>P.reduce((a,p)=>a+(+p[k]||0),0);
  sec.innerHTML=`<div class="sh"><div class="k">${A.NAME} · <span class="plat">Facebook e Instagram</span></div><h3>Creativos orgánicos 2026</h3>
- <p>Todas las publicaciones del año en el feed de Facebook e Instagram, con su imagen y sus resultados según Meta Business Suite (al 20 de diciembre de 2026). No incluye historias. Las publicaciones cruzadas (publicadas a la vez en Facebook e Instagram) aparecen en dos tarjetas, una por red, con el resultado de cada plataforma por separado.</p></div>
+ <p>Todas las publicaciones del año en el feed de Facebook e Instagram, con su imagen y sus resultados (al 20 de diciembre de 2026). No incluye historias. Las publicaciones cruzadas (publicadas a la vez en Facebook e Instagram) aparecen en dos tarjetas, una por red, con el resultado de cada plataforma por separado.</p></div>
  <div class="mcs">
   <div class="mc"><small>Publicaciones</small><b class="num">${f0(P.length)}</b><span><i>${P.filter(p=>p.fmt==='Reel'||p.fmt==='Video').length} reels o videos</i></span></div>
   <div class="mc"><small>Visualizaciones</small><b class="num">${f0(tot('views'))}</b><span><i>suma de todas las publicaciones</i></span></div>
@@ -46,7 +46,7 @@ if(sec&&P.length){
 // Pauta Meta: anuncios de 2026 fuera del periodo analizado (enero a mayo y pruebas)
 const X=window.ADEXTRA||[],gal=$('gal');
 if(B==='FT'&&gal&&X.length){
- gal.closest('.card').insertAdjacentHTML('beforeend',`<h4 style="margin:22px 0 6px">Otros anuncios de 2026</h4><p class="note" style="margin:0 0 12px">Campañas de enero a mayo y pruebas cortas que no forman parte del periodo analizado (junio a diciembre). Inversión acumulada en 2026 según el Administrador de anuncios.</p>
+ gal.closest('.card').insertAdjacentHTML('beforeend',`<h4 style="margin:22px 0 6px">Otros anuncios de 2026</h4><p class="note" style="margin:0 0 12px">Campañas de enero a mayo y pruebas cortas que no forman parte del periodo analizado (junio a diciembre). Inversión acumulada en 2026.</p>
  <div class="gal">${X.map(a=>`<article class="ad"><div class="im"><img src="${R}${esc(a.img)}" alt="Creativo ${esc(a.ad)}" loading="lazy"></div><div class="bd"><div class="nm">${esc(a.ad)}</div><div class="mt"><div><small>Inversión 2026</small><b>${usd(a.spend)}</b></div></div></div></article>`).join('')}</div>`);
 }
 })();

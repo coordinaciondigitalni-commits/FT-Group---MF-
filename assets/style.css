@@ -388,3 +388,18 @@ p,li,.lb p,.cp,.find li,.q p{overflow-wrap:anywhere}
 .lc:has(>.lm) .lbs{flex:0 0 auto}
 .lc:has(>.lm) .lbs>.lb:last-child{margin-top:0}
 .lgrid>.lc.wide>.lm{flex:none}
+/* TikTok: video a la izquierda, gráficos a la derecha, sin huecos */
+.tt-g{display:grid;grid-template-columns:minmax(250px,.85fr) minmax(0,2fr);gap:var(--gap);align-items:stretch}
+.tt-g>.tt-v{display:flex;flex-direction:column}.tt-g>.tt-v .gal{grid-template-columns:1fr;flex:1}
+.tt-g>.tt-v .ad.oc{height:100%}.tt-g>.tt-v .ad .im{aspect-ratio:auto;flex:1;min-height:300px}
+.tt-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:var(--gap)}
+.tt-r .card .ch{height:230px}.tt-r>.tt-a{grid-column:1/-1;display:flex}.tt-r>.tt-a>.card{flex:1;display:flex;flex-direction:column}.tt-r>.tt-a .ch{flex:1;min-height:220px;height:auto}
+@media(max-width:980px){.tt-g{grid-template-columns:1fr}.tt-r{grid-template-columns:1fr}}
+/* Hallazgos: las dos columnas igual de altas, sin espacio vacío */
+.find .two>div{display:flex;flex-direction:column}.find .two>div>ul{flex:1;grid-auto-rows:1fr}
+/* Tarjetas del marco de KPIs: las métricas se reparten el alto de la tarjeta */
+.kc>.kts{flex:1;grid-auto-rows:1fr}
+.gal{grid-auto-flow:row dense}
+.gal>.ad.feat>.im{aspect-ratio:auto;flex:1;min-height:0}
+.gal>.lim.feat .lvi{flex:1;display:flex;align-items:center}.gal>.lim.feat .lvi img{width:100%}
+.gal>.ad.wide>.bd{justify-content:center;gap:10px}

@@ -65,7 +65,7 @@ sec.innerHTML=`<div class="sh"><div class="k">FT Group · <span class="plat">Pau
   'Retomarla solo con presupuesto propio, textos y landing adaptados a Guatemala y una prueba de 4 semanas con tope de CPL.',
   'CPL en Guatemala igual o menor a US$35; si no se alcanza en 4 semanas, pausar.','Meta',{label:'CPL Guatemala',val:usd(gt.cpl),sub:'Nicaragua: '+usd(ni.cpl),type:'hbar',labels:['Guatemala','Nicaragua'],data:[gt.cpl||0,ni.cpl||0],fmt:usd}),
  card('LinkedIn genera tráfico calificado, pero no se mide la conversión','people',
-  `Con ${usd(lSp)} LinkedIn llevó ${f0(lLp)} clics a la landing (${usd(lSp/lLp)} cada uno, ${f0(lImp)} impresiones), con CTR de 2–3%; sin embargo Campaign Manager solo registra ${f0(liConv)} conversiones en el año y su CPM de diciembre (${usd(LIA['2026-12'].spend/LIA['2026-12'].impr*1000)}) es unas cuatro veces el de Meta.`,
+  `Con ${usd(lSp)} LinkedIn llevó ${f0(lLp)} clics a la landing (${usd(lSp/lLp)} cada uno, ${f0(lImp)} impresiones), con CTR de 2–3%; sin embargo solo se registraron ${f0(liConv)} conversiones en el año y su CPM de diciembre (${usd(LIA['2026-12'].spend/LIA['2026-12'].impr*1000)}) es unas cuatro veces el de Meta.`,
   'Activar la conversión "diagnóstico enviado" con el Insight Tag o usar formularios Lead Gen de LinkedIn; usarlo para audiencias de empresas de 200+ empleados y las industrias que más interactúan, con un tope de costo por lead. Asignarle 25–30% del presupuesto hasta que demuestre leads.',
   'Conversiones medidas en LinkedIn desde enero y costo por lead definido antes de subir la inversión.','LinkedIn',{label:'Costo por clic a la landing',val:usd(lSp/lLp),sub:f0(lLp)+' clics · clics a la landing por mes',type:'bar',labels:MS.map(m=>LAB[m]),data:L.map(r=>r.lp||0),hl:i=>i===6}),
  card('Un lead no es una persona: hay que medir calidad','chart',
@@ -77,7 +77,7 @@ sec.innerHTML=`<div class="sh"><div class="k">FT Group · <span class="plat">Pau
   'Definir presupuesto mensual 2027 (sugerido: 70% Meta / 30% LinkedIn), y reactivar en la segunda semana de enero con creativos nuevos y el seguimiento de leads del punto anterior listo.',
   'Pauta activa desde el 11 de enero de 2027 con medición completa.','Meta y LinkedIn',{label:'Inversión 2026',val:usd(mSp+lSp),sub:'Meta '+f0(mSp/(mSp+lSp)*100)+'% · LinkedIn '+f0(lSp/(mSp+lSp)*100)+'% · sugerido 70/30',type:'hbar',labels:['Meta','LinkedIn'],data:[mSp,lSp],fmt:usd})
 ].join('')}</div>
-<p class="note" style="margin-top:12px">* Diciembre hasta el 14. CPL de Meta = inversión ÷ clientes potenciales reportados por Meta (evento Lead). Fuentes: Administrador de anuncios de Meta, LinkedIn Campaign Manager y GA4, validados contra la Google Sheet "Data FT Group - MF".</p>`;
+<p class="note" style="margin-top:12px">* Diciembre hasta el 14. CPL de Meta = inversión ÷ clientes potenciales reportados por Meta (evento Lead).</p>`;
 
 drawMini();
 const labels=MS.map(m=>LAB[m]);

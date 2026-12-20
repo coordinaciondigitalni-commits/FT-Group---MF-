@@ -33,16 +33,16 @@ const gridOf=id=>{const c=$(id);return c&&(c.closest('.grid')||c.closest('.card'
 const O=(DY.org||{})[B]||{};
 [['fb','Facebook','Espectadores'],['ig','Instagram','Alcance']].forEach(([n,nm,rk])=>{const old=cardOf(n+'-d');if(!old||!O[n])return;const grid=old.closest('.grid');
  const w=widget({title:nm+' · día a día',rows:O[n],color:NC[n]||C.p1,metrics:[[1,'Visualizaciones'],[2,rk],[3,'Interacciones'],[4,'Clics en el enlace'],[5,'Visitas al perfil'],[6,'Seguidores nuevos']],
-  note:'Meta Business Suite entrega el detalle diario de noviembre y diciembre (diciembre al 20). Los meses anteriores están en la evolución mensual.'+(n==='ig'?' En Instagram las visualizaciones diarias pueden no sumar exactamente el total del mes que reporta Meta.':'')});
+  note:'Detalle diario de noviembre y diciembre (diciembre al '+(+((O[n]||[]).slice(-1)[0]||['00000000'])[0].slice(8))+'). Los meses anteriores están en la evolución mensual.'+(n==='ig'?' En Instagram las visualizaciones diarias pueden no sumar exactamente el total del mes que reporta Meta.':'')});
  if(!w)return;old.remove();(grid||document.body).insertAdjacentHTML('afterend',w.html);w.init();});
 // LinkedIn orgánico (y patrocinado en FT)
 const L=(DY.li||{})[B];
 if(L){const mets=[[1,'Impresiones orgánicas'],[3,'Impresiones únicas'],[4,'Clics orgánicos'],[6,'Interacciones orgánicas']];if(B==='FT')mets.splice(1,0,[2,'Impresiones patrocinadas']),mets.push([5,'Clics patrocinados']);
- place(widget({title:'LinkedIn · día a día',rows:L,color:NC.li||C.p3,metrics:mets,note:'Fuente: LinkedIn Page Analytics (Metrics). LinkedIn publica sus datos con hasta 2 días de retraso: diciembre llega al día 12.'}),gridOf('li-m'),'afterend');}
+ place(widget({title:'LinkedIn · día a día',rows:L,color:NC.li||C.p3,metrics:mets,note:'LinkedIn publica sus datos con hasta 2 días de retraso: diciembre llega al día '+(+(L.slice(-1)[0]||['00000000'])[0].slice(8))+'.'}),gridOf('li-m'),'afterend');}
 if(B==='FT'){
- place(widget({title:'Meta Ads · día a día',rows:DY.meta||[],color:C.p1,metrics:[[1,'Inversión','usd'],[6,'Clientes potenciales'],[3,'Visitas a la landing'],[4,'Clics en el enlace'],[2,'Impresiones'],[5,'Conversaciones']],note:'Suma de todas las campañas por día, según el Administrador de anuncios (junio a diciembre; la pauta cerró el 14 de diciembre). Los días sin barra no tuvieron campañas activas.'}),gridOf('cMeta'),'afterend');
+ place(widget({title:'Meta Ads · día a día',rows:DY.meta||[],color:C.p1,metrics:[[1,'Inversión','usd'],[6,'Clientes potenciales'],[3,'Visitas a la landing'],[4,'Clics en el enlace'],[2,'Impresiones'],[5,'Conversaciones']],note:'Suma de todas las campañas por día (junio a diciembre; la pauta cerró el 14 de diciembre). Los días sin barra no tuvieron campañas activas.'}),gridOf('cMeta'),'afterend');
  const mp={};(L||[]).forEach(r=>{if(r[2]||r[5])mp[r[0]]=[r[0],r[2],r[5],null]});(DY.liads||[]).forEach(r=>{mp[r[0]]=[r[0],r[2],r[3],r[1]]});
- place(widget({title:'LinkedIn Ads · día a día',rows:Object.values(mp).sort((a,b)=>a[0].localeCompare(b[0])),color:NC.li||C.p3,metrics:[[1,'Impresiones'],[2,'Clics'],[3,'Inversión','usd']],note:'Impresiones y clics patrocinados diarios de LinkedIn Page Analytics (todo el año). La inversión diaria está disponible para diciembre (Campaign Manager); en los demás meses la inversión se muestra mensual.'}),gridOf('cLIA'),'afterend');
+ place(widget({title:'LinkedIn Ads · día a día',rows:Object.values(mp).sort((a,b)=>a[0].localeCompare(b[0])),color:NC.li||C.p3,metrics:[[1,'Impresiones'],[2,'Clics'],[3,'Inversión','usd']],note:'Impresiones y clics patrocinados diarios de todo el año. La inversión diaria está disponible para diciembre; en los demás meses se muestra mensual.'}),gridOf('cLIA'),'afterend');
 }
 // Ajuste de cuadrícula: la última tarjeta de una fila incompleta ocupa el ancho restante
 window.__fixGrid=()=>document.querySelectorAll('.grid').forEach(g=>{const k=[...g.children].filter(x=>getComputedStyle(x).display!=='none'&&!x.hasAttribute('data-span-fixed'));const cols=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length;if(cols<2||!k.length)return;
