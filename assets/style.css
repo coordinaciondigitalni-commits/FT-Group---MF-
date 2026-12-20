@@ -382,3 +382,9 @@ p,li,.lb p,.cp,.find li,.q p{overflow-wrap:anywhere}
 .lc .lbs{display:flex;flex-direction:column;gap:8px}
 .lc .lbs>.lb:last-child{margin-top:auto;background:var(--ice);border-radius:10px;padding:8px 10px}
 .lgrid>.lc.wide .lbs{display:grid}.lgrid>.lc.wide .lbs>.lb:last-child{margin-top:0}
+.lc>.lm{flex:1 1 auto;align-items:stretch}
+.lc>.lm .lms{height:auto!important;min-height:64px;position:relative}
+.lc>.lm.bar{grid-template-rows:auto minmax(96px,1fr)}
+.lc:has(>.lm) .lbs{flex:0 0 auto}
+.lc:has(>.lm) .lbs>.lb:last-child{margin-top:0}
+.lgrid>.lc.wide>.lm{flex:none}
