@@ -412,3 +412,9 @@ p,li,.lb p,.cp,.find li,.q p{overflow-wrap:anywhere}
 .ad .mt{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
 .ad .mt>div{min-width:0}
 .ad .mt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Revisión fina: nada cortado ni desbordado */
+.tcb small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.mcs .mc small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25;min-height:2.5em;display:flex;align-items:center;justify-content:center}
+.pill{white-space:nowrap;min-width:max-content}
+.gal>.lim>.lvi{aspect-ratio:3/4;overflow:hidden}.gal>.lim>.lvi img{width:100%;height:100%;object-fit:cover;object-position:top}
+.lmv small{white-space:normal;line-height:1.25}.lmv span{white-space:normal}
