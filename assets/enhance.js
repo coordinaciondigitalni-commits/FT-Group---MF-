@@ -11,7 +11,7 @@ function fill(g){const k=[...g.children].filter(x=>x.offsetParent!==null||getCom
 function run(){$$('.lgrid').forEach(fill);$$('.gal').forEach(fill);$$('.qa').forEach(fill);$$('.find').forEach(enFind);$$('.qa .q').forEach(enQA);}
 // 2) Hallazgos: cada punto con su cifra clave destacada; las acciones como pasos numerados
 const NUM=/(?:US)?\$\s?[\d.,]*\d|\d[\d.,]*\s?%|\b\d[\d.,]*(?:\s(?:mil|leads|clics|sesiones|posts|anuncios|seguidores|impresiones))?/gi;
-const key=t=>{for(const m of t.matchAll(NUM)){const v=m[0].replace(/\s+/g,' ').trim();if(/^20\d\d$/.test(v)||/^\d$/.test(v))continue;return v;}return '';};
+const key=t=>{for(const m of t.matchAll(NUM)){const v=m[0].replace(/\s+/g,' ').trim();const w=v.replace(/[.,]+$/,'');if(/^20\d\d$/.test(w)||/^\d$/.test(w))continue;return w;}return '';};
 function badge(li){if(li.dataset.en)return;li.dataset.en=1;const v=key(li.textContent);li.innerHTML=`<span class="fv${v?'':' e'}">${v||'•'}</span><span class="ft">${li.innerHTML}</span>`;li.classList.add('fi');}
 function enFind(f){if(f.dataset.en)return;const uls=$$('ul',f);if(!uls.length)return;f.dataset.en=1;
  uls.forEach((ul,j)=>{const h=(ul.previousElementSibling||{}).textContent||'';const isAct=/hacer|acci|crecer/i.test(h)||(uls.length>1&&j===1);

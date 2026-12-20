@@ -372,3 +372,7 @@ p,li,.sub,.note,.cp,.lb p,.sh p,.find li,.q p{text-align:justify;text-justify:in
 body.ft .find .sn{background:#5b8fd6}
 .find .ft{font-size:13px;line-height:1.45}
 .q .qv{float:right;margin:0 0 6px 10px;padding:5px 10px;border-radius:10px;background:var(--p1);color:#fff;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.gal>.lim.wide{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:24px;align-content:center;align-items:start}
+.gal>.lim.wide>.lvi{grid-column:1;grid-row:1/span 8;align-self:center;border-radius:10px;margin:12px 0 12px 12px}
+.gal>.lim.wide>*:not(.lvi){grid-column:2}
+@media(max-width:720px){.gal>.lim.wide{display:block}}
