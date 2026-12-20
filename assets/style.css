@@ -378,3 +378,4 @@ body.ft .find .sn{background:#5b8fd6}
 @media(max-width:720px){.gal>.lim.wide{display:block}}
 .lc>.lm{flex:0 0 auto}.lm .lms{min-height:64px}.lm.bar .lms{height:96px;min-height:96px}
 p,li,.lb p,.cp,.find li,.q p{overflow-wrap:anywhere}
+.lm.bar{height:auto;overflow:visible;margin-top:0;background:var(--ice)}
