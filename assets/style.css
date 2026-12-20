@@ -404,3 +404,4 @@ p,li,.lb p,.cp,.find li,.q p{overflow-wrap:anywhere}
 .gal>.lim.feat .lvi{flex:1 1 auto;display:block;position:relative;min-height:220px;background:#fff}.gal>.lim.feat .lvi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .gal>.ad.wide>.bd{justify-content:center;gap:10px}
 .gal>.ad.feat>.im{background:linear-gradient(135deg,#24385a,#101d30)}.gal>.ad.feat>.im>img{object-fit:contain;object-position:center}
+.lim .ft{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}.lim .ft b{overflow-wrap:anywhere}
