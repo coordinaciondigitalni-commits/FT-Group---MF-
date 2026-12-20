@@ -9,7 +9,7 @@ function fill(g){const k=[...g.children].filter(x=>x.offsetParent!==null||getCom
  const last=k.slice(-r),base=Math.floor(c/r),extra=c%r;
  last.forEach((x,i)=>{const sp=base+(i<extra?1:0);x.style.gridColumn='span '+sp;x.dataset.fx=1;if(sp>1)x.classList.add('wide');});}
 // nombres largos (PPV_AD2_EOS_...) pueden cortarse en los guiones bajos para que el texto justificado no deje huecos
-function brk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[A-Za-z0-9]_[A-Za-z0-9]/.test(n.nodeValue)&&n.parentElement&&n.parentElement.closest('p,li,.cp')&&!n.parentElement.closest('a,script,style')?1:3});const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>n.nodeValue=n.nodeValue.replace(/_(?!\u200b)/g,'_\u200b'));}
+function brk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[A-Za-z0-9]_[A-Za-z0-9]/.test(n.nodeValue)&&n.parentElement&&n.parentElement.closest('p,li,.cp,.nm,h4,h5,small,.tcb')&&!n.parentElement.closest('a,script,style')?1:3});const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>n.nodeValue=n.nodeValue.replace(/_(?!\u200b)/g,'_\u200b'));}
 // Galerías: se elige el número de columnas para que las filas queden completas; si no se puede,
 // las tarjetas de la última fila se ensanchan por igual hasta cubrir el ancho (sin huecos).
 function fillGal(g){const k=[...g.children].filter(x=>getComputedStyle(x).display!=='none');
