@@ -405,3 +405,10 @@ p,li,.lb p,.cp,.find li,.q p{overflow-wrap:anywhere}
 .gal>.ad.wide>.bd{justify-content:center;gap:10px}
 .gal>.ad.feat>.im{background:linear-gradient(135deg,#24385a,#101d30)}.gal>.ad.feat>.im>img{object-fit:contain;object-position:center}
 .lim .ft{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}.lim .ft b{overflow-wrap:anywhere}
+/* Galerías: misma altura de imagen en todas las tarjetas y cajas de métricas que cubren su texto */
+.gal .ad>.im{aspect-ratio:4/5!important}
+.gal .ad>.im>img[src$="logo_ft.jpg"],.gal .ad>.im>img[src$="logo_mf.jpg"]{object-fit:contain;padding:22%;background:#fff}
+.ad .bd{flex:1;align-content:start}
+.ad .mt{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
+.ad .mt>div{min-width:0}
+.ad .mt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
