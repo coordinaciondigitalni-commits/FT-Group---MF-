@@ -47,6 +47,7 @@ const gaLeads=sum(ga.daily,'l'), gaSes=sum(ga.daily,'s');
 const gl=m=>ga.daily.filter(d=>d.d.startsWith(m)).reduce((s,d)=>s+d.l,0), gs=m=>ga.daily.filter(d=>d.d.startsWith(m)).reduce((s,d)=>s+d.s,0);
 const novM=meta.monthly.find(m=>m.m==='2026-11'), octM=meta.monthly.find(m=>m.m==='2026-10');
 const visOrg=sum(org.fb,'vo')+sum(org.ig,'vo'), intOrg=sum(org.fb,'int')+sum(org.ig,'int'), folAll=sum(org.fb,'fol')+sum(org.ig,'fol')+sum(L.monthly,'folTot');
+(function(){try{const r=((window.DAILY||{}).org||{})[B]||{};const ds=[...(r.fb||[]),...(r.ig||[])].map(x=>x[0]).sort();const l=ds[ds.length-1];if(l){const MM=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];D.meta_updated=(+l.slice(8))+' de '+MM[+l.slice(5,7)-1]+' de '+l.slice(0,4);}}catch(e){}})();
 $('corte').textContent=D.meta_updated;if($('corteCv'))$('corteCv').textContent=D.meta_updated;
 
 // ---------------- índice ----------------
