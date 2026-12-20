@@ -110,7 +110,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12.3px}
 .pill{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--ice);color:var(--p1);white-space:nowrap}
 .pill.r{background:var(--hi);color:#fff}.pill.n{background:var(--p1);color:#fff}
 body.ft .pill.r{background:#3e5f8f}
-.bar{height:5px;background:var(--ice);border-radius:3px;margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p1)}
+.bar:not(.lm){height:5px;background:var(--ice);border-radius:3px;margin-top:4px;overflow:hidden}.bar:not(.lm) i{display:block;height:100%;background:var(--p1)}
 .find{background:linear-gradient(135deg,#fff,#f6f8fc);border-radius:18px;padding:18px 20px;border-left:6px solid var(--findb);box-shadow:var(--cardsh);margin-top:var(--gap)}
 .find h4{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--findh);font-weight:800}
 .find ul{margin:0;padding-left:18px;display:grid;gap:7px}
