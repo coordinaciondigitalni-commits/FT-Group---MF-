@@ -21,7 +21,7 @@ function fillGal(g){const k=[...g.children].filter(x=>getComputedStyle(x).displa
  g.style.gridTemplateColumns=`repeat(${c*r},minmax(0,1fr))`;k.forEach((x,i)=>{x.style.gridColumn='span '+(i>=n-r?c:r);});}
 function run(){brk();$$('.lgrid').forEach(fill);$$('.gal').forEach(fillGal);$$('.qa').forEach(fill);$$('.find').forEach(enFind);}
 // 2) Hallazgos: cada punto con su cifra clave destacada; las acciones como pasos numerados
-const NUM=/(?:US)?\$\s?[\d.,]*\d|\d[\d.,]*\s?%|\b\d[\d.,]*(?:\s(?:mil|leads|clics|sesiones|posts|anuncios|seguidores|impresiones))?/gi;
+const NUM=/\b\d{1,3}\s?[-–]\s?\d{1,3}\b(?!\s?%)|(?:US)?\$\s?[\d.,]*\d|\d[\d.,]*\s?%|\b\d[\d.,]*(?:\s(?:mil|leads|clics|sesiones|posts|anuncios|seguidores|impresiones))?/gi;
 const key=t=>{for(const m of t.matchAll(NUM)){const v=m[0].replace(/\s+/g,' ').trim();const w=v.replace(/[.,]+$/,'');if(/^20\d\d$/.test(w)||/^\d$/.test(w))continue;return w;}return '';};
 function badge(li){if(li.dataset.en)return;li.dataset.en=1;const v=key(li.textContent);li.innerHTML=`<span class="fv${v?'':' e'}">${v||'•'}</span><span class="ft">${li.innerHTML}</span>`;li.classList.add('fi');}
 function enFind(f){if(f.dataset.en)return;const uls=$$('ul',f);if(!uls.length)return;f.dataset.en=1;
