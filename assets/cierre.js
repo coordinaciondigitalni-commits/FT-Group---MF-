@@ -32,7 +32,7 @@ const drawMini=()=>MINI.forEach(m=>{const h=m.type==='hbar',fm=m.fmt||f0,n=m.dat
   pointRadius:m.data.map((x,i)=>m.type==='line'&&i===n-1?3.5:0),pointBackgroundColor:ACC,
   backgroundColor:m.data.map((x,i)=>(m.hl?m.hl(i):(h&&i===0))?C.p1:(h?SOFT:ACC)),borderRadius:4,maxBarThickness:h?14:18}]},
   options:{indexAxis:h?'y':'x',plugins:{legend:{display:false},tooltip:{displayColors:false,callbacks:{label:c=>fm(c.raw)}}},
-  scales:{x:{display:!h,grid:{display:false},border:{display:false},ticks:{font:{size:9},color:'#6b7b92'}},y:{display:h,beginAtZero:true,grid:{display:false},border:{display:false},ticks:{font:{size:9.5},color:'#6b7b92'}}},layout:{padding:{top:4,right:6}}}});});
+  scales:{x:{display:!h,grid:{display:false},border:{display:false},ticks:{font:{size:9},color:'#6b7b92',maxRotation:0,autoSkip:true,maxTicksLimit:4}},y:{display:h,beginAtZero:true,grid:{display:false},border:{display:false},ticks:{font:{size:9.5},color:'#6b7b92'}}},layout:{padding:{top:4,right:6}}}});});
 const box=(id,t,s)=>`<div class="card v2"><div class="v2h"><h4>${t}</h4><p class="sub">${s}</p></div><div class="ch"><canvas id="${id}"></canvas></div></div>`;
 
 sec.innerHTML=`<div class="sh"><div class="k">FT Group · <span class="plat">Pauta Meta y LinkedIn</span></div><h3>Cierre de pauta 2026 · hallazgos y recomendaciones para 2027</h3>

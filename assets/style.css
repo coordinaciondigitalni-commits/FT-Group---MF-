@@ -379,3 +379,6 @@ body.ft .find .sn{background:#5b8fd6}
 .lc>.lm{flex:0 0 auto}.lm .lms{min-height:64px}.lm.bar .lms{height:96px;min-height:96px}
 p,li,.lb p,.cp,.find li,.q p{overflow-wrap:anywhere}
 .lm.bar{height:auto;overflow:visible;margin-top:0;background:var(--ice)}
+.lc .lbs{display:flex;flex-direction:column;gap:8px}
+.lc .lbs>.lb:last-child{margin-top:auto;background:var(--ice);border-radius:10px;padding:8px 10px}
+.lgrid>.lc.wide .lbs{display:grid}.lgrid>.lc.wide .lbs>.lb:last-child{margin-top:0}
