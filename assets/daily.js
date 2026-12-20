@@ -33,7 +33,7 @@ const gridOf=id=>{const c=$(id);return c&&(c.closest('.grid')||c.closest('.card'
 const O=(DY.org||{})[B]||{};
 [['fb','Facebook','Espectadores'],['ig','Instagram','Alcance']].forEach(([n,nm,rk])=>{const old=cardOf(n+'-d');if(!old||!O[n])return;const grid=old.closest('.grid');
  const w=widget({title:nm+' · día a día',rows:O[n],color:NC[n]||C.p1,metrics:[[1,'Visualizaciones'],[2,rk],[3,'Interacciones'],[4,'Clics en el enlace'],[5,'Visitas al perfil'],[6,'Seguidores nuevos']],
-  note:'Meta Business Suite entrega el detalle diario de noviembre y diciembre (diciembre al 14). Los meses anteriores están en la evolución mensual.'+(n==='ig'?' En Instagram las visualizaciones diarias pueden no sumar exactamente el total del mes que reporta Meta.':'')});
+  note:'Meta Business Suite entrega el detalle diario de noviembre y diciembre (diciembre al 20). Los meses anteriores están en la evolución mensual.'+(n==='ig'?' En Instagram las visualizaciones diarias pueden no sumar exactamente el total del mes que reporta Meta.':'')});
  if(!w)return;old.remove();(grid||document.body).insertAdjacentHTML('afterend',w.html);w.init();});
 // LinkedIn orgánico (y patrocinado en FT)
 const L=(DY.li||{})[B];
