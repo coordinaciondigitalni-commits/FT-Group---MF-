@@ -403,3 +403,4 @@ p,li,.lb p,.cp,.find li,.q p{overflow-wrap:anywhere}
 .gal>.ad.feat>.im{aspect-ratio:auto;flex:1;min-height:0}
 .gal>.lim.feat .lvi{flex:1;display:flex;align-items:center}.gal>.lim.feat .lvi img{width:100%}
 .gal>.ad.wide>.bd{justify-content:center;gap:10px}
+.gal>.ad.feat>.im{background:linear-gradient(135deg,#24385a,#101d30)}.gal>.ad.feat>.im>img{object-fit:contain;object-position:center}
