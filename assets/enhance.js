@@ -10,7 +10,7 @@ function fill(g){const k=[...g.children].filter(x=>x.offsetParent!==null||getCom
  last.forEach((x,i)=>{const sp=base+(i<extra?1:0);x.style.gridColumn='span '+sp;x.dataset.fx=1;if(sp>1)x.classList.add('wide');});}
 // nombres largos (PPV_AD2_EOS_...) pueden cortarse en los guiones bajos para que el texto justificado no deje huecos
 function brk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[A-Za-z0-9]_[A-Za-z0-9]/.test(n.nodeValue)&&n.parentElement&&n.parentElement.closest('p,li,.cp')&&!n.parentElement.closest('a,script,style')?1:3});const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>n.nodeValue=n.nodeValue.replace(/_(?!\u200b)/g,'_\u200b'));}
-function run(){brk();$$('.lgrid').forEach(fill);$$('.gal').forEach(fill);$$('.qa').forEach(fill);$$('.find').forEach(enFind);$$('.qa .q').forEach(enQA);}
+function run(){brk();$$('.lgrid').forEach(fill);$$('.gal').forEach(fill);$$('.qa').forEach(fill);$$('.find').forEach(enFind);}
 // 2) Hallazgos: cada punto con su cifra clave destacada; las acciones como pasos numerados
 const NUM=/(?:US)?\$\s?[\d.,]*\d|\d[\d.,]*\s?%|\b\d[\d.,]*(?:\s(?:mil|leads|clics|sesiones|posts|anuncios|seguidores|impresiones))?/gi;
 const key=t=>{for(const m of t.matchAll(NUM)){const v=m[0].replace(/\s+/g,' ').trim();const w=v.replace(/[.,]+$/,'');if(/^20\d\d$/.test(w)||/^\d$/.test(w))continue;return w;}return '';};
