@@ -29,7 +29,7 @@ body.mf .mnav a.on{color:#fff}
 .side-top img{width:46px;height:46px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 2px var(--sideline)}
 .side-top span{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sidemark);line-height:1.3}
 .side-top span b{display:block;color:var(--sideink);letter-spacing:0;text-transform:none;font-size:13.5px}
-.side-h{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sideh);padding:8px 8px 2px}
+.side-h{position:relative;z-index:1;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sideh);padding:8px 8px 2px 28px}
 .side-list{position:relative;display:flex;flex-direction:column;gap:1px}
 .side-list::before,.side-fill{content:"";position:absolute;left:13px;top:12px;width:3px;border-radius:3px}
 .side-list::before{bottom:12px;background:var(--sideline)}
