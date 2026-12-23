@@ -234,3 +234,18 @@ tr.r3tot td{border-top:2px solid #101d30;background:#f5f7fa}
 .r3anb .r3legend{margin:10px 0 0}
 .r3fxt td.r3sel{background:#eef5fd;font-weight:800}.r3fxt tr.r3w td:first-child b{color:#0b6bcb}
 .r3fxt td,.r3fxt th{white-space:nowrap}.r3fxt th{font-size:10px}
+.r3bm2{display:grid;grid-template-columns:90px 1fr 60px 110px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef1f5;font-size:12.5px}
+.r3bm2 b{text-align:left}.r3bm2 span{font-weight:800;text-align:right}.r3bm2 em{font-style:normal;color:var(--mut);font-size:11.5px;text-align:left}
+.r3bm2t{position:relative;height:14px;background:#eef1f5;border-radius:7px}.r3bm2t i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
+.r3bm2t u{position:absolute;top:-5px;bottom:-5px;width:3px;background:#101d30;border-radius:2px;text-decoration:none}
+.r3eos{padding:18px 20px}.r3eosh small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#e8742a;text-transform:uppercase}
+.r3eosh b{display:block;font-size:18px;color:#101d30;margin:2px 0}.r3eosh span{color:var(--mut);font-size:12.5px}
+.r3eosc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.r3eosc span{padding:6px 14px;border-radius:999px;font:800 11px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#101d30;color:#fff}.r3eosc span:nth-child(even){background:#eef1f5;color:#101d30}
+.r3flow{display:flex;align-items:stretch;gap:6px;margin-top:6px}.r3fla{align-self:center;color:#e8742a;font-weight:800}
+.r3fl{flex:1;min-width:0;border:1px solid #dfe5ee;border-top:4px solid var(--oc);border-radius:10px;padding:10px 12px;background:#fff;position:relative;text-align:left}
+.r3fl.ns{background:#fff4ec;border-color:#f3b88f;border-top-color:#e8742a}.r3fl.off{opacity:.45}
+.r3fl em{position:absolute;top:-11px;right:8px;background:#e8742a;color:#fff;font:800 9.5px Montserrat,sans-serif;padding:3px 8px;border-radius:999px;font-style:normal;text-transform:uppercase}
+.r3fl b{display:block;font-size:13px;color:#101d30}.r3fl small{display:block;color:var(--mut);font-size:11px;margin:2px 0 6px}
+.r3flo{display:inline-block;font-size:10px;font-weight:800;color:var(--oc);text-transform:uppercase;letter-spacing:.05em}
+.r3fl strong{display:block;font-size:15px;color:#101d30;margin-top:6px}.r3fl i{display:block;font-style:normal;font-size:11px;color:var(--mut)}
+@media(max-width:1000px){.r3flow{flex-direction:column}.r3fla{transform:rotate(90deg)}}
