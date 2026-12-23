@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="../assets/logo_ft.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=34">
+<link rel="stylesheet" href="../assets/style.css?v=35">
 <link rel="stylesheet" href="../assets/r3.css?v=31">
 </head>
 <body class="ft">
@@ -34,7 +34,7 @@
     <small>Informe de desempeño digital 2026</small>
     <h1>FT Group</h1>
     <p>Facebook, Instagram y LinkedIn orgánico, pauta en Meta y LinkedIn, galería de anuncios y sitio web con GA4.</p>
-    <a class="cv-go" href="#cifras">Ver informe ↓</a>
+    <div class="cv-btns"><a class="cv-go" href="#cifras">Ver informe ↓</a><button type="button" class="cv-fs" id="cvFs" aria-label="Ver en pantalla completa">⛶ Pantalla completa</button></div>
   </div>
   <span class="cv-year" aria-hidden="true">2026</span>
 </section>
@@ -75,5 +75,6 @@
 <script src="../assets/tiktok_data.js?v=2"></script>
 <script src="../assets/r3_data.js?v=6"></script>
 <script src="../assets/r3.js?v=44"></script>
+<script>(function(){var b=document.getElementById("cvFs");if(!b)return;var d=document,e=d.documentElement,can=e.requestFullscreen||e.webkitRequestFullscreen;if(!can){b.hidden=true;return;}function on(){return d.fullscreenElement||d.webkitFullscreenElement;}function sync(){b.textContent=on()?"✕ Salir de pantalla completa":"⛶ Pantalla completa";}b.addEventListener("click",function(){if(on()){(d.exitFullscreen||d.webkitExitFullscreen).call(d);}else{(e.requestFullscreen||e.webkitRequestFullscreen).call(e);}});d.addEventListener("fullscreenchange",sync);d.addEventListener("webkitfullscreenchange",sync);})();</script>
 </body>
 </html>
