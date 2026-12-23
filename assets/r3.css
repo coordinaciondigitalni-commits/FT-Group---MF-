@@ -71,3 +71,4 @@
 .r3rt td:nth-child(2){min-width:220px}
 #reco .tw,#hT .tw,#gT{max-height:none!important;overflow-y:visible}
 .r3gal .ad .im{max-height:320px}
+.r3qa p b{display:block;margin-top:8px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--findh);line-height:1.4}
