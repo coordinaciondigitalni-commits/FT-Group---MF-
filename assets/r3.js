@@ -187,14 +187,14 @@ const EXEC=FT?`<h4 class="r3exh">Resultados de negocio 2026</h4><div class="kpis
  <div class="grid r3g2 r3mt"><div class="card"><h4>Leads e inversión por mes</h4><p class="sub">Barras: leads del sitio (formularios + WhatsApp, GA4). Línea: costo por lead real (inversión en Meta + LinkedIn ÷ leads).</p><div class="ch"><canvas id="cEl"></canvas></div></div><div class="card"><h4>De dónde vienen los leads</h4><p class="sub">Formularios + WhatsApp por canal de origen, sin pruebas internas.</p><div class="ch"><canvas id="cEc"></canvas></div></div></div>
  <div class="card r3mt"><h4>Resultados por plataforma</h4><p class="sub">Orgánico y pauta de 2026 en una sola tabla. Interacciones = las de las publicaciones orgánicas. Leads = formularios + WhatsApp que GA4 atribuye a cada origen (sitio medido desde el 16 de junio).</p><div class="tw" id="eSrc"></div></div>`:'';
  add('resumen','Resumen ejecutivo','Inicio',sh(null,'Resumen ejecutivo 2026','')+
- `<div class="r3ns"><b>North Star</b><span>${esc(X.northStar[B])}</span></div>
+ `<div class="r3ns"><b>${FT?"North Star":"KPI rector"}</b><span>${esc(X.northStar[B])}</span></div>
  <div class="r3pans r3sum${FT?" r3one":""}"><div class="r3pan" style="--pc:${c1}"><div class="r3pan-h"><b>Orgánico</b><span>Facebook, Instagram y LinkedIn · 2026</span></div><div class="r3pan-g" style="--cols:3">${org}</div></div>
  ${FT?'':`<div class="r3pan" style="--pc:#e50f19"><div class="r3pan-h"><b>LinkedIn</b><span>2026</span></div><div class="r3pan-g" style="--cols:2">${paid}</div></div>`}</div>
  <div class="r3chips">${finds.map(x=>`<div><b>Hallazgo</b>${x}</div>`).join('')}</div>${EXEC}`);
 })();
 
 /* 1b · North Star y objetivos de contenido */
-(function(){
+if(FT)(function(){
  const avg=(a,f)=>a.length?sum(a.map(f))/a.length:null;
  const isV=p=>/reel|video/i.test(p.fmt);
  const ssr=a=>{const v=sum(a.map(x=>x.views||0));return v?sum(a.map(x=>(x.sh||0)+(x.sav||0)))/v*100:null;};
@@ -268,6 +268,60 @@ const EXEC=FT?`<h4 class="r3exh">Resultados de negocio 2026</h4><div class="kpis
   $('nsP').onchange=e=>{pk=e.target.value;render();};render();};
 })();
 
+
+/* 1c · Mundo Flete: KPI rector y framework por plataforma */
+if(!FT)(function(){
+ const MS=M26.filter(m=>m<=CUTM);
+ const TER=[['Talento y reclutamiento',/talento|vacante|reclut|únete|empleo|trabaja con/i],['Eventos, alianzas y formación',/evento|alianza|formaci|capacit|charla|foro|congreso|feria|reconoc|certific|iso ?9001|graduaci/i],['Cultura, aniversario e institucional',/aniversario|años|navidad|feliz|día de|día del|madre|padre|independencia|celebr|año nuevo|memoria|comunicado|feriado|horario|progreso|equipo|mujer|trabajador/i],['Servicio logístico y aduanero',/log[ií]st|aduan|carga|import|export|incoterm|flete|transport|almac|embarque|mar[ií]tim|a[ée]re|consolid|hub|courier|despacho|arancel|suministro|trazab|checklist|bodega|env[ií]o|ltl|ftl|puerto|portuari|contenedor|operaci/i],['Liderazgo y crecimiento empresarial',/lideraz|crecim|empresa|estrateg|negocio|socio|decisi|planific/i]];
+ const ter=c=>{for(const t of TER)if(t[1].test(c||''))return t[0];return 'Otros';};
+ const posts=pk=>{const ok=m=>pk==='all'?m.startsWith('2026'):pk==='2025'?m.startsWith('2025'):m===pk;
+  const a=ORGP.filter(p=>p.fmt!=='Historia'&&ok(String(p.d).slice(0,7))).map(p=>({net:p.net.toLowerCase(),t:ter(p.copy),v:p.views||0,i:p.int||0}));
+  LIP.filter(p=>ok(String(p.d).slice(0,7))).forEach(p=>a.push({net:'li',t:ter(p.copy),v:p.impr||0,i:(p.react||0)+(p.com||0)+(p.rep||0)}));return a;};
+ const er=a=>{const v=sum(a.map(x=>x.v));return v?sum(a.map(x=>x.i))/v*100:null;};
+ const erM=(net,m)=>er(posts(m).filter(x=>x.net===net));
+ add('northstar','KPI rector (North Star)','Inicio',sh(null,'KPI rector: engagement rate por territorio y plataforma','Qué pasó, qué funcionó, qué aprendimos y qué optimizamos. ER = interacciones ÷ vistas (impresiones en LinkedIn) de cada publicación orgánica.')+
+ `<div class="r3nsb"><div class="r3nsv"><small>KPI rector</small><b>Engagement rate orgánico</b><span class="num" id="nsTot"></span><em id="nsSub"></em></div><div class="r3nsc"><canvas id="cNs"></canvas></div></div>
+ <div class="card r3mt"><div class="r3brkc"><div class="chips"><span class="r3lbl">Territorio × plataforma</span></div><div class="r3brkp"><span class="r3lbl">Periodo</span><select id="nsP"><option value="all">Año 2026 · total</option><option value="2025">Año 2025 · total</option>${MS.slice().reverse().map(m=>`<option value="${m}">${mLL(m).replace(/^./,c=>c.toUpperCase())}</option>`).join('')}</select></div></div><div class="tw" id="nsO"></div><p class="r3legend">Territorio = tema de la publicación según su texto. Cada celda: ER y número de publicaciones. LinkedIn guarda 12 meses, así que 2025 solo tiene Facebook e Instagram.</p></div><div class="r3find" id="nsFind"></div>`);
+ const render=pk=>{const a=posts(pk),nets=['fb','ig','li'],T=TER.map(t=>t[0]).concat(['Otros']);
+  const cell=arr=>arr.length?`<b>${pct(er(arr))}</b><small>${f0(arr.length)} posts</small>`:'–';
+  $('nsO').innerHTML=`<table class="t r3ter"><thead><tr><th>Territorio</th>${nets.map(n=>`<th>${NETN[n]}</th>`).join('')}<th>Todas</th></tr></thead><tbody>${T.map(t=>{const r=a.filter(x=>x.t===t);return r.length?`<tr><td><b>${t}</b></td>${nets.map(n=>`<td>${cell(r.filter(x=>x.net===n))}</td>`).join('')}<td>${cell(r)}</td></tr>`:'';}).join('')}<tr class="r3tot"><td><b>Total</b></td>${nets.map(n=>`<td>${cell(a.filter(x=>x.net===n))}</td>`).join('')}<td>${cell(a)}</td></tr></tbody></table>`;
+  const tot=er(a);$('nsTot').textContent=pct(tot);
+  const a25=pk==='all'?posts('2025'):pk==='2025'?[]:posts(pk.replace('2026','2025'));const fbig=x=>x.net!=='li',t25=er(a25.filter(fbig)),t26=er(a.filter(fbig));
+  $('nsSub').innerHTML=(pk==='all'?'2026':pk==='2025'?'2025':mLL(pk))+(t25!=null&&t26!=null&&pk!=='2025'?` · Facebook + Instagram ${pct(t26)} vs ${pct(t25)} en ${pk==='all'?'2025':mLL(pk.replace('2026','2025'))}`:'');
+  const rows=[];T.forEach(t=>nets.forEach(n=>{const r=a.filter(x=>x.t===t&&x.net===n);if(r.length>=3)rows.push([t,n,er(r),r.length]);}));rows.sort((x,y)=>y[2]-x[2]);
+  const big=T.map(t=>[t,a.filter(x=>x.t===t).length]).sort((x,y)=>y[1]-x[1])[0];const bigEr=er(a.filter(x=>x.t===big[0]));
+  const f=[];if(rows.length){const b=rows[0],w=rows[rows.length-1];
+   f.push(`<b>Qué pasó:</b> el ER orgánico fue ${pct(tot)} con ${f0(a.length)} publicaciones; ${esc(big[0])} concentra ${f0(big[1])} posts (${pct(big[1]/Math.max(1,a.length)*100)}) con ${pct(bigEr)} de ER.`);
+   f.push(`<b>Qué funcionó:</b> ${esc(b[0])} en ${NETN[b[1]]} (${pct(b[2])}, ${f0(b[3])} posts).`);
+   f.push(`<b>Qué aprendimos:</b> ${esc(w[0])} en ${NETN[w[1]]} es lo que menos respuesta genera (${pct(w[2])}, ${f0(w[3])} posts).`);
+   f.push(`<b>Qué optimizamos:</b> dar más espacio al territorio que funciona en cada red y convertir el servicio logístico en casos y datos útiles, que es donde está el volumen de publicaciones.`);}
+  $('nsFind').innerHTML=f.length?`<div class="find"><h4>Lectura del KPI rector</h4><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><p class="r3note">Solo se comparan combinaciones con 3 publicaciones o más.</p></div>`:'';
+  if(charts.cNs){charts.cNs.data.datasets.forEach(d=>d.borderWidth=2);charts.cNs.update();}};
+ window.__nsDraw=()=>{draw('cNs',barCfg(MS.map(mL),['fb','ig','li'].map(n=>({label:NETN[n],data:MS.map(m=>{const v=erM(n,m);return v==null?null:+v.toFixed(2);}),borderColor:COL[n],backgroundColor:COL[n],borderWidth:2,pointRadius:4,tension:.3,spanGaps:true})),{type:'line',pct:true}));$('nsP').onchange=e=>render(e.target.value);render('all');};
+
+ /* framework por plataforma */
+ const P26=n=>ORGP.filter(p=>p.fmt!=='Historia'&&p.net===n&&String(p.d).startsWith('2026')),P25=n=>ORGP.filter(p=>p.fmt!=='Historia'&&p.net===n&&String(p.d).startsWith('2025'));
+ const mr=(n,k,ms)=>sum(ms.map(m=>(MR[n][m]||{})[k]||0)),erp=a=>{const v=sum(a.map(x=>x.views||0));return v?sum(a.map(x=>x.int||0))/v*100:null;};
+ const ssum=(a,k)=>sum(a.map(x=>x[k]||0));
+ const ppd=(a,b)=>a==null||b==null?`<em class="r3d na">2025: sin dato</em>`:`<em class="r3d ${a>=b?'up':'dn'}">${a>=b?'▲ +':'▼ '}${f1(a-b)} pp vs 2025</em>`;
+ const sec=(id,name,tag,color,tiles,note)=>add(id,name,'Por plataforma',sh(name,name+': '+tag.toLowerCase(),note)+`<div class="r3fw" style="--fc:${color}"><div class="kpis r3k3">${tiles}</div><div class="r3fwtag">${tag}</div></div>`);
+ {const a=P26('IG'),b=P25('IG'),ra=mr('ig','reach',MS)/Math.max(1,MS.length);
+  sec('pig','Instagram','Visibilidad + interés + intención',COL.ig,
+   kpi('Alcance promedio mensual',f0(ra),'personas distintas por mes',COL.ig,vs25(null,null,0,'2025: medido como suma diaria'))+kpi('Engagement rate',pct(erp(a)),'interacciones ÷ vistas de cada post',COL.ig,ppd(erp(a),erp(b)))+kpi('Guardados + compartidos',f0(ssum(a,'sav')+ssum(a,'sh')),f0(ssum(a,'sav'))+' guardados · '+f0(ssum(a,'sh'))+' compartidos',COL.ig,vs25(ssum(a,'sav')+ssum(a,'sh'),ssum(b,'sav')+ssum(b,'sh')))
+   +kpi('Reproducciones',f0(mr('ig','vo',MS)),'vistas orgánicas · 2025 desde agosto',COL.ig,vs25(mr('ig','vo',MS),mr('ig','vo',M25)))+kpi('Visitas al perfil',f0(mr('ig','vis',MS)),'2025: '+f0(mr('ig','vis',M25)),COL.ig,vs25(mr('ig','vis',MS),mr('ig','vis',M25)))+kpi('Crecimiento',f0(mr('ig','fol',MS)),'seguidores nuevos',COL.ig,vs25(mr('ig','fol',MS),mr('ig','fol',M25))),
+   'Instagram mide si el contenido se ve, interesa y lleva al perfil. Datos orgánicos 2026 frente a 2025.');}
+ {const a=P26('FB'),b=P25('FB'),ra=mr('fb','reach',MS)/Math.max(1,MS.length);
+  sec('pfb','Facebook','Distribución + interacción','#1b3762',
+   kpi('Alcance promedio mensual',f0(ra),'personas distintas por mes',COL.fb,vs25(null,null,0,'2025: sin dato de alcance'))+kpi('Engagement',f0(ssum(a,'int')),'ER '+pct(erp(a))+' · 2025: '+pct(erp(b)),COL.fb,vs25(ssum(a,'int'),ssum(b,'int')))+kpi('Compartidos',f0(ssum(a,'sh')),'2025: '+f0(ssum(b,'sh')),COL.fb,vs25(ssum(a,'sh'),ssum(b,'sh')))
+   +kpi('Clics',f0(mr('fb','clk',MS)),'clics en la página · 2025: '+f0(mr('fb','clk',M25)),COL.fb,vs25(mr('fb','clk',MS),mr('fb','clk',M25)))+kpi('Reproducciones',f0(mr('fb','vo',MS)),'vistas orgánicas',COL.fb,vs25(mr('fb','vo',MS),mr('fb','vo',M25)))+kpi('Crecimiento',f0(mr('fb','fol',MS)),'seguidores nuevos',COL.fb,vs25(mr('fb','fol',MS),mr('fb','fol',M25))),
+   'Facebook mide cuánto se distribuye el contenido y cuánta conversación genera.');}
+ {const li=k=>sum(MS.map(m=>(LIM[m]||{})[k]||0)),L=LIP.filter(p=>String(p.d).startsWith('2026')),io=li('io'),it=li('ro')+li('mo')+li('po'),ar=L.filter(p=>p.fmt==='Artículo');
+  sec('pli','LinkedIn','Local B2B ≠ International','#0a66c2',
+   kpi('Impresiones',f0(io),'ER '+pct(io?it/io*100:null)+' (reacciones, comentarios y reposts)',COL.li,vs25(null,null,0,'2025: LinkedIn guarda 12 meses'))+kpi('Clics',f0(li('co')),pct(io?li('co')/io*100:null)+' de las impresiones',COL.li)+kpi('Visitas de página',f0(li('pv')),f0(li('uv'))+' visitantes únicos',COL.li)
+   +kpi('Crecimiento',f0(li('folOrg')),'seguidores nuevos',COL.li)+kpi('Comentarios',f0(ssum(L,'com')),'en '+f0(L.length)+' publicaciones',COL.li)+kpi('Artículos',f0(ar.length),ar.length?f0(sum(ar.map(x=>x.art||0)))+' lecturas':'no se publicaron artículos',COL.li),
+   'LinkedIn separa la conversación local B2B de la de agentes internacionales. Perfiles relevantes, búsquedas y la división local vs agentes no vienen en la exportación de página: se medirán con LinkedIn Premium o etiquetas propias.');}
+ sec('ptt','TikTok','Retención por hook / temática','#111',`<div class="card r3fwna"><b>Sin datos de TikTok en 2026</b><p>El framework de TikTok mide visualizaciones y alcance, tiempo promedio de visualización, tasa de finalización, engagement y compartidos, visitas al perfil y crecimiento. Se reportará cuando la cuenta tenga publicaciones.</p></div>`,'');
+})();
 
 /* 2 · Orgánico unificado */
 (function(){
