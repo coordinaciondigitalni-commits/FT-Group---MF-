@@ -216,3 +216,4 @@ tr.r3tot td{border-top:2px solid #101d30;background:#f5f7fa}
 .r3fw{border-left:6px solid var(--fc);padding-left:14px}
 .r3fwtag{margin-top:12px;background:var(--fc);color:#fff;font:800 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:10px;border-radius:8px}
 .r3fwna{grid-column:1/-1}.r3fwna p{margin:6px 0 0;color:var(--mut)}
+@media(min-width:1000px){.r3nx:has(>.r3nxc:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}}
