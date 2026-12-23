@@ -854,7 +854,7 @@ if(FT){
 
 /* ---------- lectura junto a cada gráfico ---------- */
 function explain(id,idx,items,read,ds){const c=charts[id];if(c&&idx&&idx.length){c.options.plugins.marks={idx,ds:ds||0};c.update();}
- const cv=$(id);if(!cv)return;const host=cv.closest('.ch');if(!host)return;let a=host.parentNode.querySelector('.r3an2[data-for="'+id+'"]');if(!a){a=document.createElement('div');a.className='r3an2';a.dataset.for=id;host.after(a);}
+ const cv=$(id);if(!cv)return;let host=cv.closest('.ch')||cv.closest('.r3nsc');if(!host)return;if(host.classList.contains('r3nsc'))host=host.parentNode;let a=host.parentNode.querySelector('.r3an2[data-for="'+id+'"]');if(!a){a=document.createElement('div');a.className='r3an2';a.dataset.for=id;host.after(a);}
  a.innerHTML=(read?`<p><b>Lectura:</b> ${read}</p>`:'')+(items&&items.length?`<ol>${items.map((t,k)=>`<li><b class="r3mk">${k+1}</b><span>${t}</span></li>`).join('')}</ol>`:'');}
 const topIdx=(vals,n)=>vals.map((v,i)=>[v||0,i]).sort((a,b)=>b[0]-a[0]).slice(0,n).filter(x=>x[0]>0).map(x=>x[1]).sort((a,b)=>a-b);
 const cName=s=>esc(String(s||'').replace(/^C\d_/,'').replace(/_2026$/,'').replace(/_/g,' '));
@@ -863,7 +863,7 @@ if(FT){
  const camps=(D.meta||{}).camps||[],topC=(m,k)=>camps.filter(x=>x.m===m).sort((a,b)=>(b[k]||0)-(a[k]||0))[0];
  const lpTop=m=>((E.ga.landing||{})[m]||[]).slice().sort((a,b)=>b[2]-a[2])[0];
  const real=Object.keys(GG).filter(k=>k!=='test'),lr=gaM.map(m=>gsum(real,m,3)+gsum(real,m,4));
- const leadWhy=m=>{const c=topC(m,'leads'),lp=lpTop(m),tst=gsum(['test'],m,3)+gsum(['test'],m,4);return `<b>${mLL(m)}: ${f0(lr[gaM.indexOf(m)])} leads.</b> ${c&&c.leads?`Pauta: la campaña ${cName(c.camp)} (${cObj(c.camp)}) generó ${f0(c.leads)} leads en Meta con ${usd(c.spend)}.`:'Sin leads atribuidos a una campaña de Meta.'}${lp&&lp[2]?` La página que más convirtió fue ${esc(lp[0])} (${f0(lp[2])} eventos clave).`:''}${tst?` Incluye ${f0(tst)} pruebas internas.`:''}`;};
+ const leadWhy=m=>{const c=topC(m,'leads'),lp=lpTop(m),tst=gsum(['test'],m,3)+gsum(['test'],m,4);return `<b>${mLL(m)}: ${f0(lr[gaM.indexOf(m)])} leads reales.</b> ${c&&c.leads?`Pauta: la campaña ${cName(c.camp)} (${cObj(c.camp)}) generó ${f0(c.leads)} leads en Meta con ${usd(c.spend)}.`:'Sin leads atribuidos a una campaña de Meta.'}${lp&&lp[2]?` La página que más convirtió fue ${esc(lp[0])} (${f0(lp[2])} eventos clave).`:''}${tst?` Además hubo ${f0(tst)} pruebas internas del sitio.`:''}`;};
  {const ix=topIdx(lr,3);const sp=gaM.map(m=>((metaM.find(r=>r.m===m)||{}).spend||0)+((liaM[m]||{}).spend||0));const c0=lr[0]?sp[0]/lr[0]:null,cl=lr[gaM.length-2]?sp[gaM.length-2]/lr[gaM.length-2]:null;
   explain('cEl',ix,ix.map(i=>leadWhy(gaM[i])),`los leads despegan en octubre, cuando la pauta cambia de campañas de alcance a campañas de conversión con el diagnóstico como oferta. El costo por lead real pasa de ${usd(c0)} en junio a ${usd(cl)} en noviembre.`);}
  {const v=gaM.map(m=>gsum(Object.keys(GG),m,3)+gsum(Object.keys(GG),m,4)),ix=topIdx(v,3);explain('cNs',ix,ix.map(i=>leadWhy(gaM[i])),'cada barra es un mes de leads del sitio; los números explican los meses más altos.');}
