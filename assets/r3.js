@@ -198,13 +198,17 @@ function spark(vals,color,isP,start){start=start||1;const v=vals.map(x=>x==null?
     +T('Visitas a la landing',f0(sm('lpv')),dl(sm('lpv'),h.lpv),'2025: '+f0(h.lpv),sk('lpv'))
     +T('Conversaciones',f0(sm('conv')),dl(sm('conv'),cv25),'mensajes iniciados · 2025: '+f0(cv25),sk('conv'))
     +T('Leads (formularios de Meta)',f0(sm('leads')),'','2025: 0 (sin campañas de captación)',sk('leads'))
-    +T('Costo por lead',usd(sm('spend')/sm('leads')),'','promedio del año · B2B Facebook $145 · Instagram $138',sk(null,r=>r.cpl||0));
+    +T('Costo por lead',usd(sm('spend')/sm('leads')),'','promedio del año · B2B Facebook $145 · Instagram $138',sk(null,r=>r.cpl||0))
+    +T('CPM',usd(sm('spend')/sm('impr')*1000),dl(sm('spend')/sm('impr'),h.spend/h.impr),'costo por mil impresiones · 2025: '+usd(h.spend/h.impr*1000),sk(null,r=>r.impr?r.spend/r.impr*1000:0));
    const lm=Object.keys(liaM).sort(),L=k=>sum(lm.map(m=>liaM[m][k]||0)),lsk=k=>spark(lm.map(m=>liaM[m][k]||0),'#ffe27a',0,6),lrN=lm.filter(m=>liaM[m].reach).length,lf=sum(gaM.map(m=>gsum(['pLI'],m,3))),lw=sum(gaM.map(m=>gsum(['pLI'],m,4)));
    const liP=T('Alcance promedio por mes',f0(L('reach')/Math.max(1,lrN)),'','miembros distintos por mes · sin pauta en 2025',lsk('reach'))
     +T('Impresiones',f0(L('impr')),'','',lsk('impr'))
     +T('Inversión',usd(L('spend')),'','junio – '+dL(CUT),lsk('spend'))
     +T('Clics',f0(L('clk')),'','CTR '+pct(L('clk')/L('impr')*100)+' · B2B 0.67 %',lsk('clk'))
     +T('Visitas a la landing',f0(L('lp')),'','',lsk('lp'))
+    +T('CPC',usd(L('spend')/L('clk')),'','costo por clic · B2B $9.39',spark(lm.map(m=>liaM[m].clk?liaM[m].spend/liaM[m].clk:0),'#ffe27a',0,6))
+    +T('CPM',usd(L('spend')/L('impr')*1000),'','costo por mil impresiones',spark(lm.map(m=>liaM[m].impr?liaM[m].spend/liaM[m].impr*1000:0),'#ffe27a',0,6))
+    +T('Conversiones (LinkedIn)',f0(X.liAds.total.conv),'',usd(X.liAds.total.cpConv)+' cada una · B2B $202')
     +T('Leads en el sitio desde LinkedIn',f0(lf+lw),'',f0(lf)+' formularios (generate_lead) · '+f0(lw)+' WhatsApp');
    paidPans=`<div class="r3pan" style="--pc:${COL.fb}"><div class="r3pan-h"><b>Meta Ads</b><span>Facebook e Instagram · junio – ${dL(CUT)} 2026</span></div><div class="r3pan-g">${metaP}</div></div><div class="r3pan" style="--pc:${COL.li}"><div class="r3pan-h"><b>LinkedIn Ads</b><span>junio – ${dL(CUT)} 2026 · primera pauta en la red</span></div><div class="r3pan-g">${liP}</div></div>`;}
   finds=[`El orgánico de Facebook e Instagram casi duplicó sus vistas frente a 2025 (${vo26>=vo25?'+':''}${pct((vo26/vo25-1)*100)}).`,`El ER orgánico de Facebook e Instagram pasó de ${pct(e25)} en 2025 a ${pct(e26)} en 2026: más personas responden a cada publicación.`,`Los seguidores nuevos crecieron ${pct((fo26/Math.max(1,fo25)-1)*100)} frente a 2025 en Facebook; LinkedIn suma ${f0(sum(k26.map(m=>(LIM[m]||{}).folOrg||0)))} seguidores orgánicos en 2026.`,`Solo ${pct(vt26?vo26/vt26*100:null)} de las vistas de Facebook e Instagram son orgánicas; el resto viene de anuncios, por eso el orgánico se mide por publicación.`];}
