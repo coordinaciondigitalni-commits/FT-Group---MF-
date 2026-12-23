@@ -133,7 +133,7 @@ const SECS=[];const H=[];
 const add=(id,t,g,html)=>{SECS.push({id,t,g});H.push(`<section class="sec r3" id="${id}">${html}</section>`);};
 
 /* 1 · Resumen 2026 */
-function spark(vals,color,isP){const v=vals.map(x=>x==null?0:+x),mx=Math.max(...v,1),w=120,h=30,bw=w/v.length;const ini=['E','F','M','A','M','J','J','A','S','O','N','D'];return `<div class="r3spw"><em>Evolución mensual 2026</em><svg class="r3sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Evolución mensual 2026">${v.map((x,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(h-x/mx*h).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(x/mx*h).toFixed(1)}" rx="1.5" fill="${color}"><title>${MESL[i]}: ${isP?f1(x)+' %':nf.format(Math.round(x))}</title></rect>`).join('')}</svg><div class="r3spl">${v.map((x,i)=>`<i>${ini[i]}</i>`).join('')}</div></div>`;}
+function spark(vals,color,isP,start){start=start||1;const v=vals.map(x=>x==null?0:+x),mx=Math.max(...v,1),w=120,h=30,bw=w/v.length;const ini=['E','F','M','A','M','J','J','A','S','O','N','D'].slice(start-1);return `<div class="r3spw"><div class="r3spt">Evolución mensual 2026</div><svg class="r3sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Evolución mensual 2026">${v.map((x,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(h-x/mx*h).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(x/mx*h).toFixed(1)}" rx="1.5" fill="${color}"><title>${MESL[i+start-1]}: ${isP?f1(x)+' %':nf.format(Math.round(x))}</title></rect>`).join('')}</svg><div class="r3spl">${v.map((x,i)=>`<i>${ini[i]}</i>`).join('')}</div></div>`;}
 (function(){
  const k26=M26.filter(m=>m<=CUTM);
  const mv=(net,k,m)=>(MR[net][m]||{})[k]||0;
@@ -159,10 +159,10 @@ function spark(vals,color,isP){const v=vals.map(x=>x==null?0:+x),mx=Math.max(...
  let paid,finds;
  if(FT){const sp=sum(metaM.map(r=>r.spend)),ml=sum(metaM.map(r=>r.leads)),liSp=X.liAds.total.spend,gl=sum(gaM.map(m=>gsum(Object.keys(GG),m,3))),wa=sum(gaM.map(m=>gsum(Object.keys(GG),m,4))),glMeta=sum(gaM.map(leadsMetaGA)),waMeta=sum(gaM.map(waMetaGA));
   const jun=metaM.find(r=>r.m==='2026-06')||{},conv=metaM.filter(r=>r.m>='2026-10'&&r.m<CUTM),cplC=sum(conv.map(r=>r.spend))/Math.max(1,sum(conv.map(r=>r.leads)));
-  paid=T('Inversión en pauta',usd(sp+liSp),'','Meta '+usd(sp)+' · LinkedIn '+usd(liSp),spark(metaM.map(r=>r.spend+((liaM[r.m]||{}).spend||0)),'#ffe27a'))
-   +T('Costo por lead (Meta)',usd(sp/ml),'',usd(sp)+' ÷ '+f0(ml)+' leads · promedio mensual '+usd(sum(metaM.filter(r=>r.cpl).map(r=>r.cpl))/metaM.filter(r=>r.cpl).length)+' · mejor: '+(b=>mL(b.m)+' '+usd(b.cpl))(metaM.filter(r=>r.cpl).sort((x,y)=>x.cpl-y.cpl)[0]),spark(metaM.map(r=>r.cpl||0),'#ffe27a'))
-   +T('Costo real por formulario',usd(sp/glMeta),'',usd(sp)+' ÷ '+f0(glMeta)+' formularios GA4 desde Meta',spark(metaM.map(r=>{const g=leadsMetaGA(r.m);return g?r.spend/g:0;}),'#ffe27a'))
-   +T('Eventos clave del sitio',f0(gl+wa),'',f0(gl)+' formularios + '+f0(wa)+' WhatsApp',spark(gaM.map(m=>gsum(Object.keys(GG),m,3)+gsum(Object.keys(GG),m,4)),'#ffe27a'))
+  paid=T('Inversión en pauta',usd(sp+liSp),'','Meta '+usd(sp)+' · LinkedIn '+usd(liSp),spark(metaM.map(r=>r.spend+((liaM[r.m]||{}).spend||0)),'#ffe27a',0,6))
+   +T('Costo por lead (Meta)',usd(sp/ml),'',usd(sp)+' ÷ '+f0(ml)+' leads · promedio mensual '+usd(sum(metaM.filter(r=>r.cpl).map(r=>r.cpl))/metaM.filter(r=>r.cpl).length)+' · mejor: '+(b=>mL(b.m)+' '+usd(b.cpl))(metaM.filter(r=>r.cpl).sort((x,y)=>x.cpl-y.cpl)[0]),spark(metaM.map(r=>r.cpl||0),'#ffe27a',0,6))
+   +T('Costo real por formulario',usd(sp/glMeta),'',usd(sp)+' ÷ '+f0(glMeta)+' formularios GA4 desde Meta',spark(metaM.map(r=>{const g=leadsMetaGA(r.m);return g?r.spend/g:0;}),'#ffe27a',0,6))
+   +T('Eventos clave del sitio',f0(gl+wa),'',f0(gl)+' formularios + '+f0(wa)+' WhatsApp',spark(gaM.map(m=>gsum(Object.keys(GG),m,3)+gsum(Object.keys(GG),m,4)),'#ffe27a',0,6))
    +T('Eventos desde Meta Ads',pct((glMeta+waMeta)/(gl+wa)*100),'',f0(glMeta+waMeta)+' de '+f0(gl+wa)+' eventos clave')
    +T('Respuesta a mensajes',pct(X.cm.FT.fb.rate),'',f0(X.cm.FT.fb.contacts+X.cm.FT.ig.contacts)+' contactos · '+X.cm.FT.fb.time);
   finds=[`El costo por lead bajó de ${usd(jun.cpl)} a ${usd(cplC)} al pasar de campañas de alcance a conversión.`,`Meta Ads trae ${f0((glMeta+waMeta)/(gl+wa)*100)} % de los eventos clave; LinkedIn, el ${f1(sum(gaM.map(m=>gsum(['pLI'],m,3)+gsum(['pLI'],m,4)))/(gl+wa)*100)} % con el ${f0(liSp/(sp+liSp)*100)} % de la inversión.`,`El orgánico de Facebook e Instagram casi duplicó sus vistas frente a 2025 (${vo26>=vo25?'+':''}${pct((vo26/vo25-1)*100)}).`,`Dos de cada tres mensajes quedan sin respuesta.`];}
