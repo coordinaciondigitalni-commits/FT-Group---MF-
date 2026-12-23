@@ -262,3 +262,6 @@ tr.r3tot td{border-top:2px solid #101d30;background:#f5f7fa}
 .r3cbt,.r3nxc p{hyphens:manual;-webkit-hyphens:manual}
 .r3nx .r3nxw{grid-column:1/-1}
 .r3cbs{margin-top:10px;padding-top:8px;border-top:1px solid #e6ebf2;font-size:10px;line-height:1.5;color:#5b6b80;text-align:justify}.r3cbs a{color:#1f6feb}
+.r3cmr td,.r3cmr th{text-align:left;font-size:12.5px;vertical-align:top}
+.r3cmst{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.r3cmst.ok{background:#e3f5ea;color:#17703c}.r3cmst.no{background:#fde8e6;color:#b3261e}.r3cmst.na{background:#eef2f7;color:#5b6b80}
