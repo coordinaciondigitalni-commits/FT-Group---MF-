@@ -792,10 +792,11 @@ if(FT){
  const agg=(n,ms_)=>{const a=ms_.map(m=>v(n,m)).filter(x=>x.has);if(!a.length)return null;const s=k=>sum(a.map(x=>x[k]||0));return {vo:s('vo'),reach:s('reach')/a.length,int:s('int'),fol:s('fol'),vis:n==='li'?null:s('vis')};};
  const cols=[['Vistas / impresiones','n'],['Alcance promedio mensual','n'],['Interacciones','n'],['ER','p'],['Seguidores nuevos','n'],['Visitas al perfil','n']];
  const rr=(k,o)=>o?[k,o.vo,o.reach,o.int,o.vo?o.int/o.vo*100:null,o.fol,o.vis]:null;
- const tt=r=>{const s=sumCols(r,[1,2,3,5,6]),rn=r.filter(x=>x[2]).length;return ['Total (alcance: promedio)',s[0],rn?s[1]/rn:null,s[2],s[0]?s[2]/s[0]*100:null,s[3],s[4]];};
+ const tt=r=>{const s=sumCols(r,[1,2,3,5,6]),rn=r.filter(x=>x[2]).length;return ['Total (alcance: promedio mensual)',s[0],rn?s[1]/rn:null,s[2],s[0]?s[2]/s[0]*100:null,s[3],s[4]];};
+ const ttN=r=>{const s=sumCols(r,[1,2,3,5,6]);return ['Total (alcance: suma de las redes por mes)',s[0],s[1],s[2],s[0]?s[2]/s[0]*100:null,s[3],s[4]];};
  const msOf=pk=>mAll.filter(m=>inP(m,pk));
  brk('oB',{periods:[{k:'all',label:'Año 2026 · total'},{k:'2025',label:'Año 2025 · total'}].concat(mAll.slice().reverse().map(m=>({k:m,label:mLL(m).replace(/^./,c=>c.toUpperCase())}))),
-  dims:[{k:'n',label:'Red',cols:[['Red','t']].concat(cols),rows:pk=>['fb','ig','li'].map(n=>rr(NETN[n],agg(n,msOf(pk)))).filter(Boolean),total:tt},
+  dims:[{k:'n',label:'Red',cols:[['Red','t']].concat(cols),rows:pk=>['fb','ig','li'].map(n=>rr(NETN[n],agg(n,msOf(pk)))).filter(Boolean),total:ttN},
    {k:'y',label:'Año',cols:[['Año y red','t']].concat(cols),rows:()=>['2025','2026'].flatMap(y=>['fb','ig','li'].map(n=>rr(y+' · '+NETN[n],agg(n,mAll.filter(m=>m.startsWith(y))))).filter(Boolean))},
    {k:'m',label:'Mes',cols:[['Mes','t']].concat(cols),rows:pk=>msOf(pk).map(m=>{const a=['fb','ig','li'].map(n=>v(n,m)).filter(x=>x.has);const s=k=>sum(a.map(x=>x[k]||0));return [mLL(m),s('vo'),s('reach'),s('int'),s('vo')?s('int')/s('vo')*100:null,s('fol'),s('vis')];}),total:tt}],
   note:'Vistas orgánicas de Facebook e Instagram e impresiones orgánicas de LinkedIn. LinkedIn conserva solo 12 meses: en 2025 hay datos de Facebook e Instagram. El alcance no se suma: es el promedio mensual del periodo.'});}
