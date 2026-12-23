@@ -190,3 +190,12 @@
 @media(max-width:900px){.r3k4,.r3k3,.r3k5{grid-template-columns:repeat(2,1fr)!important}}
 .ad .mt{grid-template-columns:repeat(2,1fr)!important}
 .ch.s:has(#cLco),.ch.s:has(#cLin){height:300px}
+.r3brkc{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.r3brkc .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0}
+.r3lbl{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+.r3brkp{display:flex;align-items:center;gap:6px}
+.r3brkp select{border:1px solid #c9d2df;border-radius:999px;padding:7px 12px;font:600 12px Montserrat,sans-serif;color:#101d30;background:#fff}
+tr.r3tot td{border-top:2px solid #101d30;background:#f5f7fa}
+.r3objt td,.r3objt th,.r3objt small,.r3objt b,.r3objc p{text-align:left!important;hyphens:none!important;word-spacing:normal!important}
+.r3objt td.n{text-align:right!important}
+.r3nsf{padding:14px 18px}.r3nsf .r3brkc{margin:0}
