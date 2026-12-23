@@ -92,3 +92,6 @@
 .r3up{color:#146b45;font-weight:800}.r3dn{color:#a12d22;font-weight:800}
 .r3ct td,.r3ct th{white-space:nowrap}
 #oTbl{max-height:none}
+
+.r3pans2 .r3pan-g{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+@media(max-width:900px){.r3pans2 .r3pan-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
