@@ -175,6 +175,43 @@ function spark(vals,color,isP,start){start=start||1;const v=vals.map(x=>x==null?
  <div class="r3chips">${finds.map(x=>`<div><b>Hallazgo</b>${x}</div>`).join('')}</div>${FT?bmPanel('bmA'):''}`);
 })();
 
+/* 1b · North Star y KPI */
+(function(){
+ const mvv=(net,k,m)=>(MR[net][m]||{})[k]||0;
+ let ms,rows,ns;
+ if(FT){ms=gaM;const ses=m=>gsum(Object.keys(GG),m,0),ev=m=>gsum(Object.keys(GG),m,3)+gsum(Object.keys(GG),m,4),mm=m=>metaM.find(r=>r.m===m)||{};
+  ns={lab:'Eventos clave del sitio (formularios + WhatsApp)',vals:ms.map(ev)};
+  rows=[
+   ['Atraer','Alcance de la pauta en Meta','personas',ms.map(m=>mm(m).reach||null),'Personas distintas que vieron los anuncios en el mes.'],
+   ['Atraer','Alcance orgánico (FB + IG + LinkedIn)','personas',ms.map(m=>mvv('fb','reach',m)+mvv('ig','reach',m)+((LIM[m]||{}).uo||0)),'Espectadores de FB, alcance de IG e impresiones únicas de LinkedIn.'],
+   ['Interesar','CTR de los anuncios de Meta','%',ms.map(m=>mm(m).ctr==null?null:mm(m).ctr),'Clics en el enlace ÷ impresiones.'],
+   ['Interesar','Visitas a la página desde anuncios','visitas',ms.map(m=>(mm(m).lpv||0)+((liaM[m]||{}).lp||0)),'Meta + LinkedIn Ads.'],
+   ['Convertir','Sesiones del sitio','sesiones',ms.map(ses),'GA4.'],
+   ['Convertir','Tasa de conversión del sitio','%',ms.map(m=>ses(m)?ev(m)/ses(m)*100:null),'Eventos clave ÷ sesiones.'],
+   ['Eficiencia','Costo por lead (Meta)','$',ms.map(m=>mm(m).cpl||null),'Inversión ÷ leads según Meta.'],
+   ['Eficiencia','Costo por evento clave desde Meta','$',ms.map(m=>{const g=leadsMetaGA(m)+waMetaGA(m);return g&&mm(m).spend?mm(m).spend/g:null;}),'Inversión ÷ (formularios + WhatsApp desde Meta).']];}
+ else{ms=M26.filter(m=>m<=CUTM);
+  ns={lab:'Interacciones + clics orgánicos (señales de interés comercial)',vals:ms.map(m=>postAgg('fb',m).int+postAgg('ig',m).int+((LIM[m]||{}).co||0)+((LIM[m]||{}).ro||0)+((LIM[m]||{}).mo||0))};
+  rows=[
+   ['Atraer','Alcance orgánico (FB + IG + LinkedIn)','personas',ms.map(m=>mvv('fb','reach',m)+mvv('ig','reach',m)+((LIM[m]||{}).uo||0)),'Espectadores de FB, alcance de IG e impresiones únicas de LinkedIn.'],
+   ['Atraer','Visualizaciones orgánicas (FB + IG)','vistas',ms.map(m=>mvv('fb','vo',m)+mvv('ig','vo',m)),'Meta Business Suite.'],
+   ['Interesar','Interacciones en publicaciones','interacciones',ms.map(m=>postAgg('fb',m).int+postAgg('ig',m).int+((LIM[m]||{}).ro||0)+((LIM[m]||{}).mo||0)+((LIM[m]||{}).po||0)),'FB, IG y LinkedIn.'],
+   ['Interesar','Clics orgánicos en LinkedIn','clics',ms.map(m=>(LIM[m]||{}).co||0),'Documentos, imágenes y enlaces.'],
+   ['Convertir','Visitas al perfil (FB + IG)','visitas',ms.map(m=>mvv('fb','vis',m)+mvv('ig','vis',m)),'Paso previo a escribir o llamar.'],
+   ['Convertir','Seguidores nuevos (FB + IG + LinkedIn)','seguidores',ms.map(m=>mvv('fb','fol',m)+mvv('ig','fol',m)+((LIM[m]||{}).folOrg||0)),'Comunidad que recibirá las próximas ofertas.']];}
+ const fv=(v,u)=>v==null?'–':u==='%'?pct(v):u==='$'?usd(v):f0(v);
+ const lastFull=ms.filter(m=>m<CUTM).slice(-1)[0],prevFull=ms.filter(m=>m<CUTM).slice(-2)[0];
+ const iL=ms.indexOf(lastFull),iP=ms.indexOf(prevFull);
+ const trend=(vals,u)=>{const a=vals[iL],b=vals[iP];if(a==null||b==null||!b)return '–';const d=u==='%'?a-b:(a/b-1)*100;const good=u==='$'?d<=0:d>=0;return `<span class="${good?'r3up':'r3dn'}">${d>=0?'▲ +':'▼ '}${u==='%'?f1(d)+' pp':f1(d)+' %'}</span>`;};
+ const nsTot=sum(ns.vals),nsBest=ns.vals.indexOf(Math.max(...ns.vals));
+ add('northstar','North Star y KPI','Inicio',sh(null,'North Star y KPI que lo mueven','No hubo metas numéricas, así que cada KPI se lee por su tendencia: qué etapa empuja o frena al North Star.')+
+ `<div class="r3nsb"><div class="r3nsv"><small>North Star</small><b>${esc(ns.lab)}</b><span class="num">${f0(nsTot)}</span><em>${FT?'Del 16 de junio al '+dL(CUT):'Enero al '+dL(CUT)+' de 2026'} · mejor mes: ${mLL(ms[nsBest])} (${f0(ns.vals[nsBest])})</em></div><div class="r3nsc"><canvas id="cNs"></canvas></div></div>
+ <div class="card r3mt"><div class="tw"><table class="t r3kpi"><thead><tr><th>Etapa</th><th>KPI</th>${ms.map(m=>`<th class="n">${mL(m)}${m===CUTM?' *':''}</th>`).join('')}<th class="n">${mL(lastFull)} vs ${mL(prevFull)}</th></tr></thead><tbody>${rows.map(r=>`<tr><td><span class="pill">${r[0]}</span></td><td><b>${r[1]}</b><br><small>${r[4]}</small></td>${r[3].map(v=>`<td class="n">${fv(v,r[2])}</td>`).join('')}<td class="n">${trend(r[3],r[2])}</td></tr>`).join('')}<tr class="r3nsrow"><td><span class="pill r">North Star</span></td><td><b>${esc(ns.lab)}</b></td>${ns.vals.map(v=>`<td class="n"><b>${f0(v)}</b></td>`).join('')}<td class="n">${trend(ns.vals,'n')}</td></tr></tbody></table></div><p class="r3legend"><b>*</b> ${mLL(CUTM).replace(/^./,c=>c.toUpperCase())} va del 1 al ${+CUT.slice(8,10)}: el mes todavía no termina. La última columna compara los dos últimos meses completos.</p></div>
+ <div class="r3find" id="nsFind"></div>`);
+ window.__nsDraw=()=>{draw('cNs',barCfg(ms.map(mL),[bs('North Star',ns.vals,FT?COL.li:COL.ig)],{}));};
+ window.__nsRows=rows;window.__nsVals=ns.vals;window.__nsMs=ms;
+})();
+
 /* 2 · Orgánico unificado */
 (function(){
  const nets=FT?['fb','ig','li']:['fb','ig','li'];
@@ -199,6 +236,10 @@ add('er','ER: qué mide y si funciona','Orgánico',sh('Orgánico','La tasa de in
 /* 4 · Formatos */
 add('formatos','Qué formato funciona','Orgánico',sh('Orgánico','Qué formato funciona en cada plataforma','Promedios por publicación orgánica de 2026. En LinkedIn se separa el documento PDF dentro del post del artículo enlazado, y se mide si se abrieron y leyeron.')+
  `<div class="grid r3g2 r3fmt" id="fmtG"></div><div class="r3find" id="fmtFind"></div>`);
+
+/* 4b · Mejores horas y días */
+add('horas','Mejores horas para publicar','Orgánico',sh('Orgánico','Mejores días y horas para publicar','Promedio de visualizaciones por publicación según el día y la franja horaria en que se publicó, en Facebook e Instagram.')+
+ `<div class="grid r3g2"><div class="card"><h4>Por franja horaria</h4><p class="sub">Visualizaciones promedio por publicación · entre paréntesis, cuántos posts</p><div class="ch"><canvas id="cHr"></canvas></div></div><div class="card"><h4>Por día de la semana</h4><p class="sub">Visualizaciones promedio por publicación</p><div class="ch"><canvas id="cWd"></canvas></div></div></div><div class="r3find" id="hrFind"></div>`);
 
 /* 5 · Creatividades orgánicas */
 add('creativos','Creatividades orgánicas','Orgánico',sh('Orgánico','Creatividades orgánicas: cuáles cumplieron','Cumple la publicación que supera a la vez la mediana de visualizaciones y la de ER de su red en 2026. Filtra por red y por resultado.')+
@@ -244,6 +285,17 @@ $('content').innerHTML=H.join('');
  $('side-list').insertAdjacentHTML('beforeend',h);
  $('mnav').innerHTML=SECS.map(s=>`<a href="#${s.id}" data-t="${s.id}">${s.t}</a>`).join('')+`<a href="${R}${FT?'mf':'ft'}/index.html">${FT?'Mundo Flete':'FT Group'} →</a>`;})();
 $('corte').textContent=dL(CUT)+' de 2026';
+if(window.__nsDraw){window.__nsDraw();const R_=window.__nsRows,V=window.__nsVals,M_=window.__nsMs;const f=[];
+ if(FT){const cr=R_.find(r=>/conversión del sitio/.test(r[1]))[3],cp=R_.find(r=>/Costo por lead/.test(r[1]))[3],ses=R_.find(r=>/Sesiones/.test(r[1]))[3];
+  const iMax=cr.indexOf(Math.max(...cr.filter(x=>x!=null))),iMin=cr.indexOf(Math.min(...cr.filter(x=>x!=null)));
+  f.push(`<b>La conversión del sitio mueve el North Star más que el tráfico:</b> ${mLL(M_[iMax])} convirtió ${pct(cr[iMax])} de las sesiones y ${mLL(M_[iMin])} solo ${pct(cr[iMin])}. ${mLL(M_[iMin]).replace(/^./,c=>c.toUpperCase())} tuvo ${f0(ses[iMin])} sesiones y ${f0(V[iMin])} eventos clave; ${mLL(M_[iMax])}, ${f0(ses[iMax])} sesiones y ${f0(V[iMax])} eventos.`);
+  f.push(`<b>Por qué:</b> Desde octubre los anuncios llevan al diagnóstico de etapa de crecimiento, una oferta concreta; antes llevaban a páginas generales de contacto y marca.`);
+  f.push(`<b>Qué vigilar cada mes:</b> Tasa de conversión del sitio sobre 2 % y costo por evento clave desde Meta bajo $15. Si la conversión cae, el problema está en la oferta o la página, no en la pauta.`);}
+ else{const iB=V.indexOf(Math.max(...V));const tp=topPost('fb',M_[iB])||topPost('ig',M_[iB]);
+  f.push(`<b>Mejor mes del North Star:</b> ${mLL(M_[iB]).replace(/^./,c=>c.toUpperCase())}, con ${f0(V[iB])} señales de interés.${tp?' '+tp.replace(/^./,c=>c.toUpperCase())+'.':''}`);
+  f.push(`<b>Lo que más empuja:</b> Los clics de LinkedIn son la mayor parte de las señales de interés: el comprador de Mundo Flete abre documentos y fotos de operación.`);
+  f.push(`<b>Qué vigilar cada mes:</b> Visitas al perfil y mensajes recibidos; cada mensaje debe responderse en menos de 1 hora hábil para convertirse en cotización.`);}
+ $('nsFind').innerHTML=`<div class="find"><h4>Hallazgo y qué hacer</h4><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;}
 
 /* hero */
 (function(){
@@ -329,8 +381,8 @@ function renderOrg(){
   const best=nz.slice().sort((a,b)=>b[0]-a[0])[0],last=nz[nz.length-1];
   if(per==='mon'){}else if(per!=='d'){const kk=per==='cmp'?M25.concat(M26.filter(m=>m<=CUTM)):keys;const y25=kk.filter(m=>m<'2026').map(m=>val(net,met,m).v).filter(v=>v!=null),y26=kk.filter(m=>m>='2026').map(m=>val(net,met,m).v).filter(v=>v!=null);
    if((per==='both'||per==='cmp')&&y25.length&&y26.length){const a=isP?y25.reduce((s,x)=>s+x,0)/y25.length:sum(y25),b=isP?y26.reduce((s,x)=>s+x,0)/y26.length:sum(y26);
-    txt.push(`<b>2026 vs 2025:</b> ${isP?'promedio':'total'} de ${isP?pct(b):f0(b)} frente a ${isP?pct(a):f0(a)} (${a?pct((b/a-1)*100):'–'}).`);}
-   txt.push(`<b>Mejor mes:</b> ${mLL(best[1])} con ${isP?pct(best[0]):f0(best[0])}. <b>Último mes:</b> ${mLL(last[1])} con ${isP?pct(last[0]):f0(last[0])}${CUTM===last[1]?' (parcial)':''}.`);}
+    {const dd=isP?b-a:(a?(b/a-1)*100:null);const u=mdef[2]==='%'?'':' '+mdef[2];txt.push(isP?`<b>Comparación anual:</b> En 2026 ${NETN[net]} promedió ${pct(b)} de ${mdef[1].toLowerCase()}, frente a ${pct(a)} en 2025 (${dd>=0?'+':''}${f1(dd)} puntos).`:`<b>Comparación anual:</b> En 2026 ${NETN[net]} sumó ${f0(b)}${u}, ${dd==null?'':dd>=0?`un ${f1(dd)} % más`:`un ${f1(-dd)} % menos`} que en 2025 (${f0(a)}${u}).`);}}
+   txt.push(`<b>Mejor mes:</b> ${mLL(best[1]).replace(/^./,c=>c.toUpperCase())}, con ${isP?pct(best[0]):f0(best[0])}. <b>Último mes:</b> ${mLL(last[1]).replace(/^./,c=>c.toUpperCase())}, con ${isP?pct(last[0]):f0(last[0])}${CUTM===last[1]?` (mes en curso, datos al ${dL(CUT)})`:''}.`);}
   else txt.push(`<b>Mejor día:</b> ${dL(best[1])} con ${isP?pct(best[0]):f0(best[0])}.`);
  }
  if(net==='ig'&&per!=='2026'&&['vo','int','er'].includes(met))txt.push('Instagram 2025: Meta solo conserva vistas e interacciones desde agosto de 2025.');
@@ -406,6 +458,25 @@ fillMet();$('oMet').value='vo';renderOrg();
  $('fmtFind').innerHTML=`<div class="find"><h4>Qué formato usar, por qué y para qué</h4><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 })();
 
+/* ---------- Horas ---------- */
+(function(){const H=(X.hours||{})[B];if(!H||!$('cHr'))return;
+ const HB=['6–9','9–12','12–14','14–17','17–20','20–24'],WD=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+ const av=(o,k)=>o&&o[k]&&o[k][0]?o[k][1]/o[k][0]:null, n=(o,k)=>o&&o[k]?o[k][0]:0;
+ const hbs=HB.filter(k=>n(H.fb.h,k)+n(H.ig.h,k)>0);
+ draw('cHr',barCfg(hbs.map(k=>k+' h ('+(n(H.fb.h,k)+n(H.ig.h,k))+')'),[bs('Facebook',hbs.map(k=>av(H.fb.h,k)),COL.fb),bs('Instagram',hbs.map(k=>av(H.ig.h,k)),COL.ig)],{}));
+ const wds=WD.filter(k=>n(H.fb.wd,k)+n(H.ig.wd,k)>0);
+ draw('cWd',barCfg(wds.map(k=>k[0].toUpperCase()+k.slice(1)),[bs('Facebook',wds.map(k=>av(H.fb.wd,k)),COL.fb),bs('Instagram',wds.map(k=>av(H.ig.wd,k)),COL.ig)],{}));
+ const best=(o,list,min)=>list.filter(k=>n(o,k)>=min).sort((a,b)=>av(o,b)-av(o,a));
+ const bh=best(H.fb.h,HB,5),bhI=best(H.ig.h,HB,5),bd=best(H.fb.wd,WD,5),bdI=best(H.ig.wd,WD,5);
+ const most=(o,list)=>list.slice().sort((a,b)=>n(o,b)-n(o,a))[0];
+ const f=[];
+ f.push(`<b>Mejor franja:</b> Facebook rinde más entre las ${bh[0]} h (${f0(av(H.fb.h,bh[0]))} vistas por post) e Instagram entre las ${bhI[0]} h (${f0(av(H.ig.h,bhI[0]))}).`);
+ f.push(`<b>Mejor día:</b> ${bd[0][0].toUpperCase()+bd[0].slice(1)} en Facebook (${f0(av(H.fb.wd,bd[0]))} vistas por post) y ${bdI[0]} en Instagram (${f0(av(H.ig.wd,bdI[0]))}). ${bd[bd.length-1][0].toUpperCase()+bd[bd.length-1].slice(1)} es el día más débil en Facebook.`);
+ f.push(`<b>Hoy se publica sobre todo</b> entre las ${most(H.fb.h,HB)} h y los ${most(H.fb.wd,WD)}: ${most(H.fb.h,HB)===bh[0]?'coincide con la mejor franja, mantenerla':`conviene mover parte de las publicaciones a ${bh[0]} h`}.`);
+ f.push(`<b>Qué hacer:</b> Programar los posts más importantes (testimonios, ofertas, documentos) en ${bd[0]} y ${bd[1]||bd[0]} a las ${bh[0]} h, y probar ${bh[1]||bh[0]} h durante 4 semanas para confirmar. LinkedIn no informa la hora de publicación, por eso no se incluye.`);
+ $('hrFind').innerHTML=`<div class="find"><h4>Hallazgo y qué hacer</h4><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><p class="r3note">${esc(X.hoursNote||'')} Franjas con menos de 5 publicaciones no se consideran para elegir la mejor.</p></div>`;
+})();
+
 /* ---------- Creatividades orgánicas ---------- */
 (function(){
  const all=[];const th={};
@@ -472,14 +543,14 @@ if(FT){
  const ms=metaM.map(r=>r.m);
  const gl=ms.map(leadsMetaGA),wa=ms.map(waMetaGA);
  const tot=sum(metaM.map(r=>r.spend)),tl=sum(metaM.map(r=>r.leads));
- {const im=sum(metaM.map(r=>r.impr)),ck=sum(metaM.map(r=>r.clk)),lp=sum(metaM.map(r=>r.lpv)),t2=(l,v,sub)=>`<div class="r3t"><small>${l}</small><b class="num">${v}</b><span>${sub}</span></div>`;
- $('mK').outerHTML=`<div class="r3pans r3pans2"><div class="r3pan" style="--pc:${COL.fb}"><div class="r3pan-h"><b>Meta Ads</b><span>Facebook e Instagram · jun – dic 2026</span></div><div class="r3pan-g" style="--cols:4">${t2('Inversión',usd(tot),'2025: '+usd(sum(camps25.map(c=>c.spend)))+' en reclutamiento')+t2('Impresiones',f0(im),'CPM '+usd(tot/im*1000))+t2('Clics en el enlace',f0(ck),'CTR '+pct(ck/im*100))+t2('Visitas a la página',f0(lp),'costo por visita '+usd(tot/lp))+t2('Leads según Meta',f0(tl),'CPL '+usd(tot/tl))+t2('Formularios reales (GA4)',f0(sum(gl)),'CPL real '+usd(tot/sum(gl)))+t2('Clics a WhatsApp (GA4)',f0(sum(wa)),'desde anuncios de Meta')+t2('Conversaciones por mensaje',f0(sum(metaM.map(r=>r.conv||0))),'Messenger e Instagram Direct')}</div></div></div>`;}
- {const cats=[['EOS y diagnóstico',/EOS|CAPTACION/i,COL.fb],['Emprendedor a Empresario',/EMPRE/i,COL.ig],['Reclutamiento',/RECLUT/i,COL.li],['Marca FT Group',/FT-GROUP/i,COL.tt]];const ms2=metaM.map(r=>r.m);
-  const by=cats.map(c=>ms2.map(m=>+sum(((D.meta||{}).camps||[]).filter(x=>x.m===m&&c[1].test(x.camp)&&!cats.slice(0,cats.indexOf(c)).some(z=>z[1].test(x.camp))).map(x=>x.spend)).toFixed(2)));
-  const rest=ms2.map((m,i)=>Math.max(0,+((metaM[i].spend)-sum(by.map(b=>b[i]))).toFixed(2)));
-  const lis=ms2.map(m=>liaM[m]?liaM[m].spend:0);
-  $('mInvP').innerHTML=`<h4>Inversión por mes y programa</h4><p class="sub">Meta por programa y LinkedIn Ads, en USD.</p><div class="ch"><canvas id="cInvP"></canvas></div>`;
-  draw('cInvP',barCfg(ms2.map(mL),cats.map((c,i)=>bs(c[0],by[i],c[2])).concat(rest.some(x=>x>0.5)?[bs('Meta sin desglose',rest,'#c9d2df')]:[]).concat([bs('LinkedIn Ads',lis,'#6a4ce2')]),{stack:true,money:true}));}
+ {const im=sum(metaM.map(r=>r.impr)),ck=sum(metaM.map(r=>r.clk)),lp=sum(metaM.map(r=>r.lpv)),h25=X.h2025.FT.metaAds2025.total,dv=(a,b)=>b?`<em class="${a>=b?'up':'dn'}">${a>=b?'▲ +':'▼ '}${f0((a/b-1)*100)} % vs 2025</em>`:'',t2=(l,v,sub,d)=>`<div class="r3t"><small>${l}</small><b class="num">${v}</b>${d||''}<span>${sub}</span></div>`;
+ $('mK').outerHTML=`<div class="r3pans r3pans2"><div class="r3pan" style="--pc:${COL.fb}"><div class="r3pan-h"><b>Meta Ads</b><span>Facebook e Instagram · jun – dic 2026</span></div><div class="r3pan-g" style="--cols:4">${t2('Inversión',usd(tot),'2025: '+usd(h25.spend)+' en reclutamiento para clientes',dv(tot,h25.spend))+t2('Impresiones',f0(im),'CPM '+usd(tot/im*1000)+' · 2025: '+f0(h25.impr),dv(im,h25.impr))+t2('Clics en el enlace',f0(ck),'CTR '+pct(ck/im*100))+t2('Visitas a la página',f0(lp),'Costo por visita '+usd(tot/lp)+' · 2025: '+f0(h25.lpv),dv(lp,h25.lpv))+t2('Leads según Meta',f0(tl),'CPL '+usd(tot/tl)+' · 2025: 0 leads (sin campañas de captación)')+t2('Formularios reales (GA4)',f0(sum(gl)),'CPL real '+usd(tot/sum(gl)))+t2('Clics a WhatsApp (GA4)',f0(sum(wa)),'desde anuncios de Meta')+t2('Conversaciones por mensaje',f0(sum(metaM.map(r=>r.conv||0))),'Messenger e Instagram Direct')}</div></div></div>`;}
+ {const cats=[['EOS y diagnóstico',/EOS|CAPTACION/i,COL.fb],['Emprendedor a Empresario',/EMPRE/i,COL.ig],['Reclutamiento',/RECLUT/i,COL.li],['Marca FT Group',/FT-GROUP/i,COL.tt]];const ms2=metaM.map(r=>r.m);const m25=[...new Set(camps25.map(c=>c.ini.slice(0,7)))].sort();const all=m25.concat(ms2);const v25=all.map(m=>m<'2026'?+sum(camps25.filter(c=>c.ini.slice(0,7)===m).map(c=>c.spend)).toFixed(2):0);
+  const by=cats.map(c=>all.map(m=>+sum(((D.meta||{}).camps||[]).filter(x=>x.m===m&&c[1].test(x.camp)&&!cats.slice(0,cats.indexOf(c)).some(z=>z[1].test(x.camp))).map(x=>x.spend)).toFixed(2)));
+  const rest=all.map((m,i)=>{const r=metaM.find(x=>x.m===m);return r?Math.max(0,+(r.spend-sum(by.map(b=>b[i]))).toFixed(2)):0;});
+  const lis=all.map(m=>liaM[m]?liaM[m].spend:0);
+  $('mInvP').innerHTML=`<h4>Inversión por mes y programa: histórico 2025 – 2026</h4><p class="sub">2025: campañas de reclutamiento para clientes y un evento. 2026: Meta por programa y LinkedIn Ads. En USD.</p><div class="ch"><canvas id="cInvP"></canvas></div>`;
+  draw('cInvP',barCfg(all.map(mL),[bs('2025 · reclutamiento y evento',v25,'#9aa7ba')].concat(cats.map((c,i)=>bs(c[0],by[i],c[2])).concat(rest.some(x=>x>0.5)?[bs('Meta sin desglose',rest,'#c9d2df')]:[]).concat([bs('LinkedIn Ads',lis,'#6a4ce2')])),{stack:true,money:true}));}
  const cplM=metaM.map(r=>r.cpl),cplG=metaM.map((r,i)=>gl[i]?+(r.spend/gl[i]).toFixed(2):null);
  const sp=[0];
  draw('cCpl',barCfg(ms.map(mL),[bs('CPL Meta',cplM,COL.fb),bs('CPL real (GA4)',cplG,COL.li)],{money:true,marks:{idx:sp}}));if(charts.cCpl){charts.cCpl.options.scales.y.type='logarithmic';charts.cCpl.options.scales.y.min=5;charts.cCpl.options.scales.y.ticks.callback=v=>[5,10,25,50,100,250,500].includes(v)?'$'+v:'';charts.cCpl.update();}
@@ -588,8 +659,7 @@ $('nG').innerHTML=`<ul class="r3ul">
  <li><b>CPL:</b> Meta = inversión ÷ leads del píxel. Real = inversión ÷ formularios GA4 atribuidos a Meta (fuente meta, fb o ig con medio pagado).</li>
  <li><b>Benchmark CPL:</b> mediana mensual de Superads para Guatemala, Costa Rica, Panamá y El Salvador (todas las industrias) y mediana global; referencias B2B de Metadata 2026.</li>`:''}
  <li><b>2025:</b> Meta Business Suite${FT?' y Ads Manager':''} (consultados el 22/12/2026). LinkedIn solo conserva 12 meses de analítica.</li>
- <li><b>Community Management:</b> Meta Business Suite › Insights › Mensajes, 1 ene – 21 dic 2026.</li>
- <li><b>Ciudades:</b> se retiraron por no aportar decisiones en este informe.</li></ul>`;
+ <li><b>Community Management:</b> Meta Business Suite › Insights › Mensajes, 1 ene – 21 dic 2026.</li></ul>`;
 
 /* ---------- navegación activa ---------- */
 const links=[...document.querySelectorAll('.side-a')],ml=[...document.querySelectorAll('#mnav a')],fill=$('side-fill');
