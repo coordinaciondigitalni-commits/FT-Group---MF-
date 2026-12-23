@@ -199,3 +199,7 @@ tr.r3tot td{border-top:2px solid #101d30;background:#f5f7fa}
 .r3objt td,.r3objt th,.r3objt small,.r3objt b,.r3objc p{text-align:left!important;hyphens:none!important;word-spacing:normal!important}
 .r3objt td.n{text-align:right!important}
 .r3nsf{padding:14px 18px}.r3nsf .r3brkc{margin:0}
+.r3pans.r3one{grid-template-columns:1fr!important}
+.r3one .r3pan-g{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+@media(max-width:1250px){.r3one .r3pan-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:700px){.r3one .r3pan-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}

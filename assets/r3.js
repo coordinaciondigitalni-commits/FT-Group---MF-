@@ -187,7 +187,7 @@ const EXEC=FT?`<h4 class="r3exh">Sitio web y leads</h4><div class="kpis r3k5" id
  <div class="grid r3g2 r3mt"><div class="card"><h4>Fuente / medio</h4><p class="sub">Sesiones y eventos clave por origen de la visita, sin pruebas internas.</p><div class="tw" id="eSrc"></div></div><div class="card"><h4>Páginas de destino por lead</h4><p class="sub">Página donde empezó la sesión que terminó en formulario o WhatsApp.</p><div class="tw" id="eLp"></div></div></div>`:'';
  add('resumen','Resumen ejecutivo','Inicio',sh(null,'Resumen ejecutivo 2026','')+
  `<div class="r3ns"><b>North Star</b><span>${esc(X.northStar[B])}</span></div>
- <div class="r3pans r3sum"><div class="r3pan" style="--pc:${c1}"><div class="r3pan-h"><b>Orgánico</b><span>Facebook, Instagram y LinkedIn · 2026</span></div><div class="r3pan-g" style="--cols:3">${org}</div></div>
+ <div class="r3pans r3sum${FT?" r3one":""}"><div class="r3pan" style="--pc:${c1}"><div class="r3pan-h"><b>Orgánico</b><span>Facebook, Instagram y LinkedIn · 2026</span></div><div class="r3pan-g" style="--cols:3">${org}</div></div>
  ${FT?'':`<div class="r3pan" style="--pc:#e50f19"><div class="r3pan-h"><b>LinkedIn</b><span>2026</span></div><div class="r3pan-g" style="--cols:2">${paid}</div></div>`}</div>
  <div class="r3chips">${finds.map(x=>`<div><b>Hallazgo</b>${x}</div>`).join('')}</div>${EXEC}`);
 })();
