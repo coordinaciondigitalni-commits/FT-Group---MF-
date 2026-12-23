@@ -136,27 +136,29 @@ const add=(id,t,g,html)=>{SECS.push({id,t,g});H.push(`<section class="sec r3" id
 /* 1 · Resumen ejecutivo */
 (function(){
  if(FT){
-  const nov=metaM.find(r=>r.m==='2026-11')||{}, jun=metaM.find(r=>r.m==='2026-06')||{};
+  const sp=sum(metaM.map(r=>r.spend)), ml=sum(metaM.map(r=>r.leads)), liSp=X.liAds.total.spend;
   const glReal=sum(gaM.map(m=>gsum(Object.keys(GG),m,3))), waReal=sum(gaM.map(m=>gsum(Object.keys(GG),m,4)));
-  const glMeta=sum(gaM.map(leadsMetaGA)), glLi=sum(gaM.map(m=>gsum(['pLI'],m,3))), waMeta=sum(gaM.map(waMetaGA));
-  const shareMeta=(glMeta+waMeta)/(glReal+waReal)*100;
-  const ca=caMedian(), caNov=ca[10];
-  const cplGaNov=nov.spend/leadsMetaGA('2026-11');
-  add('resumen','Resumen ejecutivo','Inicio',sh(null,'Respuestas para la dirección','Cinco preguntas que un comité ejecutivo hace sobre el canal digital, respondidas con datos verificados en cada plataforma al '+dL(CUT)+'.')+
-  `<div class="r3ns"><b>North Star</b><span>${esc(X.northStar.FT)}</span><em>No hubo metas numéricas: por eso no se muestran KPI contra objetivo. Cada creatividad dice si aportó o no a este North Star.</em></div>
+  const glMeta=sum(gaM.map(leadsMetaGA)), waMeta=sum(gaM.map(waMetaGA)), glLi=sum(gaM.map(m=>gsum(['pLI'],m,3))), waLi=sum(gaM.map(m=>gsum(['pLI'],m,4)));
+  const shareMeta=(glMeta+waMeta)/(glReal+waReal)*100, liShareSp=liSp/(sp+liSp)*100, liShareEv=(glLi+waLi)/(glReal+waReal)*100;
+  const jun=metaM.find(r=>r.m==='2026-06')||{}, conv=metaM.filter(r=>r.m>='2026-10'&&r.m<CUTM), cplConv=sum(conv.map(r=>r.spend))/Math.max(1,sum(conv.map(r=>r.leads)));
+  const vo26=sum(M26.map(m=>((MR.fb[m]||{}).vo||0)+((MR.ig[m]||{}).vo||0))), vo25=sum(M25.map(m=>((MR.fb[m]||{}).vo||0)+((MR.ig[m]||{}).vo||0)));
+  const fol=sum(M26.map(m=>(MR.fb[m]||{}).fol))+sum(M26.map(m=>(MR.ig[m]||{}).fol))+sum(M26.map(m=>(LIM[m]||{}).folOrg));
+  const cm=X.cm.FT;
+  add('resumen','Resumen 2026','Inicio',sh(null,'Resumen 2026','El año completo en cinco cifras, cada una con su hallazgo. El detalle mes a mes está junto a cada gráfico.')+
+  `<div class="r3ns"><b>North Star</b><span>${esc(X.northStar.FT)}</span></div>
   <div class="r3qa">
-   <article><small>1 · ¿Cuánto nos cuesta un lead?</small><b class="num">${usd(nov.cpl)}</b><p>En noviembre cada lead registrado por Meta costó ${usd(nov.cpl)} (${f0(nov.leads)} leads con ${usd(nov.spend)}). En junio costaba ${usd(jun.cpl)}: una baja de ${f0((1-nov.cpl/jun.cpl)*100)} %. Si contamos los formularios reales que GA4 atribuye a Meta (${f0(leadsMetaGA('2026-11'))}), el costo real fue ${usd(cplGaNov)}.</p>${bmButton('bmA')}</article>
-   <article><small>2 · ¿Estamos bien o mal?</small><b>Bien, con margen</b><p>El costo de noviembre está en línea con la mediana de Meta en Centroamérica para todas las industrias (${usd(caNov)}) y muy por debajo de la referencia B2B (${usd(X.bench.cpl.b2bFacebook)} en Facebook). El riesgo no es el costo: es el volumen, que depende de mantener la pauta encendida.</p></article>
-   <article><small>3 · ¿De dónde vienen los leads?</small><b class="num">${f0(shareMeta)} % Meta Ads</b><p>GA4 registra ${f0(glReal+waReal)} eventos clave: ${f0(glReal)} formularios del sitio y ${f0(waReal)} clics a WhatsApp. ${f0(glMeta+waMeta)} llegaron desde anuncios de Meta. LinkedIn Ads aportó ${f0(glLi)} formulario: genera visibilidad con decisores, no leads directos.</p></article>
-   <article><small>4 · ¿Para qué sirve el orgánico?</small><b>Credibilidad</b><p>El orgánico no vende solo: sostiene la confianza cuando el prospecto llega por pauta. LinkedIn es la red donde el contenido de FT se lee más (los documentos PDF reciben cientos de clics por post) y donde decide el comprador B2B.</p></article>
-   <article><small>5 · ¿Qué hacemos ahora?</small><b>3 decisiones</b><p>1) Mantener Meta con el diagnóstico como oferta principal. 2) Pasar el presupuesto de LinkedIn a formularios nativos y documentos PDF. 3) Asignar responsable de mensajes: hoy solo se responde 1 de cada 3.</p></article>
+   <article><small>Costo por lead 2026 · Meta Ads</small><b class="num">${usd(sp/ml)}</b><p>${usd(sp)} invertidos y ${f0(ml)} leads según Meta; con los ${f0(glMeta)} formularios que GA4 atribuye a Meta, el costo real del año es ${usd(sp/glMeta)}. <b>Hallazgo:</b> el costo cayó de ${usd(jun.cpl)} con campañas de alcance a ${usd(cplConv)} cuando la pauta pasó a conversión con el diagnóstico como oferta.</p>${bmButton('bmA')}</article>
+   <article><small>Eventos clave del sitio · GA4</small><b class="num">${f0(glReal+waReal)}</b><p>${f0(glReal)} formularios y ${f0(waReal)} clics a WhatsApp desde el 16 de junio. <b>Hallazgo:</b> el ${f0(shareMeta)} % llegó desde anuncios de Meta; sin pauta, el sitio genera pocos contactos por sí solo.</p></article>
+   <article><small>Inversión en pauta 2026</small><b class="num">${usd(sp+liSp)}</b><p>Meta ${usd(sp)} y LinkedIn ${usd(liSp)}. <b>Hallazgo:</b> LinkedIn se llevó el ${f0(liShareSp)} % de la inversión y aportó el ${f1(liShareEv)} % de los eventos clave: su valor es llegar a decisores, no convertir en el sitio.</p></article>
+   <article><small>Orgánico 2026 · Facebook e Instagram</small><b class="num">${f0(vo26)}</b><p>Visualizaciones orgánicas frente a ${f0(vo25)} en 2025 (${vo26>=vo25?'+':''}${pct((vo26/vo25-1)*100)}), y ${f0(fol)} seguidores nuevos sumando LinkedIn. <b>Hallazgo:</b> el orgánico crece con constancia y Reels, pero su papel es dar credibilidad al prospecto que llega por pauta.</p></article>
+   <article><small>Comunidad 2026</small><b class="num">${pct(cm.fb.rate)}</b><p>Tasa de respuesta en Messenger con ${f0(cm.fb.contacts+cm.ig.contacts)} personas que escribieron en el año (${f0(cm.fb.paid)} desde anuncios). <b>Hallazgo:</b> 2 de cada 3 mensajes quedan sin respuesta: son prospectos que la pauta ya pagó.</p></article>
   </div>${bmPanel('bmA')}`);
  }else{
   const fbY=sum(M26.map(m=>(MR.fb[m]||{}).vo)), igY=sum(M26.map(m=>(MR.ig[m]||{}).vo));
   const fb25=sum(M25.map(m=>(MR.fb[m]||{}).vo));
   const liI=sum(M26.map(m=>(LIM[m]||{}).io));
-  add('resumen','Resumen ejecutivo','Inicio',sh(null,'Respuestas para la dirección','Lo que el canal digital de Mundo Flete está logrando y qué decisiones tomar, con datos verificados al '+dL(CUT)+'.')+
-  `<div class="r3ns"><b>North Star</b><span>${esc(X.northStar.MF)}</span><em>Sin metas numéricas definidas: el informe muestra tendencia histórica y si cada creatividad aportó a este North Star.</em></div>
+  add('resumen','Resumen 2026','Inicio',sh(null,'Resumen 2026','El año completo en cinco cifras, cada una con su hallazgo. El detalle mes a mes está junto a cada gráfico.')+
+  `<div class="r3ns"><b>North Star</b><span>${esc(X.northStar.MF)}</span></div>
   <div class="r3qa">
    <article><small>1 · ¿Crece la presencia?</small><b class="num">${f0(fbY)}</b><p>Visualizaciones orgánicas de Facebook en 2026, frente a ${f0(fb25)} en 2025 (${fbY>=fb25?'+':''}${pct((fbY/fb25-1)*100)}). Instagram sumó ${f0(igY)} y LinkedIn ${f0(liI)} impresiones orgánicas.</p></article>
    <article><small>2 · ¿Dónde está el comprador?</small><b>LinkedIn</b><p>Los agentes internacionales e importadores se informan en LinkedIn: es la red con más clics por publicación de Mundo Flete y donde los documentos PDF se abren página por página.</p></article>
@@ -244,7 +246,7 @@ $('corte').textContent=dL(CUT)+' de 2026';
  const hs=[];
  if(FT){const sp=sum(metaM.map(r=>r.spend))+sum(Object.values(liaM).map(r=>r.spend));
   const gl=sum(gaM.map(m=>gsum(Object.keys(GG),m,3))),wa=sum(gaM.map(m=>gsum(Object.keys(GG),m,4)));
-  hs.push(['Costo por lead nov.',usd((metaM.find(r=>r.m==='2026-11')||{}).cpl),'Meta Ads · jun: '+usd((metaM.find(r=>r.m==='2026-06')||{}).cpl),COL.fb],['Eventos clave del sitio (GA4)',f0(gl+wa),f0(gl)+' formularios + '+f0(wa)+' WhatsApp',COL.li],['Inversión en pauta 2026',usd(sp),'Meta + LinkedIn',COL.ig]);}
+  hs.push(['Costo por lead 2026',usd(sum(metaM.map(r=>r.spend))/sum(metaM.map(r=>r.leads))),'Meta Ads · real con GA4: '+usd(sum(metaM.map(r=>r.spend))/sum(gaM.map(leadsMetaGA))),COL.fb],['Eventos clave del sitio (GA4)',f0(gl+wa),f0(gl)+' formularios + '+f0(wa)+' WhatsApp',COL.li],['Inversión en pauta 2026',usd(sp),'Meta + LinkedIn',COL.ig]);}
  else{hs.push(['Vistas orgánicas FB 2026',f0(sum(M26.map(m=>(MR.fb[m]||{}).vo))),'vs '+f0(sum(M25.map(m=>(MR.fb[m]||{}).vo)))+' en 2025',COL.fb],['Impresiones LinkedIn',f0(sum(M26.map(m=>(LIM[m]||{}).io))),'orgánicas 2026',COL.li],['Contactos por mensaje',f0(X.cm.MF.fb.contacts+X.cm.MF.ig.contacts),'Messenger + Instagram',COL.ig]);}
  const fol=sum(M26.map(m=>(MR.fb[m]||{}).fol))+sum(M26.map(m=>(MR.ig[m]||{}).fol))+sum(M26.map(m=>(LIM[m]||{}).folOrg));
  hs.push(['Seguidores nuevos 2026',f0(fol),'Facebook + Instagram + LinkedIn',COL.tt]);
