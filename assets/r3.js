@@ -494,7 +494,7 @@ fillMet();$('oMet').value='vo';renderOrg();
  const f=[];
  f.push(`<b>Mejor franja:</b> Facebook rinde más entre las ${bh[0]} h (${f0(av(H.fb.h,bh[0]))} vistas por post) e Instagram entre las ${bhI[0]} h (${f0(av(H.ig.h,bhI[0]))}).`);
  f.push(`<b>Mejor día:</b> ${bd[0][0].toUpperCase()+bd[0].slice(1)} en Facebook (${f0(av(H.fb.wd,bd[0]))} vistas por post) y ${bdI[0]} en Instagram (${f0(av(H.ig.wd,bdI[0]))}). ${bd[bd.length-1][0].toUpperCase()+bd[bd.length-1].slice(1)} es el día más débil en Facebook.`);
- f.push(`<b>Hoy se publica sobre todo</b> entre las ${most(H.fb.h,HB)} h y los ${most(H.fb.wd,WD)}: ${most(H.fb.h,HB)===bh[0]?'coincide con la mejor franja, mantenerla':`conviene mover parte de las publicaciones a ${bh[0]} h`}.`);
+ f.push(`<b>Dónde publicamos hoy:</b> la mayoría de los posts sale entre las ${most(H.fb.h,HB)} h y los ${most(H.fb.wd,WD)}: ${most(H.fb.h,HB)===bh[0]?'coincide con la mejor franja, mantenerla':`conviene mover parte de las publicaciones a ${bh[0]} h`}.`);
  f.push(`<b>Qué hacer:</b> Programar los posts más importantes (testimonios, ofertas, documentos) en ${bd[0]} y ${bd[1]||bd[0]} a las ${bh[0]} h, y probar ${bh[1]||bh[0]} h durante 4 semanas para confirmar. LinkedIn no informa la hora de publicación, por eso no se incluye.`);
  $('hrFind').innerHTML=`<div class="find"><h4>Hallazgo y qué hacer</h4><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><p class="r3note">${esc(X.hoursNote||'')} Franjas con menos de 5 publicaciones no se consideran para elegir la mejor.</p></div>`;
 })();
@@ -707,7 +707,7 @@ SECS.forEach(s=>{const el=$(s.id);if(el)io.observe(el);});
 (function(){
  function fit(){document.querySelectorAll('.r3gal').forEach(g=>{const it=[...g.children].filter(x=>x.tagName==='ARTICLE');it.forEach(x=>x.style.gridColumn='');const n=it.length;if(!n)return;
   const w=g.clientWidth,gap=14,max=Math.max(1,Math.floor((w+gap)/(200+gap)));let best=max,bg=1e9;
-  for(let c=max;c>=Math.max(2,max-3);c--){const r=n%c,e=r?c-r:0;if(e<bg){bg=e;best=c;}if(!e)break;}
+  for(let c=max;c>=Math.max(2,max-(n>16?1:3));c--){const r=n%c,e=r?c-r:0;if(e<bg){bg=e;best=c;}if(!e)break;}
   if(n<best)best=n;g.style.gridTemplateColumns=`repeat(${best},minmax(0,1fr))`;
   const r=n%best;if(r){it[n-1].style.gridColumn=`span ${best-r+1}`;}});}
  window.r3fit=fit;fit();let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,150);});
