@@ -81,9 +81,9 @@ function val(net,metric,m){
 
 /* ---------- justificación de alzas ---------- */
 function topPost(net,m){
-  if(net==='li'){const p=LIP.filter(x=>x.d.slice(0,7)===m).sort((a,b)=>b.impr-a.impr)[0];return p?`post más visto: «${esc(p.copy.slice(0,60))}…» (${p.fmt}, ${f0(p.impr)} impresiones)`:'';}
+  if(net==='li'){const p=LIP.filter(x=>x.d.slice(0,7)===m).sort((a,b)=>b.impr-a.impr)[0];return p?`post más visto: «${esc(p.copy.length>60?p.copy.slice(0,60).replace(/\s+\S*$/,'')+'…':p.copy)}» (${p.fmt}, ${f0(p.impr)} impresiones)`:'';}
   const p=postsOf(net,m).sort((a,b)=>b.views-a.views)[0];
-  return p?`post más visto: «${esc((p.copy||'').slice(0,55))}» (${p.fmt}, ${f0(p.views)} vistas${p.collab?', colaboración':''})`:'';
+  return p?`post más visto: «${esc((p.copy||'').length>55?(p.copy||'').slice(0,55).replace(/\s+\S*$/,'')+'…':(p.copy||''))}» (${p.fmt}, ${f0(p.views)} vistas${p.collab?', colaboración':''})`:'';
 }
 function reason(net,metric,m){
   const parts=[];
