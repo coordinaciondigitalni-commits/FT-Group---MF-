@@ -133,40 +133,47 @@ const leadsMetaGA=m=>gsum(PAIDMETA,m,3), waMetaGA=m=>gsum(PAIDMETA,m,4);
 const SECS=[];const H=[];
 const add=(id,t,g,html)=>{SECS.push({id,t,g});H.push(`<section class="sec r3" id="${id}">${html}</section>`);};
 
-/* 1 · Resumen ejecutivo */
+/* 1 · Resumen 2026 */
+function spark(vals,color){const v=vals.map(x=>x==null?0:+x),mx=Math.max(...v,1),w=120,h=30,bw=w/v.length;return `<svg class="r3sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${v.map((x,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(h-x/mx*h).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(x/mx*h).toFixed(1)}" rx="1.5" fill="${color}"/>`).join('')}</svg>`;}
 (function(){
- if(FT){
-  const sp=sum(metaM.map(r=>r.spend)), ml=sum(metaM.map(r=>r.leads)), liSp=X.liAds.total.spend;
-  const glReal=sum(gaM.map(m=>gsum(Object.keys(GG),m,3))), waReal=sum(gaM.map(m=>gsum(Object.keys(GG),m,4)));
-  const glMeta=sum(gaM.map(leadsMetaGA)), waMeta=sum(gaM.map(waMetaGA)), glLi=sum(gaM.map(m=>gsum(['pLI'],m,3))), waLi=sum(gaM.map(m=>gsum(['pLI'],m,4)));
-  const shareMeta=(glMeta+waMeta)/(glReal+waReal)*100, liShareSp=liSp/(sp+liSp)*100, liShareEv=(glLi+waLi)/(glReal+waReal)*100;
-  const jun=metaM.find(r=>r.m==='2026-06')||{}, conv=metaM.filter(r=>r.m>='2026-10'&&r.m<CUTM), cplConv=sum(conv.map(r=>r.spend))/Math.max(1,sum(conv.map(r=>r.leads)));
-  const vo26=sum(M26.map(m=>((MR.fb[m]||{}).vo||0)+((MR.ig[m]||{}).vo||0))), vo25=sum(M25.map(m=>((MR.fb[m]||{}).vo||0)+((MR.ig[m]||{}).vo||0)));
-  const fol=sum(M26.map(m=>(MR.fb[m]||{}).fol))+sum(M26.map(m=>(MR.ig[m]||{}).fol))+sum(M26.map(m=>(LIM[m]||{}).folOrg));
-  const cm=X.cm.FT;
-  add('resumen','Resumen 2026','Inicio',sh(null,'Resumen 2026','El año completo en cinco cifras, cada una con su hallazgo. El detalle mes a mes está junto a cada gráfico.')+
-  `<div class="r3ns"><b>North Star</b><span>${esc(X.northStar.FT)}</span></div>
-  <div class="r3qa">
-   <article><small>Costo por lead 2026 · Meta Ads</small><b class="num">${usd(sp/ml)}</b><p>${usd(sp)} invertidos y ${f0(ml)} leads según Meta; con los ${f0(glMeta)} formularios que GA4 atribuye a Meta, el costo real del año es ${usd(sp/glMeta)}. <b>Hallazgo:</b> el costo cayó de ${usd(jun.cpl)} con campañas de alcance a ${usd(cplConv)} cuando la pauta pasó a conversión con el diagnóstico como oferta.</p>${bmButton('bmA')}</article>
-   <article><small>Eventos clave del sitio · GA4</small><b class="num">${f0(glReal+waReal)}</b><p>${f0(glReal)} formularios y ${f0(waReal)} clics a WhatsApp desde el 16 de junio. <b>Hallazgo:</b> el ${f0(shareMeta)} % llegó desde anuncios de Meta; sin pauta, el sitio genera pocos contactos por sí solo.</p></article>
-   <article><small>Inversión en pauta 2026</small><b class="num">${usd(sp+liSp)}</b><p>Meta ${usd(sp)} y LinkedIn ${usd(liSp)}. <b>Hallazgo:</b> LinkedIn se llevó el ${f0(liShareSp)} % de la inversión y aportó el ${f1(liShareEv)} % de los eventos clave: su valor es llegar a decisores, no convertir en el sitio.</p></article>
-   <article><small>Orgánico 2026 · Facebook e Instagram</small><b class="num">${f0(vo26)}</b><p>Visualizaciones orgánicas frente a ${f0(vo25)} en 2025 (${vo26>=vo25?'+':''}${pct((vo26/vo25-1)*100)}), y ${f0(fol)} seguidores nuevos sumando LinkedIn. <b>Hallazgo:</b> el orgánico crece con constancia y Reels, pero su papel es dar credibilidad al prospecto que llega por pauta.</p></article>
-   <article><small>Comunidad 2026</small><b class="num">${pct(cm.fb.rate)}</b><p>Tasa de respuesta en Messenger con ${f0(cm.fb.contacts+cm.ig.contacts)} personas que escribieron en el año (${f0(cm.fb.paid)} desde anuncios). <b>Hallazgo:</b> 2 de cada 3 mensajes quedan sin respuesta: son prospectos que la pauta ya pagó.</p></article>
-  </div>${bmPanel('bmA')}`);
- }else{
-  const fbY=sum(M26.map(m=>(MR.fb[m]||{}).vo)), igY=sum(M26.map(m=>(MR.ig[m]||{}).vo));
-  const fb25=sum(M25.map(m=>(MR.fb[m]||{}).vo));
-  const liI=sum(M26.map(m=>(LIM[m]||{}).io));
-  add('resumen','Resumen 2026','Inicio',sh(null,'Resumen 2026','El año completo en cinco cifras, cada una con su hallazgo. El detalle mes a mes está junto a cada gráfico.')+
-  `<div class="r3ns"><b>North Star</b><span>${esc(X.northStar.MF)}</span></div>
-  <div class="r3qa">
-   <article><small>1 · ¿Crece la presencia?</small><b class="num">${f0(fbY)}</b><p>Visualizaciones orgánicas de Facebook en 2026, frente a ${f0(fb25)} en 2025 (${fbY>=fb25?'+':''}${pct((fbY/fb25-1)*100)}). Instagram sumó ${f0(igY)} y LinkedIn ${f0(liI)} impresiones orgánicas.</p></article>
-   <article><small>2 · ¿Dónde está el comprador?</small><b>LinkedIn</b><p>Los agentes internacionales e importadores se informan en LinkedIn: es la red con más clics por publicación de Mundo Flete y donde los documentos PDF se abren página por página.</p></article>
-   <article><small>3 · ¿Genera contactos?</small><b class="num">${f0(X.cm.MF.fb.contacts+X.cm.MF.ig.contacts)}</b><p>Personas escribieron por Messenger e Instagram en 2026. En Facebook la tasa de respuesta registrada es 0 %: cada mensaje sin contestar es una cotización perdida.</p></article>
-   <article><small>4 · ¿Hay pauta?</small><b>Puntual</b><p>Mundo Flete no tiene cuenta publicitaria propia en su portafolio. Las vistas pagadas (oct–nov 2025 y sep–oct 2026) vienen de publicaciones promocionadas.</p></article>
-   <article><small>5 · ¿Qué hacemos ahora?</small><b>3 decisiones</b><p>1) Responder mensajes en menos de 1 hora hábil. 2) Más documentos PDF y casos reales en LinkedIn, en español e inglés. 3) Pauta mínima siempre encendida hacia agentes internacionales.</p></article>
-  </div>`);
- }
+ const k26=M26.filter(m=>m<=CUTM);
+ const mv=(net,k,m)=>(MR[net][m]||{})[k]||0;
+ const liV=(f,m)=>LIM[m]?f(LIM[m]):0, liI=r=>(r.ro||0)+(r.mo||0)+(r.po||0);
+ const postI=(m)=>postAgg('fb',m).int+postAgg('ig',m).int+liV(liI,m), postV=m=>postAgg('fb',m).views+postAgg('ig',m).views+liV(r=>r.io||0,m);
+ const reachM=m=>mv('fb','reach',m)+mv('ig','reach',m)+liV(r=>r.uo||0,m);
+ const voM=m=>mv('fb','vo',m)+mv('ig','vo',m)+liV(r=>r.io||0,m);
+ const folM=m=>mv('fb','fol',m)+mv('ig','fol',m)+liV(r=>r.folOrg||0,m);
+ const orgM=m=>{const vt=mv('fb','vt',m)+mv('ig','vt',m);return vt?(mv('fb','vo',m)+mv('ig','vo',m))/vt*100:null;};
+ const vo26=sum(k26.map(m=>mv('fb','vo',m)+mv('ig','vo',m))),vo25=sum(M25.map(m=>mv('fb','vo',m)+mv('ig','vo',m)));
+ const vt26=sum(k26.map(m=>mv('fb','vt',m)+mv('ig','vt',m))),vt25=sum(M25.map(m=>mv('fb','vt',m)+mv('ig','vt',m)));
+ const fo26=sum(k26.map(m=>mv('fb','fol',m))),fo25=sum(M25.map(m=>mv('fb','fol',m)));
+ const ints=sum(k26.map(postI)),views=sum(k26.map(postV));
+ const dl=(a,b,pp)=>a==null||b==null||!b?'':`<em class="${(pp?a-b:a/b-1)>=0?'up':'dn'}">${(pp?a-b:a/b-1)>=0?'▲ +':'▼ '}${pp?f1(a-b)+' pp':f1((a/b-1)*100)+' %'} vs 2025</em>`;
+ const T=(l,v,d,sub,sp)=>`<div class="r3t"><small>${l}</small><b class="num">${v}</b>${d||''}<span>${sub||''}</span>${sp||''}</div>`;
+ const c1=FT?'#3e5f8f':'#1b3762';
+ const org=T('Alcance promedio por mes',f0(sum(k26.map(reachM))/k26.length),'','Facebook + Instagram + LinkedIn',spark(k26.map(reachM),'#ffe27a'))
+  +T('Visualizaciones orgánicas',f0(vo26+sum(k26.map(m=>liV(r=>r.io||0,m)))),dl(vo26,vo25),'Con LinkedIn · variación de FB e IG',spark(k26.map(voM),'#ffe27a'))
+  +T('Interacciones',f0(ints),'','Publicaciones orgánicas de las 3 redes',spark(k26.map(postI),'#ffe27a'))
+  +T('ER orgánico',pct(views?ints/views*100:null),'','Interacciones ÷ vistas de cada post',spark(k26.map(m=>{const v=postV(m);return v?postI(m)/v*100:0;}),'#ffe27a'))
+  +T('Seguidores nuevos',f0(sum(k26.map(folM))),dl(fo26,fo25),'Con LinkedIn · variación de Facebook',spark(k26.map(folM),'#ffe27a'))
+  +T('% orgánico de las vistas',pct(vt26?vo26/vt26*100:null),dl(vt26?vo26/vt26*100:null,vt25?vo25/vt25*100:null,1),'Facebook e Instagram; el resto es pauta',spark(k26.map(orgM),'#ffe27a'));
+ let paid,finds;
+ if(FT){const sp=sum(metaM.map(r=>r.spend)),ml=sum(metaM.map(r=>r.leads)),liSp=X.liAds.total.spend,gl=sum(gaM.map(m=>gsum(Object.keys(GG),m,3))),wa=sum(gaM.map(m=>gsum(Object.keys(GG),m,4))),glMeta=sum(gaM.map(leadsMetaGA)),waMeta=sum(gaM.map(waMetaGA));
+  const jun=metaM.find(r=>r.m==='2026-06')||{},conv=metaM.filter(r=>r.m>='2026-10'&&r.m<CUTM),cplC=sum(conv.map(r=>r.spend))/Math.max(1,sum(conv.map(r=>r.leads)));
+  paid=T('Inversión en pauta',usd(sp+liSp),'','Meta '+usd(sp)+' · LinkedIn '+usd(liSp),spark(metaM.map(r=>r.spend+((liaM[r.m]||{}).spend||0)),'#ffe27a'))
+   +T('Costo por lead (Meta)',usd(sp/ml),'',f0(ml)+' leads en la plataforma',spark(metaM.map(r=>r.cpl||0),'#ffe27a'))
+   +T('Costo real por formulario',usd(sp/glMeta),'',f0(glMeta)+' formularios GA4 desde Meta',spark(metaM.map(r=>{const g=leadsMetaGA(r.m);return g?r.spend/g:0;}),'#ffe27a'))
+   +T('Eventos clave del sitio',f0(gl+wa),'',f0(gl)+' formularios + '+f0(wa)+' WhatsApp',spark(gaM.map(m=>gsum(Object.keys(GG),m,3)+gsum(Object.keys(GG),m,4)),'#ffe27a'))
+   +T('Eventos desde Meta Ads',pct((glMeta+waMeta)/(gl+wa)*100),'','Del total de eventos clave')
+   +T('Respuesta a mensajes',pct(X.cm.FT.fb.rate),'',f0(X.cm.FT.fb.contacts+X.cm.FT.ig.contacts)+' contactos · '+X.cm.FT.fb.time);
+  finds=[`El costo por lead bajó de ${usd(jun.cpl)} a ${usd(cplC)} al pasar de campañas de alcance a conversión.`,`Meta Ads trae ${f0((glMeta+waMeta)/(gl+wa)*100)} % de los eventos clave; LinkedIn, el ${f1(sum(gaM.map(m=>gsum(['pLI'],m,3)+gsum(['pLI'],m,4)))/(gl+wa)*100)} % con el ${f0(liSp/(sp+liSp)*100)} % de la inversión.`,`El orgánico de Facebook e Instagram casi duplicó sus vistas frente a 2025 (${vo26>=vo25?'+':''}${pct((vo26/vo25-1)*100)}).`,`Dos de cada tres mensajes quedan sin respuesta.`];}
+ else{const c=X.cm.MF;paid=T('Contactos por mensaje',f0(c.fb.contacts+c.ig.contacts),'','Messenger + Instagram Direct')+T('Respuesta en Messenger',pct(c.fb.rate),'',c.fb.unread+' mensajes sin leer al corte')+T('Respuesta en Instagram',pct(c.ig.rate),'',c.ig.time)+T('Vistas pagadas 2026',f0(sum(k26.map(m=>mv('fb','va',m)+mv('ig','va',m)))),'','Publicaciones promocionadas',spark(k26.map(m=>mv('fb','va',m)+mv('ig','va',m)),'#ffe27a'));
+  finds=[`Las vistas orgánicas de Facebook e Instagram crecieron ${pct((vo26/vo25-1)*100)} frente a 2025.`,`LinkedIn es la red con más clics por publicación: los documentos PDF se abren página por página.`,`Messenger no registra respuestas en 2026: cada mensaje sin contestar es una cotización perdida.`];}
+ add('resumen','Resumen 2026','Inicio',sh(null,'Resumen 2026','')+
+ `<div class="r3ns"><b>North Star</b><span>${esc(X.northStar[B])}</span></div>
+ <div class="r3pans r3sum"><div class="r3pan" style="--pc:${c1}"><div class="r3pan-h"><b>Orgánico</b><span>Facebook, Instagram y LinkedIn · 2026</span></div><div class="r3pan-g" style="--cols:3">${org}</div></div>
+ <div class="r3pan" style="--pc:${FT?COL.fb:'#e50f19'}"><div class="r3pan-h"><b>${FT?'Pauta y sitio web':'Contactos y pauta'}</b><span>2026</span></div><div class="r3pan-g" style="--cols:${FT?3:2}">${paid}</div>${FT?bmButton('bmA'):''}</div></div>
+ <div class="r3chips">${finds.map(x=>`<div><b>Hallazgo</b>${x}</div>`).join('')}</div>${FT?bmPanel('bmA'):''}`);
 })();
 
 /* 2 · Orgánico unificado */
@@ -598,4 +605,11 @@ SECS.forEach(s=>{const el=$(s.id);if(el)io.observe(el);});
   const r=n%best;if(r){it[n-1].style.gridColumn=`span ${best-r+1}`;}});}
  window.r3fit=fit;fit();let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,150);});
  const obs=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(fit,50);});document.querySelectorAll('.r3gal').forEach(g=>obs.observe(g,{childList:true}));
+})();
+/* mayúscula inicial después de cada etiqueta en negrita (hallazgos, marcas y notas) */
+(function(){
+ const up=s=>s.replace(/^(\s*)([a-záéíóúñü])/,(m,a,b)=>a+b.toUpperCase());
+ function cap(){document.querySelectorAll('#content li b, #content p b, #content .r3marks b, #content .r3chips b').forEach(b=>{let n=b.nextSibling;while(n&&n.nodeType===3&&!n.textContent.trim())n=n.nextSibling;if(n&&n.nodeType===3)n.textContent=up(n.textContent);});
+  document.querySelectorAll('#content .r3t span, #content .sub').forEach(e=>{if(e.firstChild&&e.firstChild.nodeType===3)e.firstChild.textContent=up(e.firstChild.textContent);});}
+ cap();let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(cap,30);}).observe(document.getElementById('content'),{childList:true,subtree:true});
 })();
