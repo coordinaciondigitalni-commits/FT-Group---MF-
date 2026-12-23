@@ -69,3 +69,4 @@
 .r3pi{position:static;display:inline-block}
 .r3rt td{vertical-align:top;font-size:13px}
 .r3rt td:nth-child(2){min-width:220px}
+#reco .tw,#hT .tw,#gT{max-height:none!important;overflow-y:visible}
