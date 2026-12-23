@@ -184,7 +184,7 @@ function spark(vals,color,isP,start){start=start||1;const v=vals.map(x=>x==null?
   finds=[`Las vistas orgánicas de Facebook e Instagram crecieron ${pct((vo26/vo25-1)*100)} frente a 2025.`,`LinkedIn es la red con más clics por publicación: los documentos PDF se abren página por página.`,`El ER de LinkedIn (${pct(sum(M26.map(m=>((LIM[m]||{}).ro||0)+((LIM[m]||{}).mo||0)+((LIM[m]||{}).po||0)))/Math.max(1,sum(M26.map(m=>(LIM[m]||{}).io||0)))*100)}) se compara con 3.2 % de referencia para servicios profesionales; los clics, no las reacciones, son la señal fuerte.`];}
 const EXEC=FT?`<h4 class="r3exh">Resultados de negocio 2026</h4><div class="kpis r3k5" id="eK"></div>
  <div class="grid r3g2 r3mt"><div class="card"><h4>Leads e inversión por mes</h4><p class="sub">Barras: leads del sitio (formularios + WhatsApp, GA4). Línea: costo por lead real (inversión en Meta + LinkedIn ÷ leads).</p><div class="ch"><canvas id="cEl"></canvas></div></div><div class="card"><h4>De dónde vienen los leads</h4><p class="sub">Formularios + WhatsApp por canal de origen, sin pruebas internas.</p><div class="ch"><canvas id="cEc"></canvas></div></div></div>
- <div class="card r3mt"><h4>Resultados por plataforma</h4><p class="sub">Orgánico y pauta de 2026 en una sola tabla. Leads = formularios + WhatsApp que GA4 atribuye a cada origen (sitio medido desde el 16 de junio).</p><div class="tw" id="eSrc"></div></div>`:'';
+ <div class="card r3mt"><h4>Resultados por plataforma</h4><p class="sub">Orgánico y pauta de 2026 en una sola tabla. Interacciones = las de las publicaciones orgánicas. Leads = formularios + WhatsApp que GA4 atribuye a cada origen (sitio medido desde el 16 de junio).</p><div class="tw" id="eSrc"></div></div>`:'';
  add('resumen','Resumen ejecutivo','Inicio',sh(null,'Resumen ejecutivo 2026','')+
  `<div class="r3ns"><b>North Star</b><span>${esc(X.northStar[B])}</span></div>
  <div class="r3pans r3sum${FT?" r3one":""}"><div class="r3pan" style="--pc:${c1}"><div class="r3pan-h"><b>Orgánico</b><span>Facebook, Instagram y LinkedIn · 2026</span></div><div class="r3pan-g" style="--cols:3">${org}</div></div>
@@ -715,8 +715,8 @@ if(FT){
  {const k26=M26.filter(m=>m<=CUTM),mo=(n,k)=>sum(k26.map(m=>(MR[n][m]||{})[k]||0)),li=k=>sum(k26.map(m=>(LIM[m]||{})[k]||0)),ld=keys=>sum(gaM.map(m=>gsum(keys,m,3)+gsum(keys,m,4)));
   const T=window.TT||{videos:[]},tv=T.videos||[];
   const mS=sum(metaM.map(r=>r.spend)),lS=sum(Object.values(liaM).map(r=>r.spend)),mL_=ld(['pMETA','pFB','pIG']),lL=ld(['pLI']);
-  const rows=[['Facebook orgánico',f0(mo('fb','vo'))+' vistas',f0(mo('fb','int'))+' interacciones',f0(mo('fb','fol')),ld(['oFB']),null],
-   ['Instagram orgánico',f0(mo('ig','vo'))+' vistas',f0(mo('ig','int'))+' interacciones',f0(mo('ig','fol')),ld(['oIG']),null],
+  const rows=[['Facebook orgánico',f0(mo('fb','vo'))+' vistas',f0(sum(k26.map(m=>postAgg('fb',m).int)))+' interacciones',f0(mo('fb','fol')),ld(['oFB']),null],
+   ['Instagram orgánico',f0(mo('ig','vo'))+' vistas',f0(sum(k26.map(m=>postAgg('ig',m).int)))+' interacciones',f0(mo('ig','fol')),ld(['oIG']),null],
    ['LinkedIn orgánico',f0(li('io'))+' impresiones',f0(li('co'))+' clics',f0(li('folOrg')),ld(['oLI']),null],
    ['TikTok',f0(sum(tv.map(v=>v.views)))+' vistas',f0(sum(tv.map(v=>v.likes+v.shares+v.saves)))+' interacciones',f0(sum(tv.map(v=>v.fol||0))),null,null],
    ['Meta Ads',f0(sum(metaM.map(r=>r.impr)))+' impresiones',f0(sum(metaM.map(r=>r.clk)))+' clics',null,mL_,mS],
