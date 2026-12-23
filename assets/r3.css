@@ -172,3 +172,4 @@
 .r3b.na{background:#eef1f6;color:#5a6b84}
 .ad .im:has(>img){background:#eef1f5}.ad .im>img{object-fit:contain!important;object-position:center!important}
 .r3sep{display:inline-block;width:1px;height:24px;background:#d5dbe5;margin:4px 6px;vertical-align:middle}
+.r3obj>.r3objc:last-child:nth-child(odd){grid-column:1/-1}.r3objc td,.r3objc th{text-align:left!important;hyphens:none}.r3objc td.n{text-align:right!important}
