@@ -251,7 +251,7 @@ $('corte').textContent=dL(CUT)+' de 2026';
  $('heroStats').innerHTML=hs.map(x=>`<div class="hstat" style="--c:${x[3]}"><div><small>${x[0]}</small><span>${x[2]}</span></div><b class="num">${x[1]}</b></div>`).join('');
  const hh=document.querySelector('.hero h1'),hp=document.querySelector('.hero p'),hk=document.querySelector('.hero .kick'),tg=document.querySelector('.hero .tags');
  if(hk)hk.textContent=(FT?'Consultoría empresarial · método EOS':'Logística y agencia aduanera')+' · histórico 2025 – 2026';
- if(hh)hh.textContent=FT?'Cuánto cuesta un lead, de dónde viene y qué hacer para crecer':'Presencia, comunidad y contactos: qué corregir';
+
  const cp=document.querySelector('.cover p');if(cp)cp.textContent=FT?'Orgánico y pauta en Facebook, Instagram, LinkedIn y TikTok, Meta Ads, LinkedIn Ads y sitio web con GA4. Histórico 2025 – 2026.':'Orgánico de Facebook, Instagram y LinkedIn, pauta puntual y atención a la comunidad. Histórico 2025 – 2026.';const cs=document.querySelector('.cover small');if(cs)cs.textContent='Informe de desempeño digital 2025 – 2026';
  if(hp)hp.textContent='Orgánico y pauta, histórico desde enero de 2025 y una acción concreta junto a cada gráfico.';
  if(tg)tg.innerHTML=`<span class="r">2025 – 2026</span><span>Facebook</span><span>Instagram</span><span>LinkedIn</span>${FT?'<span>TikTok</span><span>Meta Ads</span><span>LinkedIn Ads</span><span>GA4</span>':''}`;
