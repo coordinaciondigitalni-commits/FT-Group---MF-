@@ -358,7 +358,7 @@ fillMet();$('oMet').value='vo';renderOrg();
  const H1=k26.filter(m=>m<='2026-06'),H2=k26.filter(m=>m>'2026-06');const ls=(f,ms)=>sum(ms.map(m=>LIM[m]?f(LIM[m]):0));const h=(a,b)=>!b?'':`<em class="${a>=b?'up':'dn'}">${a>=b?'▲ +':'▼ '}${f1((a/b-1)*100)} % 2.º sem.</em>`;
  const it=r=>(r.ro||0)+(r.mo||0)+(r.po||0);const io=ls(r=>r.io||0,k26),inn=ls(it,k26);
  const li=tile('Impresiones orgánicas',f0(io),'',h(ls(r=>r.io||0,H2),ls(r=>r.io||0,H1)))+tile('Alcance promedio por mes',f0(avg(k26.map(m=>(LIM[m]||{}).uo))),'impresiones únicas')+tile('Interacciones',f0(inn),'reacciones, comentarios y reposts',h(ls(it,H2),ls(it,H1)))+tile('ER sin clics',pct(io?inn/io*100:null),'referencia B2B 2,8 %')+tile('Seguidores nuevos',f0(ls(r=>r.folOrg||0,k26)),'orgánicos',h(ls(r=>r.folOrg||0,H2),ls(r=>r.folOrg||0,H1)))+tile('Clics orgánicos',f0(ls(r=>r.co||0,k26)),'documentos, imágenes y enlaces',h(ls(r=>r.co||0,H2),ls(r=>r.co||0,H1)));
- $('oPan').innerHTML=pan('fb','Facebook','orgánico 2026',meta('fb'))+pan('ig','Instagram','orgánico 2026',meta('ig'))+pan('li','LinkedIn','orgánico 2026 · sin 2025 (LinkedIn guarda 12 meses)',li);
+ $('oPan').innerHTML=pan('fb','Facebook','Orgánico 2026',meta('fb'))+pan('ig','Instagram','Orgánico 2026',meta('ig'))+pan('li','LinkedIn','Orgánico 2026 · sin 2025 (LinkedIn guarda 12 meses)',li);
 })();
 
 /* ---------- ER ---------- */
