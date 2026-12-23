@@ -224,7 +224,7 @@ if(FT)add('web','Sitio web (GA4)','Sitio web',sh('GA4','Sitio web: eventos clave
  <div class="card r3mt"><h4>Detalle mensual del sitio</h4><div class="tw" id="gT"></div></div><div class="r3find" id="gFind"></div>`);
 
 /* 11 · Histórico */
-add('historico','Histórico 2025 vs 2026','Histórico',sh(null,'Histórico: 2025 frente a 2026','Totales anuales por red, orgánico y pauta por separado. 2025 viene directo de Meta Business Suite y Ads Manager.')+`<div class="card" id="hT"></div><div class="r3find" id="hFind"></div>`);
+add('historico','Histórico 2025 vs 2026','Histórico',sh(null,'Histórico: 2025 frente a 2026','Totales anuales por red, orgánico y pauta. 2025 viene directo de Meta Business Suite y Ads Manager.')+`<div class="card" id="hT"></div><div class="r3find" id="hFind"></div>`);
 
 /* 12 · Recomendaciones */
 add('reco','Recomendaciones','Plan',sh(null,'Recomendaciones de planner senior','Priorizadas por impacto en el North Star. Cada una dice qué hacer, por qué (el dato) y para qué (el resultado esperado).')+`<div class="r3reco" id="rG"></div>`);
@@ -252,8 +252,8 @@ $('corte').textContent=dL(CUT)+' de 2026';
  const hh=document.querySelector('.hero h1'),hp=document.querySelector('.hero p'),hk=document.querySelector('.hero .kick'),tg=document.querySelector('.hero .tags');
  if(hk)hk.textContent=(FT?'Consultoría empresarial · método EOS':'Logística y agencia aduanera')+' · histórico 2025 – 2026';
  if(hh)hh.textContent=FT?'Cuánto cuesta un lead, de dónde viene y qué hacer para crecer':'Presencia, comunidad y contactos: qué corregir';
- const cp=document.querySelector('.cover p');if(cp)cp.textContent=FT?'Orgánico y pauta por separado en Facebook, Instagram, LinkedIn y TikTok, Meta Ads, LinkedIn Ads y sitio web con GA4. Histórico 2025 – 2026.':'Orgánico de Facebook, Instagram y LinkedIn, pauta puntual y atención a la comunidad. Histórico 2025 – 2026.';const cs=document.querySelector('.cover small');if(cs)cs.textContent='Informe de desempeño digital 2025 – 2026';
- if(hp)hp.textContent='Orgánico y pauta separados, histórico desde enero de 2025 y una acción concreta junto a cada gráfico.';
+ const cp=document.querySelector('.cover p');if(cp)cp.textContent=FT?'Orgánico y pauta en Facebook, Instagram, LinkedIn y TikTok, Meta Ads, LinkedIn Ads y sitio web con GA4. Histórico 2025 – 2026.':'Orgánico de Facebook, Instagram y LinkedIn, pauta puntual y atención a la comunidad. Histórico 2025 – 2026.';const cs=document.querySelector('.cover small');if(cs)cs.textContent='Informe de desempeño digital 2025 – 2026';
+ if(hp)hp.textContent='Orgánico y pauta, histórico desde enero de 2025 y una acción concreta junto a cada gráfico.';
  if(tg)tg.innerHTML=`<span class="r">2025 – 2026</span><span>Facebook</span><span>Instagram</span><span>LinkedIn</span>${FT?'<span>TikTok</span><span>Meta Ads</span><span>LinkedIn Ads</span><span>GA4</span>':''}`;
 })();
 
