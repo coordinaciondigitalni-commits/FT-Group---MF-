@@ -209,7 +209,7 @@ add('cm','Community Management','Orgánico',sh('Community Management','¿Quién 
 /* 9 · Pauta Meta */
 if(FT){
  add('meta','Pauta en Meta','Pauta',sh('Meta Ads','Pauta en Meta: inversión, leads y costo por lead','Solo pauta. Se comparan los leads que reporta Meta con los formularios reales que GA4 atribuye a los anuncios de Meta.')+
- `<div class="kpis" id="mK"></div><div class="grid r3g2"><div class="card"><h4>Costo por lead por mes</h4><p class="sub">Meta (plataforma) y GA4 (formularios del sitio que vinieron de Meta).</p><div class="ch"><canvas id="cCpl"></canvas></div><ol class="r3marks" id="cplMarks"></ol>${bmButton('bmB')}</div><div class="card"><h4>Inversión y leads por mes</h4><p class="sub">Inversión en Meta y leads reales del sitio desde Meta (formularios + WhatsApp).</p><div class="ch"><canvas id="cInv"></canvas></div></div></div>${bmPanel('bmB')}<div class="card r3mt"><h4>Detalle mensual</h4><div class="tw" id="mT"></div></div><div class="card r3mt" id="m25"></div><div class="r3find" id="mFind"></div>`);
+ `<div class="kpis" id="mK"></div><div class="grid r3g2"><div class="card"><h4>Costo por lead por mes</h4><p class="sub">Meta (plataforma) y real (formularios GA4 que vinieron de Meta). Escala logarítmica para que junio no aplaste el resto.</p><div class="ch"><canvas id="cCpl"></canvas></div><ol class="r3marks" id="cplMarks"></ol>${bmButton('bmB')}</div><div class="card"><h4>Leads reales del sitio desde Meta por mes</h4><p class="sub">Formularios y clics a WhatsApp que GA4 atribuye a anuncios de Meta (sin pruebas internas).</p><div class="ch"><canvas id="cInv"></canvas></div></div></div>${bmPanel('bmB')}<div class="card r3mt"><h4>Detalle mensual</h4><div class="tw" id="mT"></div></div><div class="card r3mt" id="m25"></div><div class="r3find" id="mFind"></div>`);
  add('liads','Pauta en LinkedIn','Pauta',sh('LinkedIn Ads','Pauta en LinkedIn: desde cuándo y qué aprendimos','La cuenta publicitaria se activó el 20 de mayo de 2026 y la primera campaña salió en junio de 2026. Antes no hubo pauta en LinkedIn.')+
  `<div class="kpis" id="lK"></div><div class="grid r3g2"><div class="card"><h4>Inversión, clics y conversiones por mes</h4><div class="ch"><canvas id="cLi"></canvas></div></div><div class="card" id="lSeg"></div></div><div class="card r3mt"><h4>Campañas</h4><div class="tw" id="lT"></div></div><div class="r3find" id="lFind"></div>`);
  add('ganadores','Creativos ganadores','Pauta',sh('Pauta','Creativos ganadores y qué hacer para crecer','Cumple el anuncio que generó al menos un lead en Meta o una conversión en LinkedIn. Al lado de cada uno, la acción para escalarlo.')+`<div class="gal r3gal" id="wG"></div><div class="card r3mt" id="wNo"></div>`);
@@ -297,7 +297,7 @@ function renderOrg(){
  if(per==='d'){const m=$('oMon').value;const rows=daily(net,met,m);labels=rows.map(r=>dL(r.d));vals=rows.map(r=>r.v==null?null:+(+r.v).toFixed(2));paid=rows.map(r=>r.paid);keys=rows.map(r=>r.d);}
  else{keys=per==='both'?M25.concat(M26):per==='2025'?M25:M26;keys=keys.filter(m=>m<=CUTM);
   if(net==='li'&&per!=='2025')keys=keys.filter(m=>m>='2026-01');
-  const vv=keys.map(m=>val(net,met,m));labels=keys.map(mL);vals=vv.map(x=>x.v==null?null:+(+x.v).toFixed(2));paid=vv.map(x=>x.paid);}
+  let vv=keys.map(m=>val(net,met,m));const f1st=vv.findIndex(x=>x.v!=null);if(f1st>0){keys=keys.slice(f1st);vv=vv.slice(f1st);}labels=keys.map(mL);vals=vv.map(x=>x.v==null?null:+(+x.v).toFixed(2));paid=vv.map(x=>x.paid);}
  const sp=spikes(vals);
  const bg=vals.map((v,i)=>paid[i]?hatch(c):c);
  draw('cOrg',barCfg(labels,[bs(mdef[1],vals,bg)],{pct:isP,marks:{idx:sp},tipX:x=>paid[x.dataIndex]?' (con pauta activa)':''}));
@@ -326,7 +326,7 @@ function renderOrg(){
  $('oDetN').textContent=net==='li'?'LinkedIn: impresiones orgánicas, alcance único e interacciones (sin clics).':'Visualizaciones orgánicas; espectadores o alcance de la página (incluye anuncios en meses con pauta); interacciones de publicaciones orgánicas en 2026 y de la página en 2025.';
 }
 $('oNet').onchange=()=>{fillMet();renderOrg();};$('oMet').onchange=renderOrg;$('oPer').onchange=renderOrg;$('oMon').onchange=renderOrg;
-fillMet();$('oMet').value=$('oNet').value==='li'?'uo':'reach';renderOrg();
+fillMet();$('oMet').value='vo';renderOrg();
 
 /* ---------- ER ---------- */
 (function(){
@@ -441,7 +441,7 @@ if(FT){
  $('mK').innerHTML=kpi('Inversión 2026',usd(tot),'jun – dic',COL.fb)+kpi('Leads según Meta',f0(tl),'CPL '+usd(tot/tl),COL.fb)+kpi('Formularios reales desde Meta',f0(sum(gl)),'CPL real '+usd(tot/sum(gl)),COL.li)+kpi('Clics a WhatsApp desde Meta',f0(sum(wa)),'GA4',COL.ig);
  const cplM=metaM.map(r=>r.cpl),cplG=metaM.map((r,i)=>gl[i]?+(r.spend/gl[i]).toFixed(2):null);
  const sp=[0];
- draw('cCpl',barCfg(ms.map(mL),[bs('CPL Meta',cplM,COL.fb),bs('CPL real (GA4)',cplG,COL.li)],{money:true,marks:{idx:sp}}));
+ draw('cCpl',barCfg(ms.map(mL),[bs('CPL Meta',cplM,COL.fb),bs('CPL real (GA4)',cplG,COL.li)],{money:true,marks:{idx:sp}}));if(charts.cCpl){charts.cCpl.options.scales.y.type='logarithmic';charts.cCpl.options.scales.y.min=5;charts.cCpl.options.scales.y.ticks.callback=v=>[5,10,25,50,100,250,500].includes(v)?'$'+v:'';charts.cCpl.update();}
  $('cplMarks').innerHTML=`<li><b>1 · jun 26:</b> campañas de alcance (RCH) con 1 lead: ${usd(metaM[0].spend)} invertidos para reconocimiento, no para captación. Desde octubre las campañas pasan a conversión con el diagnóstico como oferta y el costo baja a ${usd(cplM[4])}.</li>`;
  draw('cInv',barCfg(ms.map(mL),[bs('Formularios',gl,COL.li),bs('WhatsApp',wa,COL.ig)],{stack:true}));
  $('mT').innerHTML=`<table class="t"><thead><tr><th>Mes</th><th class="n">Inversión</th><th class="n">Impresiones</th><th class="n">Clics</th><th class="n">Visitas a la página</th><th class="n">Leads Meta</th><th class="n">CPL Meta</th><th class="n">Formularios GA4</th><th class="n">WhatsApp GA4</th><th class="n">CPL real</th></tr></thead><tbody>${metaM.map((r,i)=>`<tr><td>${mL(r.m)}${r.m===CUTM?' *':''}</td><td class="n">${usd(r.spend)}</td><td class="n">${f0(r.impr)}</td><td class="n">${f0(r.clk)}</td><td class="n">${f0(r.lpv)}</td><td class="n">${f0(r.leads)}</td><td class="n">${usd(r.cpl)}</td><td class="n">${f0(gl[i])}</td><td class="n">${f0(wa[i])}</td><td class="n">${usd(cplG[i])}</td></tr>`).join('')}</tbody></table><p class="r3note">* Diciembre parcial: la pauta cerró el 14 de diciembre.</p>`;
