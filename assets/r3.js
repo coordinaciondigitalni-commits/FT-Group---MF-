@@ -137,7 +137,7 @@ const add=(id,t,g,html)=>{SECS.push({id,t,g});H.push(`<section class="sec r3" id
 (function(){
  if(FT){
   const nov=metaM.find(r=>r.m==='2026-11')||{}, jun=metaM.find(r=>r.m==='2026-06')||{};
-  const glReal=sum(gaM.map(m=>gsum(ALLREAL,m,3))), waReal=sum(gaM.map(m=>gsum(ALLREAL,m,4)));
+  const glReal=sum(gaM.map(m=>gsum(Object.keys(GG),m,3))), waReal=sum(gaM.map(m=>gsum(Object.keys(GG),m,4)));
   const glMeta=sum(gaM.map(leadsMetaGA)), glLi=sum(gaM.map(m=>gsum(['pLI'],m,3))), waMeta=sum(gaM.map(waMetaGA));
   const shareMeta=(glMeta+waMeta)/(glReal+waReal)*100;
   const ca=caMedian(), caNov=ca[10];
@@ -147,7 +147,7 @@ const add=(id,t,g,html)=>{SECS.push({id,t,g});H.push(`<section class="sec r3" id
   <div class="r3qa">
    <article><small>1 · ¿Cuánto nos cuesta un lead?</small><b class="num">${usd(nov.cpl)}</b><p>En noviembre cada lead registrado por Meta costó ${usd(nov.cpl)} (${f0(nov.leads)} leads con ${usd(nov.spend)}). En junio costaba ${usd(jun.cpl)}: una baja de ${f0((1-nov.cpl/jun.cpl)*100)} %. Si contamos los formularios reales que GA4 atribuye a Meta (${f0(leadsMetaGA('2026-11'))}), el costo real fue ${usd(cplGaNov)}.</p>${bmButton('bmA')}</article>
    <article><small>2 · ¿Estamos bien o mal?</small><b>Bien, con margen</b><p>El costo de noviembre está en línea con la mediana de Meta en Centroamérica para todas las industrias (${usd(caNov)}) y muy por debajo de la referencia B2B (${usd(X.bench.cpl.b2bFacebook)} en Facebook). El riesgo no es el costo: es el volumen, que depende de mantener la pauta encendida.</p></article>
-   <article><small>3 · ¿De dónde vienen los leads?</small><b class="num">${f0(shareMeta)} % Meta Ads</b><p>De ${f0(glReal)} formularios y ${f0(waReal)} clics a WhatsApp reales (sin pruebas internas), ${f0(glMeta+waMeta)} llegaron desde anuncios de Meta. LinkedIn Ads aportó ${f0(glLi)} formulario: genera visibilidad con decisores, no leads directos.</p></article>
+   <article><small>3 · ¿De dónde vienen los leads?</small><b class="num">${f0(shareMeta)} % Meta Ads</b><p>GA4 registra ${f0(glReal+waReal)} eventos clave: ${f0(glReal)} formularios del sitio y ${f0(waReal)} clics a WhatsApp. ${f0(glMeta+waMeta)} llegaron desde anuncios de Meta. LinkedIn Ads aportó ${f0(glLi)} formulario: genera visibilidad con decisores, no leads directos.</p></article>
    <article><small>4 · ¿Para qué sirve el orgánico?</small><b>Credibilidad</b><p>El orgánico no vende solo: sostiene la confianza cuando el prospecto llega por pauta. LinkedIn es la red donde el contenido de FT se lee más (los documentos PDF reciben cientos de clics por post) y donde decide el comprador B2B.</p></article>
    <article><small>5 · ¿Qué hacemos ahora?</small><b>3 decisiones</b><p>1) Mantener Meta con el diagnóstico como oferta principal. 2) Pasar el presupuesto de LinkedIn a formularios nativos y documentos PDF. 3) Asignar responsable de mensajes: hoy solo se responde 1 de cada 3.</p></article>
   </div>${bmPanel('bmA')}`);
@@ -218,8 +218,8 @@ if(FT){
 }
 
 /* 10 · Sitio web */
-if(FT)add('web','Sitio web (GA4)','Sitio web',sh('GA4','Sitio web: eventos clave separados y validados','Datos verificados en GA4 al '+dL(CUT)+'. Formulario = generate_lead. WhatsApp = whatsapp_click. Se excluyen las pruebas internas.')+
- `<div class="kpis" id="gK"></div><div class="grid r3g2"><div class="card"><h4>Formularios y WhatsApp por mes</h4><div class="ch"><canvas id="cGa"></canvas></div><ol class="r3marks" id="gaMarks"></ol></div><div class="card"><h4>Eventos clave por red de origen</h4><div class="tw" id="gNet"></div></div></div>
+if(FT)add('web','Sitio web (GA4)','Sitio web',sh('GA4','Sitio web: eventos clave separados y validados','Datos verificados en GA4 al '+dL(CUT)+'. Formulario = generate_lead. WhatsApp = whatsapp_click. Las cifras coinciden con el total de GA4; las pruebas internas se señalan aparte.')+
+ `<div class="kpis" id="gK"></div><div class="grid r3g2"><div class="card"><h4>Eventos clave por mes: formularios y WhatsApp</h4><p class="sub">Barras apiladas: la altura total son los eventos clave juntos; cada color, por separado.</p><div class="ch"><canvas id="cGa"></canvas></div><ol class="r3marks" id="gaMarks"></ol></div><div class="card"><h4>Eventos clave por red de origen</h4><div class="tw" id="gNet"></div></div></div>
  <div class="grid r3g2 r3mt"><div class="card"><h4>Tiempo medio de interacción</h4><p class="sub">Segundos de interacción por usuario activo (métrica estándar de GA4). Promedio por sesión en el periodo: 8 s.</p><div class="ch s"><canvas id="cEng"></canvas></div></div><div class="card"><h4>Páginas que convierten</h4><p class="sub">Sesiones y eventos clave por página de entrada, junio – diciembre.</p><div class="tw" id="gLp"></div></div></div>
  <div class="card r3mt"><h4>Detalle mensual del sitio</h4><div class="tw" id="gT"></div></div><div class="r3find" id="gFind"></div>`);
 
@@ -227,7 +227,7 @@ if(FT)add('web','Sitio web (GA4)','Sitio web',sh('GA4','Sitio web: eventos clave
 add('historico','Histórico 2025 vs 2026','Histórico',sh(null,'Histórico: 2025 frente a 2026','Totales anuales por red, orgánico y pauta. 2025 viene directo de Meta Business Suite y Ads Manager.')+`<div class="card" id="hT"></div><div class="r3find" id="hFind"></div>`);
 
 /* 12 · Recomendaciones */
-add('reco','Recomendaciones','Plan',sh(null,'Recomendaciones de planner senior','Priorizadas por impacto en el North Star. Cada una dice qué hacer, por qué (el dato) y para qué (el resultado esperado).')+`<div class="r3reco" id="rG"></div>`);
+add('reco','Recomendaciones','Plan',sh(null,'Recomendaciones','Las prioridades del próximo periodo en una sola lista. El detalle y el dato de cada una están en el hallazgo de su sección.')+`<div class="r3reco" id="rG"></div>`);
 
 /* 13 · Notas */
 add('notas','Notas y fuentes','Plan',sh(null,'Notas y fuentes','Definiciones, cortes y origen de cada cifra.')+`<div class="card" id="nG"></div>`);
@@ -243,8 +243,8 @@ $('corte').textContent=dL(CUT)+' de 2026';
 (function(){
  const hs=[];
  if(FT){const sp=sum(metaM.map(r=>r.spend))+sum(Object.values(liaM).map(r=>r.spend));
-  const gl=sum(gaM.map(m=>gsum(ALLREAL,m,3))),wa=sum(gaM.map(m=>gsum(ALLREAL,m,4)));
-  hs.push(['Costo por lead nov.',usd((metaM.find(r=>r.m==='2026-11')||{}).cpl),'Meta Ads · jun: '+usd((metaM.find(r=>r.m==='2026-06')||{}).cpl),COL.fb],['Leads reales del sitio',f0(gl+wa),f0(gl)+' formularios + '+f0(wa)+' WhatsApp',COL.li],['Inversión en pauta 2026',usd(sp),'Meta + LinkedIn',COL.ig]);}
+  const gl=sum(gaM.map(m=>gsum(Object.keys(GG),m,3))),wa=sum(gaM.map(m=>gsum(Object.keys(GG),m,4)));
+  hs.push(['Costo por lead nov.',usd((metaM.find(r=>r.m==='2026-11')||{}).cpl),'Meta Ads · jun: '+usd((metaM.find(r=>r.m==='2026-06')||{}).cpl),COL.fb],['Eventos clave del sitio (GA4)',f0(gl+wa),f0(gl)+' formularios + '+f0(wa)+' WhatsApp',COL.li],['Inversión en pauta 2026',usd(sp),'Meta + LinkedIn',COL.ig]);}
  else{hs.push(['Vistas orgánicas FB 2026',f0(sum(M26.map(m=>(MR.fb[m]||{}).vo))),'vs '+f0(sum(M25.map(m=>(MR.fb[m]||{}).vo)))+' en 2025',COL.fb],['Impresiones LinkedIn',f0(sum(M26.map(m=>(LIM[m]||{}).io))),'orgánicas 2026',COL.li],['Contactos por mensaje',f0(X.cm.MF.fb.contacts+X.cm.MF.ig.contacts),'Messenger + Instagram',COL.ig]);}
  const fol=sum(M26.map(m=>(MR.fb[m]||{}).fol))+sum(M26.map(m=>(MR.ig[m]||{}).fol))+sum(M26.map(m=>(LIM[m]||{}).folOrg));
  hs.push(['Seguidores nuevos 2026',f0(fol),'Facebook + Instagram + LinkedIn',COL.tt]);
@@ -486,9 +486,9 @@ if(!FT&&$('cMfP')){const ks=M25.concat(M26).filter(m=>m<=CUTM);draw('cMfP',barCf
 
 /* ---------- GA4 ---------- */
 if(FT){
- const gl=gaM.map(m=>gsum(ALLREAL,m,3)),wa=gaM.map(m=>gsum(ALLREAL,m,4)),tg=gaM.map(m=>gsum(['test'],m,3)+gsum(['test'],m,4));
+ const gl=gaM.map(m=>gsum(Object.keys(GG),m,3)),wa=gaM.map(m=>gsum(Object.keys(GG),m,4)),tg=gaM.map(m=>gsum(['test'],m,3)+gsum(['test'],m,4)),tgl=sum(gaM.map(m=>gsum(['test'],m,3))),twa=sum(gaM.map(m=>gsum(['test'],m,4)));
  const ses=gaM.map(m=>gsum(Object.keys(GG),m,0)),eng=gaM.map(m=>gsum(Object.keys(GG),m,1));
- $('gK').innerHTML=kpi('Formularios reales',f0(sum(gl)),'generate_lead · sin pruebas',COL.li)+kpi('Clics a WhatsApp',f0(sum(wa)),'whatsapp_click',COL.ig)+kpi('Pruebas internas excluidas',f0(sum(tg)),'Tag Assistant y Vercel','#c0392b')+kpi('Tasa de conversión',pct((sum(gl)+sum(wa))/sum(ses)*100),f0(sum(ses))+' sesiones',COL.fb);
+ $('gK').innerHTML=kpi('Eventos clave (juntos)',f0(sum(gl)+sum(wa)),'formularios + WhatsApp · igual a GA4',COL.fb)+kpi('Formularios del sitio',f0(sum(gl)),'generate_lead · '+f0(tgl)+' son pruebas internas',COL.li)+kpi('Clics a WhatsApp',f0(sum(wa)),'whatsapp_click · '+f0(twa)+' son pruebas internas',COL.ig)+kpi('Sin pruebas internas',f0(sum(gl)+sum(wa)-tgl-twa),f0(sum(gl)-tgl)+' formularios + '+f0(sum(wa)-twa)+' WhatsApp','#5a6b84');
  const sp=spikes(gl);
  draw('cGa',barCfg(gaM.map(mL),[bs('Formularios',gl,COL.li),bs('WhatsApp',wa,COL.ig)],{stack:true,marks:{idx:sp}}));
  const why={'2026-10':'lanzamiento de la campaña de conversión EOS con el diagnóstico de etapa de crecimiento (página /diagnostico-etapa-crecimiento)','2026-11':'campaña de captación de noviembre en Meta: 69 formularios llegaron desde sus anuncios','2026-12':'campaña de diciembre activa hasta el 14 (Nicaragua y Guatemala)'};
@@ -498,7 +498,7 @@ if(FT){
  draw('cEng',barCfg(gaM.map(mL),[bs('Segundos por usuario activo',gaM.map(m=>GA.engUser[m]),COL.fb)],{}));
  const lp={};Object.values(E.ga.landing||{}).forEach(a=>a.forEach(r=>{lp[r[0]]=lp[r[0]]||[0,0];lp[r[0]][0]+=r[1];lp[r[0]][1]+=r[2];}));
  $('gLp').innerHTML=`<table class="t"><thead><tr><th>Página</th><th class="n">Sesiones</th><th class="n">Eventos clave</th><th class="n">Conversión</th></tr></thead><tbody>${Object.entries(lp).filter(x=>x[0]!=='(sin definir)').sort((a,b)=>b[1][1]-a[1][1]||b[1][0]-a[1][0]).slice(0,8).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${f0(v[0])}</td><td class="n">${f0(v[1])}</td><td class="n">${v[0]?pct(v[1]/v[0]*100):'–'}</td></tr>`).join('')}</tbody></table>`;
- $('gT').innerHTML=`<table class="t"><thead><tr><th>Mes</th><th class="n">Usuarios</th><th class="n">Sesiones</th><th class="n">Sesiones con interacción</th><th class="n">Seg. por usuario</th><th class="n">Formularios</th><th class="n">WhatsApp</th><th class="n">Pruebas</th></tr></thead><tbody>${gaM.map((m,i)=>`<tr><td>${mL(m)}${m===CUTM?' *':''}</td><td class="n">${f0(GA.users[m])}</td><td class="n">${f0(ses[i])}</td><td class="n">${pct(eng[i]/ses[i]*100)}</td><td class="n">${f0(GA.engUser[m])} s</td><td class="n">${f0(gl[i])}</td><td class="n">${f0(wa[i])}</td><td class="n">${f0(tg[i])}</td></tr>`).join('')}</tbody></table><p class="r3note">* Diciembre al ${dL(CUT)}. GA4 empezó a medir el 16 de junio de 2026: no hay datos de 2025.</p>`;
+ $('gT').innerHTML=`<table class="t"><thead><tr><th>Mes</th><th class="n">Usuarios</th><th class="n">Sesiones</th><th class="n">Sesiones con interacción</th><th class="n">Seg. por usuario</th><th class="n">Formularios</th><th class="n">WhatsApp</th><th class="n">Eventos clave</th><th class="n">De ellos, pruebas</th></tr></thead><tbody>${gaM.map((m,i)=>`<tr><td>${mL(m)}${m===CUTM?' *':''}</td><td class="n">${f0(GA.users[m])}</td><td class="n">${f0(ses[i])}</td><td class="n">${pct(eng[i]/ses[i]*100)}</td><td class="n">${f0(GA.engUser[m])} s</td><td class="n">${f0(gl[i])}</td><td class="n">${f0(wa[i])}</td><td class="n"><b>${f0(gl[i]+wa[i])}</b></td><td class="n">${f0(tg[i])}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n">–</td><td class="n"><b>${f0(sum(ses))}</b></td><td class="n">${pct(sum(eng)/sum(ses)*100)}</td><td class="n">–</td><td class="n"><b>${f0(sum(gl))}</b></td><td class="n"><b>${f0(sum(wa))}</b></td><td class="n"><b>${f0(sum(gl)+sum(wa))}</b></td><td class="n">${f0(sum(tg))}</td></tr></tbody></table><p class="r3note">* Diciembre al ${dL(CUT)}. GA4 empezó a medir el 16 de junio de 2026: no hay datos de 2025.</p>`;
  $('gFind').innerHTML=`<div class="find"><h4>Qué corrige esta validación y qué hacer</h4><ul>
   <li><b>Por qué no cuadraban los datos:</b> el informe anterior sumaba "número de eventos" (cada clic repetido cuenta) en lugar de "eventos clave" (lo que GA4 reporta como conversión), y mezclaba formularios con WhatsApp. Ahora coinciden con GA4: ${f0(GA.totals.gl)} formularios y ${f0(GA.totals.wa)} clics a WhatsApp en total, de los cuales ${f0(GA.totals.testGl)} formularios son pruebas.</li>
   <li><b>19 de los 20 "leads" de junio eran pruebas del sitio:</b> el primer formulario real llegó desde búsqueda. Excluir el tráfico interno en GA4 (filtro de IP y de desarrolladores) para que no vuelva a pasar.</li>
@@ -535,7 +535,7 @@ if(FT){
   ['P3','Cuenta publicitaria propia y pauta mínima','No hay cuenta publicitaria de MF en su portafolio; la pauta fue puntual y no medible.','Medir costo por contacto y conservar el historial.','Costo por conversación iniciada y seguidores por campaña.'],
   ['P4','Videopodcast logístico corto','Los videos de equipo y operación tienen buen alcance y el sector valora la experiencia de 26 años.','Educar a importadores (Incoterms, aduanas, temporada alta) y generar confianza.','1 episodio mensual; reproducciones y consultas por episodio.'],
   ['P5','Testimonios de clientes e historias de operación','Las publicaciones de celebraciones y equipo son las más vistas, pero no muestran resultados para el cliente.','Convertir la cercanía del equipo en prueba de servicio.','2 historias de cliente por mes; ER y mensajes recibidos.']];
- $('rG').innerHTML=(FT?R_FT:R_MF).map(r=>`<article class="card"><div class="r3p">${r[0]}</div><h4>${r[1]}</h4><dl><dt>Por qué</dt><dd>${r[2]}</dd><dt>Para qué</dt><dd>${r[3]}</dd><dt>Cómo se mide</dt><dd>${r[4]}</dd></dl></article>`).join('');
+ $('rG').innerHTML=`<div class="card"><div class="tw"><table class="t r3rt"><thead><tr><th>#</th><th>Qué hacer</th><th>Para qué</th><th>Cómo se mide</th></tr></thead><tbody>${(FT?R_FT:R_MF).map(r=>`<tr><td><span class="r3p r3pi">${r[0]}</span></td><td><b>${r[1]}</b></td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody></table></div></div>`;
 })();
 
 /* ---------- Notas ---------- */

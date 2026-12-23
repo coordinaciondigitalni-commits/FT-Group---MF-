@@ -64,3 +64,8 @@
 .r3fmt .card:last-child{grid-column:1/-1}
 .r3 .tw{overflow-x:auto}
 .cover p{hyphens:manual}
+
+.r3reco{display:block}
+.r3pi{position:static;display:inline-block}
+.r3rt td{vertical-align:top;font-size:13px}
+.r3rt td:nth-child(2){min-width:220px}
