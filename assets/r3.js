@@ -172,14 +172,14 @@ const add=(id,t,g,html)=>{SECS.push({id,t,g});H.push(`<section class="sec r3" id
 /* 2 · Orgánico unificado */
 (function(){
  const nets=FT?['fb','ig','li']:['fb','ig','li'];
- add('organico','Orgánico por red','Orgánico',sh('Orgánico','Orgánico de Facebook, Instagram y LinkedIn en un solo lugar','Elige la red, la métrica y el periodo. Las barras con trama son meses con pauta activa: Meta no separa espectadores ni seguidores orgánicos de los pagados a nivel de página, por eso se marcan.')+
- `<div class="card"><div class="r3ctl">
+ add('organico','Orgánico por red','Orgánico',sh('Orgánico','Orgánico de Facebook, Instagram y LinkedIn en un solo lugar','Primero las cifras principales de 2026 frente a 2025; debajo, el detalle por red, métrica y periodo. Las barras con trama son meses con pauta activa: Meta no separa espectadores ni seguidores orgánicos de los pagados a nivel de página.')+
+ `<div class="r3pans" id="oPan"></div><div class="card r3mt"><div class="r3ctl">
    <label>Red<select id="oNet">${nets.map(n=>`<option value="${n}">${NETN[n]}</option>`).join('')}</select></label>
    <label>Métrica<select id="oMet"></select></label>
-   <label>Periodo<select id="oPer"><option value="both">2025 y 2026 (histórico)</option><option value="2026">2026</option><option value="2025">2025</option><option value="d">Día a día del mes</option></select></label>
+   <label>Periodo<select id="oPer"><option value="cmp">2026 vs 2025 por mes</option><option value="both">2025 y 2026 en línea de tiempo</option><option value="2026">2026</option><option value="2025">2025</option><option value="d">Día a día del mes</option></select></label>
    <label id="oMonW" hidden>Mes<select id="oMon"></select></label>
   </div>
-  <div class="ch l"><canvas id="cOrg"></canvas></div>
+  <div class="ch l"><canvas id="cOrg"></canvas></div><div class="tw r3mt" id="oTbl"></div>
   <ol class="r3marks" id="oMarks"></ol>
   <div class="r3find" id="oFind"></div>
   <details class="r3det" id="oDet"><summary>Ver visualizaciones, espectadores e interacciones juntas</summary><div class="r3sm"><div><h5>Visualizaciones</h5><div class="ch s"><canvas id="cS1"></canvas></div></div><div><h5 id="cS2h">Espectadores</h5><div class="ch s"><canvas id="cS2"></canvas></div></div><div><h5>Interacciones</h5><div class="ch s"><canvas id="cS3"></canvas></div></div></div><p class="r3note" id="oDetN"></p></details>
@@ -199,8 +199,7 @@ add('creativos','Creatividades orgánicas','Orgánico',sh('Orgánico','Creativid
  `<div class="card"><div class="chips" id="crF"></div><div class="gal r3gal" id="crG"></div></div>`);
 
 /* 6 · Alertas */
-add('alertas','Posts en alerta','Orgánico',sh('Orgánico','Alerta: publicaciones sin resultado después de 2 días','Se marca cada post con al menos 48 horas publicado cuyas visualizaciones están por debajo del 50 % de la mediana de su red y formato en los últimos 60 días. Se envía también una notificación diaria al teléfono.')+
- `<div class="card" id="alG"></div>`);
+/* alertas: solo por notificación diaria, no en el informe */
 
 /* 7 · TikTok */
 if(FT)add('tiktok','TikTok','Orgánico',sh('TikTok','TikTok orgánico frente al benchmark','Primer video publicado el 16 de diciembre de 2026. El benchmark sirve para saber si el arranque es bueno o malo.')+`<div id="ttG"></div>`);
@@ -211,7 +210,7 @@ add('cm','Community Management','Orgánico',sh('Community Management','¿Quién 
 /* 9 · Pauta Meta */
 if(FT){
  add('meta','Pauta en Meta','Pauta',sh('Meta Ads','Pauta en Meta: inversión, leads y costo por lead','Solo pauta. Se comparan los leads que reporta Meta con los formularios reales que GA4 atribuye a los anuncios de Meta.')+
- `<div class="kpis" id="mK"></div><div class="grid r3g2"><div class="card"><h4>Costo por lead por mes</h4><p class="sub">Meta (plataforma) y real (formularios GA4 que vinieron de Meta). Escala logarítmica para que junio no aplaste el resto.</p><div class="ch"><canvas id="cCpl"></canvas></div><ol class="r3marks" id="cplMarks"></ol>${bmButton('bmB')}</div><div class="card"><h4>Leads reales del sitio desde Meta por mes</h4><p class="sub">Formularios y clics a WhatsApp que GA4 atribuye a anuncios de Meta (sin pruebas internas).</p><div class="ch"><canvas id="cInv"></canvas></div></div></div>${bmPanel('bmB')}<div class="card r3mt"><h4>Detalle mensual</h4><div class="tw" id="mT"></div></div><div class="card r3mt" id="m25"></div><div class="r3find" id="mFind"></div>`);
+ `<div class="kpis" id="mK"></div><div class="card r3mt" id="mInvP"></div><div class="grid r3g2 r3mt"><div class="card"><h4>Costo por lead por mes</h4><p class="sub">Meta (plataforma) y real (formularios GA4 que vinieron de Meta). Escala logarítmica para que junio no aplaste el resto.</p><div class="ch"><canvas id="cCpl"></canvas></div><ol class="r3marks" id="cplMarks"></ol>${bmButton('bmB')}</div><div class="card"><h4>Leads reales del sitio desde Meta por mes</h4><p class="sub">Formularios y clics a WhatsApp que GA4 atribuye a anuncios de Meta (sin pruebas internas).</p><div class="ch"><canvas id="cInv"></canvas></div></div></div>${bmPanel('bmB')}<div class="card r3mt"><h4>Detalle mensual</h4><div class="tw" id="mT"></div></div><div class="card r3mt" id="m25"></div><div class="r3find" id="mFind"></div>`);
  add('liads','Pauta en LinkedIn','Pauta',sh('LinkedIn Ads','Pauta en LinkedIn: desde cuándo y qué aprendimos','La cuenta publicitaria se activó el 20 de mayo de 2026 y la primera campaña salió en junio de 2026. Antes no hubo pauta en LinkedIn.')+
  `<div class="kpis" id="lK"></div><div class="grid r3g2"><div class="card"><h4>Inversión, clics y conversiones por mes</h4><div class="ch"><canvas id="cLi"></canvas></div></div><div class="card" id="lSeg"></div></div><div class="card r3mt"><h4>Campañas</h4><div class="tw" id="lT"></div></div><div class="r3find" id="lFind"></div>`);
  add('ganadores','Creativos ganadores','Pauta',sh('Pauta','Creativos ganadores y qué hacer para crecer','Cumple el anuncio que generó al menos un lead en Meta o una conversión en LinkedIn. Al lado de cada uno, la acción para escalarlo.')+`<div class="gal r3gal" id="wG"></div><div class="card r3mt" id="wNo"></div>`);
@@ -296,22 +295,32 @@ function renderOrg(){
  const net=$('oNet').value,met=$('oMet').value,per=$('oPer').value;$('oMonW').hidden=per!=='d';
  const list=net==='li'?METRICS.li:METRICS.meta,mdef=list.find(x=>x[0]===met),isP=mdef[2]==='%';
  const c=COL[net];let labels,vals,paid,keys;
- if(per==='d'){const m=$('oMon').value;const rows=daily(net,met,m);labels=rows.map(r=>dL(r.d));vals=rows.map(r=>r.v==null?null:+(+r.v).toFixed(2));paid=rows.map(r=>r.paid);keys=rows.map(r=>r.d);}
+ let v25=null;
+ if(per==='cmp'){keys=M26;labels=MES.map(x=>x[0].toUpperCase()+x.slice(1));const a=M26.map(m=>m<=CUTM?val(net,met,m):{v:null});vals=a.map(x=>x.v==null?null:+(+x.v).toFixed(2));paid=a.map(x=>x.paid);v25=M25.map(m=>{const v=val(net,met,m).v;return v==null?null:+(+v).toFixed(2);});}
+ else if(per==='d'){const m=$('oMon').value;const rows=daily(net,met,m);labels=rows.map(r=>dL(r.d));vals=rows.map(r=>r.v==null?null:+(+r.v).toFixed(2));paid=rows.map(r=>r.paid);keys=rows.map(r=>r.d);}
  else{keys=per==='both'?M25.concat(M26):per==='2025'?M25:M26;keys=keys.filter(m=>m<=CUTM);
   if(net==='li'&&per!=='2025')keys=keys.filter(m=>m>='2026-01');
   let vv=keys.map(m=>val(net,met,m));const f1st=vv.findIndex(x=>x.v!=null);if(f1st>0){keys=keys.slice(f1st);vv=vv.slice(f1st);}labels=keys.map(mL);vals=vv.map(x=>x.v==null?null:+(+x.v).toFixed(2));paid=vv.map(x=>x.paid);}
  const sp=spikes(vals);
  const bg=vals.map((v,i)=>paid[i]?hatch(c):c);
- draw('cOrg',barCfg(labels,[bs(mdef[1],vals,bg)],{pct:isP,marks:{idx:sp},tipX:x=>paid[x.dataIndex]?' (con pauta activa)':''}));
+ const prevM=m=>{const y=+m.slice(0,4),mo=+m.slice(5,7);return mo===1?(y-1)+'-12':y+'-'+String(mo-1).padStart(2,'0');}, yAgo=m=>(+m.slice(0,4)-1)+m.slice(4);
+ const dlt=(a,b)=>a==null||b==null||!b?null:(isP?a-b:(a/b-1)*100);
+ const dtx=(d,lab)=>d==null?'':` · ${d>=0?'▲ +':'▼ '}${isP?f1(d)+' pp':f1(d)+' %'} ${lab}`;
+ const tip=x=>{const i=x.dataIndex;if(per==='d')return paid[i]?' (con pauta activa)':'';const m=keys[i];if(x.datasetIndex===0&&per==='cmp')return '';const cur=val(net,met,m).v;return (paid[i]?' (con pauta)':'')+dtx(dlt(cur,val(net,met,prevM(m)).v),'vs mes anterior')+dtx(dlt(cur,val(net,met,yAgo(m)).v),'vs mismo mes del año anterior');};
+ const sets=per==='cmp'?[bs('2025',v25,c+'66'),bs('2026',vals,bg)]:[bs(mdef[1],vals,bg)];
+ draw('cOrg',barCfg(labels,sets,{pct:isP,marks:{idx:sp,ds:per==='cmp'?1:0},tipX:tip}));
+ if(per==='d'){$('oTbl').innerHTML='';}else{const ks=per==='cmp'?M26.filter(m=>m<=CUTM):keys;
+  $('oTbl').innerHTML=`<table class="t r3ct"><thead><tr><th>Mes</th>${per==='cmp'||per==='both'?'<th class="n">2025</th>':''}<th class="n">${per==='2025'?'2025':'2026'}</th><th class="n">vs mes anterior</th><th class="n">vs mismo mes año anterior</th></tr></thead><tbody>${ks.filter(m=>per==='both'?m>='2026':true).map(m=>{const cur=val(net,met,m).v,pv=val(net,met,prevM(m)).v,ya=val(net,met,yAgo(m)).v;const ch=d=>d==null?'–':`<span class="${d>=0?'r3up':'r3dn'}">${d>=0?'▲ +':'▼ '}${isP?f1(d)+' pp':f1(d)+' %'}</span>`;const fv=v=>v==null?'n/d':isP?pct(v):f0(v);return `<tr><td>${mLL(m)}${m===CUTM?' *':''}</td>${per==='cmp'||per==='both'?`<td class="n">${fv(ya)}</td>`:''}<td class="n"><b>${fv(cur)}</b></td><td class="n">${ch(dlt(cur,pv))}</td><td class="n">${ch(dlt(cur,ya))}</td></tr>`;}).join('')}</tbody></table><p class="r3note">${CUTM} parcial (*). n/d: la plataforma no conserva el dato.</p>`.replace(CUTM+' parcial',mLL(CUTM)+' parcial');}
  $('oMarks').innerHTML=sp.map((i,k)=>`<li><b>${k+1} · ${labels[i]}:</b> ${per==='d'?dayReason(net,keys[i]):reason(net,met,keys[i])}.</li>`).join('')||'<li>Sin alzas atípicas en este periodo: el comportamiento es estable.</li>';
  // hallazgo
  const nz=vals.map((v,i)=>[v,keys[i]]).filter(x=>x[0]!=null);
  let txt=[];
- if(net==='li'&&per==='2025'){txt.push(esc(X.li.historyNote));}
+ if(net==='li'&&per!=='2026'&&per!=='d')txt.push(esc(X.li.historyNote));
+ if(net==='li'&&per==='2025'){}
  else if(nz.length){
   const best=nz.slice().sort((a,b)=>b[0]-a[0])[0],last=nz[nz.length-1];
-  if(per!=='d'){const y25=keys.filter(m=>m<'2026').map(m=>val(net,met,m).v).filter(v=>v!=null),y26=keys.filter(m=>m>='2026').map(m=>val(net,met,m).v).filter(v=>v!=null);
-   if(per==='both'&&y25.length&&y26.length){const a=isP?y25.reduce((s,x)=>s+x,0)/y25.length:sum(y25),b=isP?y26.reduce((s,x)=>s+x,0)/y26.length:sum(y26);
+  if(per!=='d'){const kk=per==='cmp'?M25.concat(M26.filter(m=>m<=CUTM)):keys;const y25=kk.filter(m=>m<'2026').map(m=>val(net,met,m).v).filter(v=>v!=null),y26=kk.filter(m=>m>='2026').map(m=>val(net,met,m).v).filter(v=>v!=null);
+   if((per==='both'||per==='cmp')&&y25.length&&y26.length){const a=isP?y25.reduce((s,x)=>s+x,0)/y25.length:sum(y25),b=isP?y26.reduce((s,x)=>s+x,0)/y26.length:sum(y26);
     txt.push(`<b>2026 vs 2025:</b> ${isP?'promedio':'total'} de ${isP?pct(b):f0(b)} frente a ${isP?pct(a):f0(a)} (${a?pct((b/a-1)*100):'–'}).`);}
    txt.push(`<b>Mejor mes:</b> ${mLL(best[1])} con ${isP?pct(best[0]):f0(best[0])}. <b>Último mes:</b> ${mLL(last[1])} con ${isP?pct(last[0]):f0(last[0])}${CUTM===last[1]?' (parcial)':''}.`);}
   else txt.push(`<b>Mejor día:</b> ${dL(best[1])} con ${isP?pct(best[0]):f0(best[0])}.`);
@@ -322,13 +331,28 @@ function renderOrg(){
  $('oFind').innerHTML=`<div class="find"><h4>Hallazgo y qué hacer</h4><ul>${txt.map(x=>`<li>${x}</li>`).join('')}<li><b>Qué hacer:</b> ${ACT[met]||''}</li></ul></div>`;
  // small multiples
  const sm=[['vo','io'],['reach','uo'],['int','int']].map(p=>net==='li'?p[1]:p[0]);
- const ks=per==='d'?keys:keys;
- sm.forEach((mm,j)=>{let v;if(per==='d')v=daily(net,mm,$('oMon').value).map(r=>r.v);else v=ks.map(m=>val(net,mm,m).v);draw('cS'+(j+1),barCfg(labels,[bs(mm,v,c)],{}));});
+ const ks=per==='cmp'?M26.filter(m=>m<=CUTM):keys;const lb2=per==='cmp'?ks.map(mL):labels;
+ sm.forEach((mm,j)=>{let v;if(per==='d')v=daily(net,mm,$('oMon').value).map(r=>r.v);else v=ks.map(m=>val(net,mm,m).v);draw('cS'+(j+1),barCfg(lb2,[bs(mm,v,c)],{}));});
  $('cS2h').textContent=net==='li'?'Alcance (únicas)':net==='fb'?'Espectadores':'Alcance';
  $('oDetN').textContent=net==='li'?'LinkedIn: impresiones orgánicas, alcance único e interacciones (sin clics).':'Visualizaciones orgánicas; espectadores o alcance de la página (incluye anuncios en meses con pauta); interacciones de publicaciones orgánicas en 2026 y de la página en 2025.';
 }
 $('oNet').onchange=()=>{fillMet();renderOrg();};$('oMet').onchange=renderOrg;$('oPer').onchange=renderOrg;$('oMon').onchange=renderOrg;
 fillMet();$('oMet').value='vo';renderOrg();
+/* paneles principales del orgánico */
+(function(){
+ const has=m=>m<=CUTM, k26=M26.filter(has);
+ const s=(net,k,ms)=>sum(ms.map(m=>(MR[net][m]||{})[k]||0));
+ const avg=a=>{a=a.filter(x=>x!=null&&x>0);return a.length?sum(a)/a.length:null;};
+ const ch=(a,b,pp)=>a==null||b==null||!b?'':`<em class="${(pp?a-b:a/b-1)>=0?'up':'dn'}">${(pp?a-b:a/b-1)>=0?'▲ +':'▼ '}${pp?f1(a-b)+' pp':f1((a/b-1)*100)+' %'} vs 2025</em>`;
+ const tile=(l,v,sub,dl)=>`<div class="r3t"><small>${l}</small><b class="num">${v}</b>${dl||''}<span>${sub||''}</span></div>`;
+ const pan=(net,title,sub,tiles)=>`<div class="r3pan" style="--pc:${COL[net]}"><div class="r3pan-h"><b>${title}</b><span>${sub}</span></div><div class="r3pan-g">${tiles}</div></div>`;
+ const meta=net=>{const vo26=s(net,'vo',k26),vo25=s(net,'vo',M25),vt26=s(net,'vt',k26),vt25=s(net,'vt',M25);const pa=postAgg(net);const int25=s(net,'int',M25);const er=pa.views?pa.int/pa.views*100:null;
+  const ig=net==='ig';return tile('Visualizaciones orgánicas',f0(vo26),ig?'2025 solo desde agosto':'enero – diciembre',ch(vo26,vo25))+tile(ig?'Alcance promedio por mes':'Espectadores promedio por mes',f0(avg(k26.map(m=>(MR[net][m]||{}).reach))),'incluye anuncios en meses con pauta')+tile('Interacciones',f0(pa.int),'publicaciones orgánicas',ig?'':ch(pa.int,int25))+tile('ER por publicación',pct(er),ig?'referencia 2,6 %':'interacciones ÷ vistas')+tile('Seguidores nuevos',f0(s(net,'fol',k26)),ig?'2025 sin dato completo':'',ig?'':ch(s(net,'fol',k26),s(net,'fol',M25)))+tile('% orgánico de las vistas',pct(vt26?vo26/vt26*100:null),'el resto viene de anuncios',ch(vt26?vo26/vt26*100:null,vt25?vo25/vt25*100:null,1))+tile('Visitas al perfil',f0(s(net,'vis',k26)),'',ch(s(net,'vis',k26),s(net,'vis',M25)));};
+ const H1=k26.filter(m=>m<='2026-06'),H2=k26.filter(m=>m>'2026-06');const ls=(f,ms)=>sum(ms.map(m=>LIM[m]?f(LIM[m]):0));const h=(a,b)=>!b?'':`<em class="${a>=b?'up':'dn'}">${a>=b?'▲ +':'▼ '}${f1((a/b-1)*100)} % 2.º sem. vs 1.º</em>`;
+ const it=r=>(r.ro||0)+(r.mo||0)+(r.po||0);const io=ls(r=>r.io||0,k26),inn=ls(it,k26);
+ const li=tile('Impresiones orgánicas',f0(io),'',h(ls(r=>r.io||0,H2),ls(r=>r.io||0,H1)))+tile('Alcance promedio por mes',f0(avg(k26.map(m=>(LIM[m]||{}).uo))),'impresiones únicas')+tile('Interacciones',f0(inn),'reacciones, comentarios y reposts',h(ls(it,H2),ls(it,H1)))+tile('ER sin clics',pct(io?inn/io*100:null),'referencia B2B 2,8 %')+tile('Seguidores nuevos',f0(ls(r=>r.folOrg||0,k26)),'orgánicos',h(ls(r=>r.folOrg||0,H2),ls(r=>r.folOrg||0,H1)))+tile('Clics orgánicos',f0(ls(r=>r.co||0,k26)),'documentos, imágenes y enlaces',h(ls(r=>r.co||0,H2),ls(r=>r.co||0,H1)));
+ $('oPan').innerHTML=pan('fb','Facebook','orgánico 2026',meta('fb'))+pan('ig','Instagram','orgánico 2026',meta('ig'))+pan('li','LinkedIn','orgánico 2026 · sin 2025 (LinkedIn guarda 12 meses)',li);
+})();
 
 /* ---------- ER ---------- */
 (function(){
@@ -391,8 +415,8 @@ fillMet();$('oMet').value='vo';renderOrg();
  render();
 })();
 
-/* ---------- Alertas ---------- */
-(function(){
+/* ---------- Alertas (desactivado en el informe) ---------- */
+if($('alG'))(function(){
  const cut=new Date(CUT+'T12:00:00Z');const age=d=>Math.round((cut-new Date(d+'T12:00:00Z'))/864e5);
  const list=[];
  ['fb','ig'].forEach(n=>{const p=postsOf(n);p.forEach(x=>{const a=age(x.d);if(a<2||a>10)return;const base=med(p.filter(y=>y.fmt===x.fmt&&age(y.d)>a&&age(y.d)<=60).map(y=>y.views))||med(p.map(y=>y.views));if(base&&x.views<base*.5)list.push({net:n,d:x.d,fmt:x.fmt,copy:x.copy,v:x.views,base,url:x.url,a});});});
@@ -440,7 +464,14 @@ if(FT){
  const ms=metaM.map(r=>r.m);
  const gl=ms.map(leadsMetaGA),wa=ms.map(waMetaGA);
  const tot=sum(metaM.map(r=>r.spend)),tl=sum(metaM.map(r=>r.leads));
- $('mK').innerHTML=kpi('Inversión 2026',usd(tot),'jun – dic',COL.fb)+kpi('Leads según Meta',f0(tl),'CPL '+usd(tot/tl),COL.fb)+kpi('Formularios reales desde Meta',f0(sum(gl)),'CPL real '+usd(tot/sum(gl)),COL.li)+kpi('Clics a WhatsApp desde Meta',f0(sum(wa)),'GA4',COL.ig);
+ {const im=sum(metaM.map(r=>r.impr)),ck=sum(metaM.map(r=>r.clk)),lp=sum(metaM.map(r=>r.lpv)),t2=(l,v,sub)=>`<div class="r3t"><small>${l}</small><b class="num">${v}</b><span>${sub}</span></div>`;
+ $('mK').outerHTML=`<div class="r3pans r3pans2"><div class="r3pan" style="--pc:${COL.fb}"><div class="r3pan-h"><b>Meta Ads</b><span>Facebook e Instagram · jun – dic 2026</span></div><div class="r3pan-g">${t2('Inversión',usd(tot),'2025: '+usd(sum(camps25.map(c=>c.spend)))+' en reclutamiento')+t2('Impresiones',f0(im),'CPM '+usd(tot/im*1000))+t2('Clics en el enlace',f0(ck),'CTR '+pct(ck/im*100))+t2('Visitas a la página',f0(lp),'costo por visita '+usd(tot/lp))+t2('Leads según Meta',f0(tl),'CPL '+usd(tot/tl))+t2('Formularios reales (GA4)',f0(sum(gl)),'CPL real '+usd(tot/sum(gl)))+t2('Clics a WhatsApp (GA4)',f0(sum(wa)),'desde anuncios de Meta')}</div></div></div>`;}
+ {const cats=[['EOS y diagnóstico',/EOS|CAPTACION/i,COL.fb],['Emprendedor a Empresario',/EMPRE/i,COL.ig],['Reclutamiento',/RECLUT/i,COL.li],['Marca FT Group',/FT-GROUP/i,COL.tt]];const ms2=metaM.map(r=>r.m);
+  const by=cats.map(c=>ms2.map(m=>+sum(((D.meta||{}).camps||[]).filter(x=>x.m===m&&c[1].test(x.camp)&&!cats.slice(0,cats.indexOf(c)).some(z=>z[1].test(x.camp))).map(x=>x.spend)).toFixed(2)));
+  const rest=ms2.map((m,i)=>Math.max(0,+((metaM[i].spend)-sum(by.map(b=>b[i]))).toFixed(2)));
+  const lis=ms2.map(m=>liaM[m]?liaM[m].spend:0);
+  $('mInvP').innerHTML=`<h4>Inversión por mes y programa</h4><p class="sub">Meta por programa y LinkedIn Ads, en USD.</p><div class="ch"><canvas id="cInvP"></canvas></div>`;
+  draw('cInvP',barCfg(ms2.map(mL),cats.map((c,i)=>bs(c[0],by[i],c[2])).concat(rest.some(x=>x>0.5)?[bs('Meta sin desglose',rest,'#c9d2df')]:[]).concat([bs('LinkedIn Ads',lis,'#6a4ce2')]),{stack:true,money:true}));}
  const cplM=metaM.map(r=>r.cpl),cplG=metaM.map((r,i)=>gl[i]?+(r.spend/gl[i]).toFixed(2):null);
  const sp=[0];
  draw('cCpl',barCfg(ms.map(mL),[bs('CPL Meta',cplM,COL.fb),bs('CPL real (GA4)',cplG,COL.li)],{money:true,marks:{idx:sp}}));if(charts.cCpl){charts.cCpl.options.scales.y.type='logarithmic';charts.cCpl.options.scales.y.min=5;charts.cCpl.options.scales.y.ticks.callback=v=>[5,10,25,50,100,250,500].includes(v)?'$'+v:'';charts.cCpl.update();}
@@ -458,7 +489,7 @@ if(FT){
 
 /* ---------- LinkedIn Ads ---------- */
 if(FT){const la=X.liAds,ms=Object.keys(liaM).sort();
- $('lK').innerHTML=kpi('Activo desde','may 2026','primera campaña: jun 2026',COL.li)+kpi('Inversión total',usd(la.total.spend),f0(la.total.impr)+' impresiones',COL.li)+kpi('Clics',f0(la.total.clk),'CTR '+pct(la.total.clk/la.total.impr*100),COL.li)+kpi('Conversiones',f0(la.total.conv),'0 leads de formulario nativo · '+usd(la.total.cpConv)+' c/u','#c0392b');
+ {const t2=(l,v,sub)=>`<div class="r3t"><small>${l}</small><b class="num">${v}</b><span>${sub}</span></div>`;$('lK').outerHTML=`<div class="r3pans r3pans2"><div class="r3pan" style="--pc:${COL.li}"><div class="r3pan-h"><b>LinkedIn Ads</b><span>activo desde mayo 2026 · primera campaña junio 2026</span></div><div class="r3pan-g">${t2('Inversión',usd(la.total.spend),'2025: sin pauta en LinkedIn')+t2('Impresiones',f0(la.total.impr),'CPM '+usd(la.total.spend/la.total.impr*1000))+t2('Clics',f0(la.total.clk),'CTR '+pct(la.total.clk/la.total.impr*100))+t2('Costo por clic',usd(la.total.spend/la.total.clk),'referencia B2B $9.39')+t2('Conversiones',f0(la.total.conv),usd(la.total.cpConv)+' cada una')+t2('Leads de formulario nativo','0','nunca se activaron')}</div></div></div>`;}
  draw('cLi',barCfg(ms.map(mL),[bs('Inversión (USD)',ms.map(m=>liaM[m].spend),COL.li),bs('Clics al sitio',ms.map(m=>liaM[m].lp),COL.fb)],{}));
  const seg={};Object.values(E.liaSeg||{}).forEach(s=>(s.industry||[]).forEach(r=>{seg[r[0]]=seg[r[0]]||[0,0];seg[r[0]][0]+=r[1]||0;seg[r[0]][1]+=r[2]||0;}));
  const top=Object.entries(seg).sort((a,b)=>b[1][0]-a[1][0]).slice(0,7);
