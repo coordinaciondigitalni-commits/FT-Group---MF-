@@ -320,7 +320,7 @@ function renderOrg(){
  draw('cOrg',barCfg(labels,sets,{pct:isP,marks:{idx:sp,ds:per==='cmp'?1:0},tipX:tip}));
  if(per==='d'){$('oTbl').innerHTML='';}else{const ks=per==='cmp'?M26.filter(m=>m<=CUTM):per==='mon'?[selM]:keys;
   $('oTbl').innerHTML=`<table class="t r3ct"><thead><tr><th>Mes</th>${per==='cmp'||per==='both'?'<th class="n">2025</th>':''}<th class="n">${per==='2025'?'2025':'2026'}</th><th class="n">vs mes anterior</th><th class="n">vs mismo mes año anterior</th></tr></thead><tbody>${ks.filter(m=>per==='both'?m>='2026':true).map(m=>{const cur=val(net,met,m).v,pv=val(net,met,prevM(m)).v,ya=val(net,met,yAgo(m)).v;const ch=d=>d==null?'–':`<span class="${d>=0?'r3up':'r3dn'}">${d>=0?'▲ +':'▼ '}${isP?f1(d)+' pp':f1(d)+' %'}</span>`;const fv=v=>v==null?'n/d':isP?pct(v):f0(v);return `<tr><td>${mLL(m)}${m===CUTM?' *':''}</td>${per==='cmp'||per==='both'?`<td class="n">${fv(ya)}</td>`:''}<td class="n"><b>${fv(cur)}</b></td><td class="n">${ch(dlt(cur,pv))}</td><td class="n">${ch(dlt(cur,ya))}</td></tr>`;}).join('')}</tbody></table><p class="r3note">${CUTM} parcial (*). n/d: la plataforma no conserva el dato.</p>`.replace(CUTM+' parcial',mLL(CUTM)+' parcial');}
- $('oMarks').innerHTML=sp.map((i,k)=>`<li><b>${k+1} · ${labels[i]}:</b> ${per==='d'?dayReason(net,keys[i]):reason(net,met,keys[i])}.</li>`).join('')||'<li>Sin alzas atípicas en este periodo: el comportamiento es estable.</li>';
+ $('oMarks').innerHTML=sp.map((i,k)=>`<li><b>${k+1} · ${labels[i]}:</b> ${per==='d'?dayReason(net,keys[i]):reason(net,met,keys[i])}.</li>`).join('')||(per==='mon'?'':'<li>Sin alzas atípicas en este periodo: el comportamiento es estable.</li>');
  // hallazgo
  const nz=vals.map((v,i)=>[v,keys[i]]).filter(x=>x[0]!=null);
  let txt=[];
