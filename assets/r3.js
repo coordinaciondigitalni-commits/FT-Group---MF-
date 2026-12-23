@@ -304,7 +304,7 @@ if(!FT)(function(){
  const mr=(n,k,ms)=>sum(ms.map(m=>(MR[n][m]||{})[k]||0)),erp=a=>{const v=sum(a.map(x=>x.views||0));return v?sum(a.map(x=>x.int||0))/v*100:null;};
  const ssum=(a,k)=>sum(a.map(x=>x[k]||0));
  const ppd=(a,b)=>a==null||b==null?`<em class="r3d na">2025: sin dato</em>`:`<em class="r3d ${a>=b?'up':'dn'}">${a>=b?'▲ +':'▼ '}${f1(a-b)} pp vs 2025</em>`;
- const sec=(id,name,tag,color,tiles,note)=>add(id,name,'Por plataforma',sh(name,name+': '+tag.toLowerCase(),note)+`<div class="r3fw" style="--fc:${color}"><div class="kpis r3k3">${tiles}</div><div class="r3fwtag">${tag}</div></div>`);
+ const sec=(id,name,tag,color,tiles,note)=>add(id,name,'Por plataforma',sh(name,name+': '+(/B2B/.test(tag)?tag:tag.toLowerCase()),note)+`<div class="r3fw" style="--fc:${color}"><div class="kpis r3k3">${tiles}</div><div class="r3fwtag">${tag}</div></div>`);
  {const a=P26('IG'),b=P25('IG'),ra=mr('ig','reach',MS)/Math.max(1,MS.length);
   sec('pig','Instagram','Visibilidad + interés + intención',COL.ig,
    kpi('Alcance promedio mensual',f0(ra),'personas distintas por mes',COL.ig,vs25(null,null,0,'2025: medido como suma diaria'))+kpi('Engagement rate',pct(erp(a)),'interacciones ÷ vistas de cada post',COL.ig,ppd(erp(a),erp(b)))+kpi('Guardados + compartidos',f0(ssum(a,'sav')+ssum(a,'sh')),f0(ssum(a,'sav'))+' guardados · '+f0(ssum(a,'sh'))+' compartidos',COL.ig,vs25(ssum(a,'sav')+ssum(a,'sh'),ssum(b,'sav')+ssum(b,'sh')))
