@@ -87,15 +87,21 @@ function topPost(net,m){
   return p?`post más visto: «${esc((p.copy||'').length>55?(p.copy||'').slice(0,55).replace(/\s+\S*$/,'')+'…':(p.copy||''))}» (${p.fmt}, ${f0(p.views)} vistas${p.collab?', colaboración':''})`:'';
 }
 function reason(net,metric,m){
-  const parts=[];
-  if(net==='li'){const r=LIM[m]||{};if((r.is||0)>0)parts.push(`pauta LinkedIn activa (${f0(r.is)} impresiones patrocinadas${liaM[m]?`, ${usd(liaM[m].spend)}`:''})`);
-    const tp=topPost('li',m);if(tp)parts.push(tp);const n=LIP.filter(x=>x.d.slice(0,7)===m).length;if(n)parts.push(`${n} publicaciones en el mes`);}
-  else{const r=MR[net][m]||{};
-    if(FT&&(r.va||0)>0){const sp=metaSpend[m];parts.push(`pauta activa${sp?` (${usd(sp)} en Meta)`:''}: ${f0(r.va)} vistas vinieron de anuncios${['reach','fol','vis'].includes(metric)?', lo que también sube espectadores, visitas y seguidores':''}`);}
-    if(r.y===2025&&FT){const c=camps25.filter(c=>c.ini.slice(0,7)===m||c.fin.slice(0,7)===m);if(c.length)parts.push('campañas: '+c.map(x=>`${esc(x.n)} (${x.tipo.toLowerCase()})`).join('; '));}
-    const tp=topPost(net,m);if(tp)parts.push(tp);
-    if(!parts.length)parts.push(r.y===2025?(FT?'sin pauta registrada: ':'')+'alza por publicaciones del mes (Meta no conserva el detalle por post de 2025)':'alza por el conjunto de publicaciones del mes');}
-  return parts.join(' · ');
+  const parts=[],cut=s=>esc((s||'').length>55?(s||'').slice(0,55).replace(/\s+\S*$/,'')+'…':(s||''));
+  if(net==='li'){const r=LIM[m]||{},ps=LIP.filter(x=>x.d.slice(0,7)===m),p=ps.slice().sort((a,b)=>b.impr-a.impr)[0],tot=sum(ps.map(x=>x.impr)),avgN=LIP.length/Math.max(1,new Set(LIP.map(x=>x.d.slice(0,7))).size);
+    if(p)parts.push(`<b>Creatividad:</b> «${cut(p.copy)}» (${p.fmt}) sumó ${f0(p.impr)} impresiones${tot?', el '+f0(p.impr/tot*100)+' % del mes':''}`);
+    if((r.is||0)>0){const c=Object.values(D.liAds||{}).filter(x=>x.m===m).sort((a,b)=>b.spend-a.spend)[0];parts.push(`<b>Pauta:</b> ${liaM[m]?usd(liaM[m].spend)+' en LinkedIn Ads':'LinkedIn Ads activo'}${c?' (campaña '+esc(c.camp)+')':''}; los anuncios dan visibilidad a la página y suben también sus impresiones orgánicas`);}
+    if(ps.length)parts.push(`<b>Frecuencia:</b> ${ps.length} publicaciones, frente a ${f1(avgN)} en un mes promedio`);
+    return parts.join('<br>');}
+  const r=MR[net][m]||{},ps=postsOf(net,m),p=ps.slice().sort((a,b)=>b.views-a.views)[0],tot=sum(ps.map(x=>x.views||0));
+  const yr=+m.slice(0,4),allM=(yr===2025?M25:M26).filter(x=>x<=CUTM),avgN=sum(allM.map(x=>postsOf(net,x).length))/Math.max(1,allM.length);
+  if(p)parts.push(`<b>Creatividad:</b> «${cut(p.copy)}» (${p.fmt}${p.collab?', colaboración':''}) sumó ${f0(p.views)} vistas${tot?', el '+f0(p.views/tot*100)+' % de las vistas de los posts del mes':''}`);
+  if(FT&&(r.va||0)>0){const sp=metaSpend[m],c=((D.meta||{}).camps||[]).filter(x=>x.m===m).sort((a,b)=>b.spend-a.spend)[0];
+    parts.push(`<b>Pauta:</b> ${sp?usd(sp)+' en Meta':'anuncios activos'}${c?' (campaña principal '+esc(c.camp)+')':''}. Quien ve un anuncio entra a la página y ve también publicaciones orgánicas, por eso las vistas orgánicas suben en los meses con pauta`);}
+  if(yr===2025&&FT){const c=camps25.filter(c=>c.ini.slice(0,7)===m||c.fin.slice(0,7)===m);if(c.length)parts.push('<b>Pauta 2025:</b> '+c.map(x=>`${esc(x.n)} (${x.tipo.toLowerCase()})`).join('; '));}
+  if(ps.length)parts.push(`<b>Frecuencia:</b> ${ps.length} publicaciones, frente a ${f1(avgN)} en un mes promedio de ${yr}`);
+  if(!parts.length)parts.push(yr===2025?'Meta no conserva el detalle por publicación de 2025: el alza viene del conjunto de publicaciones del mes':'alza por el conjunto de publicaciones del mes');
+  return parts.join('<br>');
 }
 function spikes(vals){
   const nz=vals.filter(v=>v!=null&&v>0),md=med(nz);if(md==null||nz.length<3)return [];
@@ -333,8 +339,7 @@ if(!FT)(function(){
    <label>Periodo<select id="oPer"><optgroup label="Año completo"><option value="cmp">Año 2026 vs 2025 (mes a mes)</option><option value="2026">Año 2026</option><option value="2025">Año 2025</option></optgroup><optgroup label="Por mes">${M26.concat(M25).filter(m=>m<=CUTM).sort().reverse().map(m=>`<option value="m:${m}">${mLL(m).replace(/^./,c=>c.toUpperCase())}</option>`).join('')}</optgroup></select></label>
    <label id="oMonW" hidden>Mes<select id="oMon"></select></label>
   </div>
-  <div class="ch l"><canvas id="cOrg"></canvas></div><div class="tw r3mt" id="oTbl"></div>
-  <ol class="r3marks" id="oMarks"></ol>
+  <div class="r3cw"><div class="ch l"><canvas id="cOrg"></canvas></div><aside class="r3an"><h5>Por qué se movió</h5><ol class="r3marks" id="oMarks"></ol></aside></div><div class="tw r3mt" id="oTbl"></div>
   <div class="r3find" id="oFind"></div>
   <details class="r3det" id="oDet"><summary>Ver visualizaciones, espectadores e interacciones juntas</summary><div class="r3sm"><div><h5>Visualizaciones</h5><div class="ch s"><canvas id="cS1"></canvas></div></div><div><h5 id="cS2h">Espectadores</h5><div class="ch s"><canvas id="cS2"></canvas></div></div><div><h5>Interacciones</h5><div class="ch s"><canvas id="cS3"></canvas></div></div></div><p class="r3note" id="oDetN"></p></details>
  </div><div class="card r3mt"><h4>Desglose del orgánico</h4><p class="sub">Por red, mes o año, 2025 y 2026.</p><div id="oB"></div></div><div class="card r3mt"><h4>Desglose de LinkedIn orgánico</h4><p class="sub">Por mes o formato de publicación.</p><div id="liB"></div></div>`);
@@ -360,7 +365,7 @@ add('creativos','Creatividades orgánicas','Orgánico',sh('Orgánico','Creativid
 /* alertas: solo por notificación diaria, no en el informe */
 
 /* 7 · TikTok */
-if(FT)add('tiktok','TikTok','Orgánico',sh('TikTok','TikTok orgánico frente al benchmark','Primer video publicado el 16 de diciembre de 2026. El benchmark sirve para saber si el arranque es bueno o malo.')+`<div id="ttG"></div>`);
+if(FT)add('tiktok','TikTok','Orgánico',sh('TikTok','TikTok orgánico 2026 frente a 2025 y al benchmark','54 videos desde junio de 2025. Vistas, interacción y los videos que mejor funcionaron.')+`<div id="ttG"></div>`);
 
 /* 8 · Community Management */
 add('cm','Community Management','Orgánico',sh('Community Management','¿Quién responde a la comunidad?','Mensajes y comentarios de 2026 en Facebook e Instagram, con la evidencia tomada de Meta Business Suite.')+`<div id="cmG"></div>`);
@@ -480,7 +485,7 @@ function renderOrg(){
  draw('cOrg',barCfg(labels,sets,{pct:isP,marks:{idx:sp,ds:per==='cmp'?1:0},tipX:tip}));
  if(per==='d'){$('oTbl').innerHTML='';}else{const ks=per==='cmp'?M26.filter(m=>m<=CUTM):per==='mon'?[selM]:keys;
   $('oTbl').innerHTML=`<table class="t r3ct"><thead><tr><th>Mes</th>${per==='cmp'||per==='both'?'<th class="n">2025</th>':''}<th class="n">${per==='2025'?'2025':'2026'}</th><th class="n">vs mes anterior</th><th class="n">vs mismo mes año anterior</th></tr></thead><tbody>${ks.filter(m=>per==='both'?m>='2026':true).map(m=>{const cur=val(net,met,m).v,pv=val(net,met,prevM(m)).v,ya=val(net,met,yAgo(m)).v;const ch=d=>d==null?'–':`<span class="${d>=0?'r3up':'r3dn'}">${d>=0?'▲ +':'▼ '}${isP?f1(d)+' pp':f1(d)+' %'}</span>`;const fv=v=>v==null?'n/d':isP?pct(v):f0(v);return `<tr><td>${mLL(m)}${m===CUTM?' *':''}</td>${per==='cmp'||per==='both'?`<td class="n">${fv(ya)}</td>`:''}<td class="n"><b>${fv(cur)}</b></td><td class="n">${ch(dlt(cur,pv))}</td><td class="n">${ch(dlt(cur,ya))}</td></tr>`;}).join('')}</tbody></table><p class="r3legend"><b>*</b> ${mLL(CUTM).replace(/^./,c=>c.toUpperCase())} va del 1 al ${+CUT.slice(8,10)}: el mes todavía no termina, por eso su cifra es menor. <b>n/d</b> = la plataforma no entrega ese dato para ese mes.</p>`;}
- $('oMarks').innerHTML=sp.map((i,k)=>`<li><b>${k+1} · ${labels[i]}:</b> ${per==='d'?dayReason(net,keys[i]):reason(net,met,keys[i])}.</li>`).join('')||(per==='mon'?'':'<li>Sin alzas atípicas en este periodo: el comportamiento es estable.</li>');
+ $('oMarks').innerHTML=sp.map((i,k)=>`<li><b class="r3mk">${k+1} · ${labels[i]}</b>${per==='d'?dayReason(net,keys[i]):reason(net,met,keys[i])}.</li>`).join('')||(per==='mon'?'':'<li>Sin alzas atípicas en este periodo: el comportamiento es estable.</li>');
  // hallazgo
  const nz=vals.map((v,i)=>[v,keys[i]]).filter(x=>x[0]!=null);
  let txt=[];
@@ -536,7 +541,7 @@ fillMet();$('oMet').value='vo';renderOrg();
  $('erTbl').innerHTML=`<h4>ER 2026 por red frente a empresas B2B de servicios profesionales</h4><div class="tw"><table class="t"><thead><tr><th>Red</th><th class="n">ER orgánico</th><th class="n">Referencia</th><th>Lectura</th></tr></thead><tbody>
   ${['fb','ig','li'].map(n=>{const a=avg(n);return `<tr><td>${NETN[n]}</td><td class="n">${pct(a)}</td><td class="n">${bm[n]?pct(bm[n]):'–'}</td><td>${bm[n]?(a>=bm[n]?badge(1,'sobre la referencia'):badge(0,'bajo la referencia')):'Sin referencia comparable'}</td></tr>`;}).join('')}
   <tr><td>LinkedIn (oficial, con clics)</td><td class="n">${pct(liOff)}</td><td class="n">–</td><td>Incluye clics en imágenes y documentos</td></tr>
-  ${FT&&window.TT&&TT.videos&&TT.videos.length?`<tr><td>TikTok</td><td class="n">${pct(sum(TT.videos.map(v=>v.likes+v.shares+v.saves))/sum(TT.videos.map(v=>v.views))*100)}</td><td class="n">${pct(B2B.ttB2B)}</td><td>1 video: muestra insuficiente</td></tr>`:''}
+  ${FT&&window.TT&&TT.all&&TT.all.length?`<tr><td>TikTok</td><td class="n">${pct((a=>sum(a.map(v=>v.likes+v.com+v.shares+v.saves))/sum(a.map(v=>v.views))*100)(TT.all.filter(v=>v.d>='2026')))}</td><td class="n">${pct(B2B.ttB2B)}</td><td>${TT.all.filter(v=>v.d>='2026').length} videos de 2026</td></tr>`:''}
  </tbody></table></div><p class="r3note">Referencias B2B: Facebook 1.5 %, Instagram 3.7 % y LinkedIn 3.2 % para servicios profesionales (Hootsuite 2026); TikTok 2.4 % en videos de marcas B2B (Dash Hudson). En LinkedIn, los documentos PDF llegan a 7 % (Socialinsider 2026).</p>`;
  const a={fb:avg('fb'),ig:avg('ig'),li:avg('li')};const best=Object.entries(a).sort((x,y)=>(y[1]||0)-(x[1]||0))[0];
  $('erFind').innerHTML=`<div class="find"><h4>¿Funciona el ER? Por qué y para qué</h4><ul>
@@ -645,14 +650,6 @@ if($('alG'))(function(){
  $('alG').innerHTML=list.length?`<div class="tw"><table class="t"><thead><tr><th>Red</th><th>Publicación</th><th class="n">Días</th><th class="n">Vistas</th><th class="n">Mediana</th><th>Sugerencia</th></tr></thead><tbody>${list.sort((a,b)=>a.v/a.base-b.v/b.base).map(x=>`<tr><td>${NETN[x.net]}</td><td>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc((x.copy||'').slice(0,60))}</a>`:esc((x.copy||'').slice(0,60))}<br><small>${dL(x.d)} · ${esc(x.fmt)}</small></td><td class="n">${x.a}</td><td class="n">${f0(x.v)}</td><td class="n">${f0(x.base)}</td><td>${sug(x)}</td></tr>`).join('')}</tbody></table></div>`:`<p>${badge(1,'Sin alertas')} Ninguna publicación de los últimos 10 días está por debajo del 50 % de la mediana de su red y formato.</p>`;
  $('alG').insertAdjacentHTML('beforeend',`<p class="r3note">Corte ${dL(CUT)}. La notificación diaria revisa las mismas reglas con los datos del día y propone desactivar, modificar o impulsar.</p>`);
 })();
-
-/* ---------- TikTok ---------- */
-if(FT&&$('ttG')){const T=window.TT||{videos:[],global:[]},b=X.bench.tiktok;const v=T.videos||[];
- const views=sum(v.map(x=>x.views)),er=views?sum(v.map(x=>x.likes+x.shares+x.saves))/views*100:null,comp=v.length?sum(v.map(x=>x.complete))/v.length:null;
- $('ttG').innerHTML=`<div class="kpis">${kpi('Videos publicados',f0(v.length),'desde el 16 dic 2026',COL.tt)}${kpi('Vistas',f0(views),'acumuladas',COL.tt)}${kpi('ER por vistas',pct(er),'B2B: '+pct(B2B.ttB2B)+' · servicios profesionales '+pct(B2B.erTt),COL.tt)}${kpi('Vieron completo',pct(comp),'benchmark 45–60 % (videos de 15 s)',COL.tt)}</div>
- <div class="grid r3g2"><div class="card">${v.map(x=>`<a class="r3tt" href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${R}${esc(x.img)}" alt=""><div><b>${esc(x.copy)}</b><span>${dL(x.d)} · ${f0(x.views)} vistas · ${f0(x.likes)} me gusta · ${f0(x.fol)} seguidor</span><em>Ver video en TikTok ↗</em></div></a>`).join('')}</div>
- <div class="card"><h4>Benchmark TikTok B2B</h4><div class="tw"><table class="t"><tbody><tr><td>ER de videos de marcas B2B</td><td class="n">2.4 %</td></tr><tr><td>ER de servicios profesionales</td><td class="n">0.9 %</td></tr><tr><td>ER promedio de todas las marcas (referencia general)</td><td class="n">${pct(b.erViews)}</td></tr><tr><td>Vistas completas, videos de 15 s</td><td class="n">45–60 %</td></tr></tbody></table></div><p class="r3note">Fuentes: Dash Hudson (videos B2B), Hootsuite (servicios profesionales), Socialinsider y OwlClaw (2026).</p></div></div>
- <div class="find"><h4>Hallazgo y qué hacer</h4><ul><li><b>${er>=B2B.ttB2B?'Arranque sobre la referencia B2B':'Interacción bajo la referencia B2B'}:</b> el primer video tiene ${pct(er)} de ER (me gusta, compartidos y guardados ÷ vistas), ${er>=B2B.ttB2B?'por encima':'por debajo'} del ${pct(B2B.ttB2B)} de los videos B2B y del ${pct(B2B.erTt)} de servicios profesionales; el ${f1((T.traffic||[[0,0]])[0][1])} % de sus vistas vino de "Para ti": TikTok lo está mostrando a gente nueva.</li><li><b>El problema es la retención:</b> solo ${pct(comp)} lo vio completo, contra 45–60 % de referencia. El video debe ser más corto (15–25 s) y abrir con la pregunta del empresario en pantalla.</li><li><b>Qué hacer:</b> 3 videos por semana durante 8 semanas antes de evaluar; un solo video no permite concluir.</li></ul></div>`;}
 
 /* ---------- Community Management ---------- */
 (function(){const c=X.cm[B];const need=c.fb.rate<50;
@@ -763,12 +760,12 @@ if(FT){
  const chv=CH.map(c=>sum(gaM.map(m=>gsum(c[1],m,3)+gsum(c[1],m,4))));
  draw('cEc',{type:'doughnut',data:{labels:CH.map(c=>c[0]),datasets:[{data:chv,backgroundColor:CH.map(c=>c[2]),borderColor:'#fff',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'right',labels:{boxWidth:10,font:{size:11}}},tooltip:{callbacks:{label:c=>`${c.label}: ${f0(c.raw)} (${pct(c.raw/sum(chv)*100)})`}}}}});
  {const k26=M26.filter(m=>m<=CUTM),mo=(n,k)=>sum(k26.map(m=>(MR[n][m]||{})[k]||0)),li=k=>sum(k26.map(m=>(LIM[m]||{})[k]||0)),ld=keys=>sum(gaM.map(m=>gsum(keys,m,3)+gsum(keys,m,4)));
-  const T=window.TT||{videos:[]},tv=T.videos||[];
+  const T=window.TT||{all:[]},tv=(T.all||[]).filter(v=>v.d>='2026').map(v=>Object.assign({fol:0},v));
   const mS=sum(metaM.map(r=>r.spend)),lS=sum(Object.values(liaM).map(r=>r.spend)),mL_=ld(['pMETA','pFB','pIG']),lL=ld(['pLI']);
   const rows=[['Facebook orgánico',f0(mo('fb','vo'))+' vistas',f0(sum(k26.map(m=>postAgg('fb',m).int)))+' interacciones',f0(mo('fb','fol')),ld(['oFB']),null],
    ['Instagram orgánico',f0(mo('ig','vo'))+' vistas',f0(sum(k26.map(m=>postAgg('ig',m).int)))+' interacciones',f0(mo('ig','fol')),ld(['oIG']),null],
    ['LinkedIn orgánico',f0(li('io'))+' impresiones',f0(li('co'))+' clics',f0(li('folOrg')),ld(['oLI']),null],
-   ['TikTok',f0(sum(tv.map(v=>v.views)))+' vistas',f0(sum(tv.map(v=>v.likes+v.shares+v.saves)))+' interacciones',f0(sum(tv.map(v=>v.fol||0))),null,null],
+   ['TikTok',f0(sum(tv.map(v=>v.views)))+' vistas',f0(sum(tv.map(v=>v.likes+v.com+v.shares+v.saves)))+' interacciones',null,null,null],
    ['Meta Ads',f0(sum(metaM.map(r=>r.impr)))+' impresiones',f0(sum(metaM.map(r=>r.clk)))+' clics',null,mL_,mS],
    ['LinkedIn Ads',f0(sum(Object.values(liaM).map(r=>r.impr)))+' impresiones',f0(sum(Object.values(liaM).map(r=>r.clk)))+' clics',null,lL,lS],
    ['Búsqueda, directo y otros sitios',f0(sum(gaM.map(m=>gsum(['search','direct','ref','ai','oWA'],m,0))))+' sesiones','–',null,ld(['search','direct','ref','ai','oWA']),null]];
@@ -855,6 +852,73 @@ if(FT){
    {k:'m',label:'Mes',cols:[['Mes','t']].concat(cols),rows:pk=>msOf(pk).map(m=>{const a=['fb','ig','li'].map(n=>v(n,m)).filter(x=>x.has);const s=k=>sum(a.map(x=>x[k]||0));return [mLL(m),s('vo'),s('reach'),s('int'),s('vo')?s('int')/s('vo')*100:null,s('fol'),s('vis')];}),total:tt}],
   note:'Vistas orgánicas de Facebook e Instagram e impresiones orgánicas de LinkedIn. LinkedIn conserva solo 12 meses: en 2025 hay datos de Facebook e Instagram. El alcance no se suma: es el promedio mensual del periodo.'});}
 
+/* ---------- lectura junto a cada gráfico ---------- */
+function explain(id,idx,items,read,ds){const c=charts[id];if(c&&idx&&idx.length){c.options.plugins.marks={idx,ds:ds||0};c.update();}
+ const cv=$(id);if(!cv)return;const host=cv.closest('.ch');if(!host)return;let a=host.parentNode.querySelector('.r3an2[data-for="'+id+'"]');if(!a){a=document.createElement('div');a.className='r3an2';a.dataset.for=id;host.after(a);}
+ a.innerHTML=(read?`<p><b>Lectura:</b> ${read}</p>`:'')+(items&&items.length?`<ol>${items.map((t,k)=>`<li><b class="r3mk">${k+1}</b><span>${t}</span></li>`).join('')}</ol>`:'');}
+const topIdx=(vals,n)=>vals.map((v,i)=>[v||0,i]).sort((a,b)=>b[0]-a[0]).slice(0,n).filter(x=>x[0]>0).map(x=>x[1]).sort((a,b)=>a-b);
+const cName=s=>esc(String(s||'').replace(/^C\d_/,'').replace(/_2026$/,'').replace(/_/g,' '));
+const cObj=s=>/RCH/i.test(s)?'alcance':/CONV|CAPTACION/i.test(s)?'conversión':/TRAF/i.test(s)?'tráfico':'campaña';
+if(FT){
+ const camps=(D.meta||{}).camps||[],topC=(m,k)=>camps.filter(x=>x.m===m).sort((a,b)=>(b[k]||0)-(a[k]||0))[0];
+ const lpTop=m=>((E.ga.landing||{})[m]||[]).slice().sort((a,b)=>b[2]-a[2])[0];
+ const real=Object.keys(GG).filter(k=>k!=='test'),lr=gaM.map(m=>gsum(real,m,3)+gsum(real,m,4));
+ const leadWhy=m=>{const c=topC(m,'leads'),lp=lpTop(m),tst=gsum(['test'],m,3)+gsum(['test'],m,4);return `<b>${mLL(m)}: ${f0(lr[gaM.indexOf(m)])} leads.</b> ${c&&c.leads?`Pauta: la campaña ${cName(c.camp)} (${cObj(c.camp)}) generó ${f0(c.leads)} leads en Meta con ${usd(c.spend)}.`:'Sin leads atribuidos a una campaña de Meta.'}${lp&&lp[2]?` La página que más convirtió fue ${esc(lp[0])} (${f0(lp[2])} eventos clave).`:''}${tst?` Incluye ${f0(tst)} pruebas internas.`:''}`;};
+ {const ix=topIdx(lr,3);const sp=gaM.map(m=>((metaM.find(r=>r.m===m)||{}).spend||0)+((liaM[m]||{}).spend||0));const c0=lr[0]?sp[0]/lr[0]:null,cl=lr[gaM.length-2]?sp[gaM.length-2]/lr[gaM.length-2]:null;
+  explain('cEl',ix,ix.map(i=>leadWhy(gaM[i])),`los leads despegan en octubre, cuando la pauta cambia de campañas de alcance a campañas de conversión con el diagnóstico como oferta. El costo por lead real pasa de ${usd(c0)} en junio a ${usd(cl)} en noviembre.`);}
+ {const v=gaM.map(m=>gsum(Object.keys(GG),m,3)+gsum(Object.keys(GG),m,4)),ix=topIdx(v,3);explain('cNs',ix,ix.map(i=>leadWhy(gaM[i])),'cada barra es un mes de leads del sitio; los números explican los meses más altos.');}
+ {const tot=sum(metaM.map(r=>r.impr)),ix=topIdx(metaM.map(r=>r.impr),2);explain('cMr',ix,ix.map(i=>{const m=metaM[i].m,c=topC(m,'impr');return `<b>${mLL(m)}: ${f0(metaM[i].impr)} impresiones (${f0(metaM[i].impr/tot*100)} % del año).</b> ${c?`La campaña ${cName(c.camp)} (${cObj(c.camp)}) aportó ${f0(c.impr)}: las campañas de alcance compran impresiones baratas, no visitas.`:''}`;}),'más impresiones no es mejor resultado: desde octubre hay menos impresiones, pero las campañas de conversión llevan más gente al sitio y generan leads.');}
+ {const wk=d=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-((x.getDay()+6)%7));return x.toISOString().slice(0,10);};const W={};(DL.meta||[]).forEach(r=>{const k=wk(r[0]);W[k]=W[k]||[0,0,0];W[k][0]+=r[3];W[k][1]+=r[5];W[k][2]+=r[1];});const ks=Object.keys(W).sort(),ix=topIdx(ks.map(k=>W[k][0]),2);
+  explain('cMv',ix,ix.map(i=>{const k=ks[i],c=topC(k.slice(0,7),'lpv');return `<b>Semana del ${dL(k)}: ${f0(W[k][0])} visitas a la landing con ${usd(W[k][2])} invertidos.</b> ${c?`En ese mes la campaña que más visitas trajo fue ${cName(c.camp)} (${f0(c.lpv)} visitas).`:''}`;}),`las visitas siguen a la inversión semanal: cuando la pauta se pausa, las visitas caen casi a cero. Las conversaciones (${f0(sum(Object.values(W).map(x=>x[1])))}) son pocas frente a las visitas: el anuncio lleva al sitio, no al chat.`);}
+ {const c=charts.cMc;if(c){const l=c.data.labels,cpc=c.data.datasets[0].data,cpm=c.data.datasets[1].data;const iM=cpm.indexOf(Math.max(...cpm.filter(x=>x!=null))),iC=cpc.indexOf(Math.min(...cpc.filter(x=>x!=null)));explain('cMc',[],[],`la campaña ${esc(l[iM])} tiene el CPM más alto (${usd(cpm[iM])}): paga más por llegar a un público más específico. ${esc(l[iC])} tiene el clic más barato (${usd(cpc[iC])}). Un CPC bajo sirve solo si ese clic termina en lead.`);}}
+ {const ud=E.ga.usersDaily||[],ix=topIdx(ud.map(r=>r.u),3);const dm={};(DL.meta||[]).forEach(r=>dm[r[0]]=r);
+  explain('cGud',ix,ix.map(i=>{const d=ud[i].d,r=dm[d],c=topC(d.slice(0,7),'lpv');return `<b>${dL(d)}: ${f0(ud[i].u)} usuarios.</b> ${r?`Ese día Meta llevó ${f0(r[3])} visitas a la landing con ${usd(r[1])}.`:'Sin pauta de Meta registrada ese día.'}${c?` Campaña principal del mes: ${cName(c.camp)}.`:''}`;}),'los usuarios del sitio dependen de la pauta: los picos coinciden con días de alta inversión y las caídas, con pausas de campaña.');}
+ {const ch={};Object.values(GA.chan||{}).forEach(a=>a.forEach(r=>ch[r[0]]=(ch[r[0]]||0)+r[1]));const t=sum(Object.values(ch));explain('cGch',[],[],`Paid Social trae ${pct((ch['Paid Social']||0)/t*100)} de las sesiones. Búsqueda orgánica (${f0(ch['Organic Search']||0)}) y Directo (${f0(ch['Direct']||0)}) son pequeños, pero sus visitas interactúan más: son personas que ya buscan a FT.`);}
+ {const pv=gaM.map(m=>((E.ga.events[m]||[]).find(r=>r[0]==='page_view')||[0,0])[1]),i=pv.indexOf(Math.max(...pv));explain('cGpv',[i],[`<b>${mLL(gaM[i])}: ${f0(pv[i])} vistas de página.</b> Es el mes con más sesiones de pauta (${f0((GA.chan[gaM[i]]||[]).find(r=>r[0]==='Paid Social')?.[1]||0)} desde Paid Social).`],'las vistas de página suben y bajan con la pauta, no con el contenido del sitio.');}
+ {const e=gaM.map(m=>GA.engUser[m]),hi=e.indexOf(Math.max(...e)),lo=e.indexOf(Math.min(...e));explain('cEng',[],[],`${mLL(gaM[hi])} tuvo el mayor tiempo por usuario (${e[hi]} s) y ${mLL(gaM[lo])} el menor (${e[lo]} s). Con tráfico de anuncios el tiempo es corto: la gente ve la oferta y decide rápido; por eso la landing debe mostrar el diagnóstico arriba, sin desplazarse.`);}
+ {const ms=Object.keys(liaM).sort(),li=Object.values(D.liAds||{}),topL=m=>li.filter(x=>x.m===m).sort((a,b)=>b.spend-a.spend)[0];
+  const ix=topIdx(ms.map(m=>liaM[m].impr),1);explain('cLr',ix,ix.map(i=>{const m=ms[i],c=topL(m);return `<b>${mLL(m)}: ${f0(liaM[m].impr)} impresiones.</b> ${c?`La campaña ${esc(c.camp)} (${esc(c.obj)}) invirtió más ese mes; las campañas de reconocimiento muestran mucho el anuncio pero traen pocos clics.`:''}`;}),'las impresiones bajan después de junio porque las campañas pasan de reconocimiento a visitas al sitio: menos impresiones, más clics.');
+  const ix2=topIdx(ms.map(m=>liaM[m].lp),1);explain('cLl',ix2,ix2.map(i=>{const m=ms[i],c=topL(m);return `<b>${mLL(m)}: ${f0(liaM[m].lp)} visitas.</b> ${c?`Campaña con más inversión: ${esc(c.camp)}, anuncio ${esc(c.ad)}.`:''}`;}),'LinkedIn sí lleva visitas al sitio, pero casi ninguna termina en formulario: el usuario de LinkedIn prefiere no salir de la plataforma.');
+  explain('cLc',[],[],`el CPC de LinkedIn ronda ${usd(sum(ms.map(m=>liaM[m].spend))/sum(ms.map(m=>liaM[m].clk)))}, muy por debajo de la referencia B2B de $9.39: el clic es barato; lo caro es convertirlo, porque se envía a una página externa.`);}
+}
+if(!FT){const MS=M26.filter(m=>m<=CUTM),c=charts.cNs;if(c){const ig=c.data.datasets[1].data,ix=topIdx(ig,2);
+ explain('cNs',ix,ix.map(i=>{const m=MS[i],p=postsOf('ig',m).filter(x=>x.views>=50).sort((a,b)=>(b.int/Math.max(1,b.views))-(a.int/Math.max(1,a.views)))[0];return `<b>${mLL(m)} en Instagram: ${pct(ig[i])}.</b> ${p?`La pieza que más respuesta tuvo fue «${esc((p.copy||'').replace(/…$/,''))}…» (${p.fmt}, ${f0(p.int)} interacciones en ${f0(p.views)} vistas).`:''}`;},),'Instagram tiene el ER más alto todo el año y Facebook el más bajo; LinkedIn se mantiene estable. Los números marcan los meses en que Instagram despega y la pieza que lo explica.',1);}}
+
+/* ---------- TikTok ---------- */
+if(FT&&$('ttG')){const T=window.TT||{all:[]},A=T.all||[],b=X.bench.tiktok||{};
+ const yr=y=>A.filter(v=>v.d.startsWith(y)),it=v=>v.likes+v.com+v.shares+v.saves,erv=a=>{const s=sum(a.map(v=>v.views));return s?sum(a.map(it))/s*100:null;};
+ const a6=yr('2026'),a5=yr('2025'),V6=sum(a6.map(v=>v.views)),V5=sum(a5.map(v=>v.views)),e6=erv(a6),e5=erv(a5),ss6=sum(a6.map(v=>v.shares+v.saves)),ss5=sum(a5.map(v=>v.shares+v.saves));
+ const pp=(a,b_)=>`<em class="r3d ${a>=b_?'up':'dn'}">${a>=b_?'▲ +':'▼ '}${f1(a-b_)} pp vs 2025</em>`;
+ const ms=[...Array(12)].map((_,i)=>String(i+1).padStart(2,'0')),vm=(y,m)=>sum(A.filter(v=>v.d.slice(0,7)===y+'-'+m).map(v=>v.views)),nm=(y,m)=>A.filter(v=>v.d.slice(0,7)===y+'-'+m).length;
+ const dv=T.videos&&T.videos[0];
+ $('ttG').innerHTML=`<div class="kpis r3k3">${kpi('Videos publicados',f0(a6.length),'2025: '+f0(a5.length)+' videos (jun – oct)',COL.tt,vs25(a6.length,a5.length))+kpi('Vistas',f0(V6),'2025: '+f0(V5),COL.tt,vs25(V6,V5))+kpi('Vistas promedio por video',f0(V6/a6.length),'2025: '+f0(V5/a5.length),COL.tt,vs25(V6/a6.length,V5/a5.length))+kpi('ER por vistas',pct(e6),'me gusta, comentarios, compartidos y guardados ÷ vistas · B2B 2.4 %',COL.tt,pp(e6,e5))+kpi('Compartidos + guardados',f0(ss6),'2025: '+f0(ss5),COL.tt,vs25(ss6,ss5))+kpi('Seguidores',f0(T.followers),f0(T.likesTotal)+' me gusta en el perfil',COL.tt)}</div>
+ <div class="grid r3g2 r3mt"><div class="card"><h4>Vistas de TikTok por mes: 2026 vs 2025</h4><p class="sub">Suma de las vistas de los videos publicados cada mes.</p><div class="ch"><canvas id="cTt"></canvas></div></div>
+ <div class="card"><h4>Benchmark: ER por vistas</h4><p class="sub">FT Group frente a referencias de TikTok para marcas B2B y servicios profesionales.</p><div class="ch"><canvas id="cTb"></canvas></div></div></div>
+ <div class="card r3mt"><div class="chips" id="ttF"></div><p class="r3cnt" id="ttC"></p><div class="gal r3gal" id="ttV"></div><div class="r3more" id="ttM"></div></div>
+ <div class="r3find" id="ttFind"></div>`;
+ const v26=ms.map(m=>vm('2026',m)),v25=ms.map(m=>vm('2025',m));
+ draw('cTt',barCfg(MESL.map(x=>x.slice(0,3)),[bs('2025',v25,'#c9d2df'),bs('2026',v26,COL.tt)],{}));
+ const ix=topIdx(v26,3);explain('cTt',ix,ix.map(i=>{const m='2026-'+ms[i],top=A.filter(v=>v.d.slice(0,7)===m).sort((a,b_)=>b_.views-a.views)[0];return `<b>${mLL(m)}: ${f0(v26[i])} vistas en ${nm('2026',ms[i])} videos.</b> Creatividad: «${esc(top.copy.slice(0,70).replace(/\s+\S*$/,''))}…» sumó ${f0(top.views)} vistas (${f0(top.views/v26[i]*100)} % del mes)${/Leyser|William|Univetsa|Concreto|Distelsa|testimon/i.test(top.copy)?'; es un testimonio de cliente':''}${top.dur?', '+top.dur+' s de duración':''}.`;},1),`TikTok depende de pocos videos que despegan: cada mes alto lo explica un solo video. No hubo publicaciones de noviembre 2025 a marzo 2026 ni en noviembre 2026; la cuenta crece cuando publica con constancia.`,1);
+ const rows=[['FT Group 2026',e6,COL.tt],['FT Group 2025',e5,'#9aa7ba'],['Promedio de marcas (general)',b.erViews||4.2,'#c9d2df'],['Videos de marcas B2B',2.4,'#2a86de'],['Servicios profesionales',0.9,'#73b4ec']];
+ {const c=barCfg(rows.map(r=>r[0]),[bs('ER por vistas',rows.map(r=>+r[1].toFixed(2)),rows.map(r=>r[2]))],{pct:true});c.options.indexAxis='y';c.options.plugins.legend={display:false};c.options.scales={x:{beginAtZero:true,grid:{color:COL.grid},border:{display:false},ticks:{callback:v=>v+' %'}},y:{grid:{display:false}}};draw('cTb',c);}
+ explain('cTb',[],[],`FT tiene ${pct(e6)} de ER en 2026: ${e6>=2.4?'por encima':'por debajo'} de los videos B2B (2.4 %) y ${f1(e6/0.9)} veces el promedio de servicios profesionales (0.9 %). Bajó frente a 2025 (${pct(e5)}) porque hay más videos y más vistas de gente que no sigue la cuenta. ${dv?`Retención: el video del 16 de diciembre se vio completo en ${pct(dv.complete)} de las vistas, frente a 45 %–60 % de referencia en videos de 15 s.`:''}`);
+ /* galería */
+ let fY='2026',lim=10;const chip=(v,t,on)=>`<button data-v="${v}" class="${on?'on':''}">${t}</button>`;
+ $('ttF').innerHTML=chip('2026','2026',1)+chip('2025','2025')+chip('all','2025 – 2026');
+ const render=()=>{const s=A.filter(v=>fY==='all'||v.d.startsWith(fY)).map(v=>Object.assign({er:v.views?it(v)/v.views*100:0},v));const mv=med(s.map(v=>v.views))||1,me=med(s.map(v=>v.er))||.01;s.forEach(v=>v.sc=Math.sqrt(v.views/mv*Math.max(v.er,.01)/me));s.sort((a,b_)=>b_.sc-a.sc);const show=s.slice(0,lim);
+  $('ttC').innerHTML=`Los <b>${f0(show.length)}</b> mejores de <b>${f0(s.length)}</b> videos, por vistas y ER frente a la mediana del periodo.`;
+  $('ttV').innerHTML=show.map((v,i)=>`<article class="ad"><div class="im"><img src="${R}${esc(v.img)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${LOGO}';this.style.padding='30%'"><div class="tag"><span class="pill r">#${i+1} · TikTok</span></div></div><div class="bd"><div class="nm">${esc(v.copy.length>80?v.copy.slice(0,80).replace(/\s+\S*$/,'')+'…':v.copy)}</div><div class="ms">${dL(v.d)} ${v.d.slice(0,4)} · ${v.dur} s</div><div class="mt">${[['Vistas',f0(v.views)],['Me gusta',f0(v.likes)],['Comentarios',f0(v.com)],['Compartidos',f0(v.shares)],['Guardados',f0(v.saves)],['ER',pct(v.er)]].map(([l,x])=>`<div><small>${l}</small><b>${x}</b></div>`).join('')}</div><a class="lnk" href="${esc(v.url)}" target="_blank" rel="noopener">Ver video ↗</a></div></article>`).join('');
+  $('ttM').innerHTML=s.length>10?(lim<s.length?`<button data-m="more">Ver 10 más</button><button data-m="all">Ver todos (${f0(s.length)})</button>`:'')+(lim>10?`<button data-m="less">Ver solo los 10 mejores</button>`:''):'';};
+ $('ttF').onclick=e=>{const x=e.target.closest('button');if(!x)return;fY=x.dataset.v;[...$('ttF').querySelectorAll('button')].forEach(y=>y.classList.toggle('on',y===x));lim=10;render();};
+ $('ttM').onclick=e=>{const x=e.target.closest('button');if(!x)return;lim=x.dataset.m==='more'?lim+10:x.dataset.m==='all'?1e6:10;render();};render();
+ const tst=a6.filter(v=>/Leyser|William|Univetsa|Concreto|Distelsa|testimon/i.test(v.copy)),erT=erv(tst),short=a6.filter(v=>v.dur<45),long=a6.filter(v=>v.dur>=60),av=a=>a.length?sum(a.map(v=>v.views))/a.length:0;
+ $('ttFind').innerHTML=`<div class="find"><h4>Hallazgos de TikTok: por qué y para qué</h4><ul>
+  <li><b>2026 creció en alcance:</b> ${f0(a6.length)} videos y ${f0(V6)} vistas, ${pct((V6/V5-1)*100)} más que 2025. El video más visto, sobre EOS (${f0(Math.max(...a6.map(v=>v.views)))} vistas), concentra ${pct(Math.max(...a6.map(v=>v.views))/V6*100)} de las vistas del año.</li>
+  <li><b>Los testimonios funcionan:</b> ${f0(tst.length)} videos con clientes (Leyser, William, Univetsa) promedian ${f0(av(tst))} vistas y ${pct(erT)} de ER, frente a ${f0(V6/a6.length)} vistas del promedio.</li>
+  <li><b>Duración:</b> los videos de 60 s o más promedian ${f0(av(long))} vistas y los de menos de 45 s, ${f0(av(short))}. La retención medida (${dv?pct(dv.complete):'–'} de vistas completas) indica que el gancho de los primeros segundos debe ser más fuerte.</li>
+  <li><b>Qué hacer:</b> publicar sin pausas largas (hubo meses sin videos), un testimonio de cliente al mes y abrir cada video con la pregunta del empresario en pantalla.</li></ul></div>`;
+}
+
 /* ---------- Recomendaciones ---------- */
 (function(){
  const HR=(X.hours||{})[B]||{};const av=(o,k)=>o&&o[k]&&o[k][0]?o[k][1]/o[k][0]:null;
@@ -875,7 +939,8 @@ if(FT){
   const h=hb('fb');if(h.best&&h.most&&h.best!==h.most)rows.push(['Publicar en la mañana, no al final de la tarde',f0(h.mn)+' de '+f0(h.n)+' posts de Facebook se publicaron entre las '+h.most+' h y lograron '+f0(h.mv)+' vistas en promedio. Los publicados entre las '+h.best+' h lograron '+f0(h.bv)+' ('+f1(h.bv/Math.max(1,h.mv))+' veces más).','Más alcance orgánico sin producir una sola pieza adicional.','Mover el 60 % de la parrilla a '+h.best+' h; vistas por post +30 % en 8 semanas.']);
   const r=fmtAvg('ig','Reel'),im=fmtAvg('ig','Imagen');
   rows.push(['Más video con rostro: el fundador y los clientes','En Instagram un Reel logra '+f0(r.v)+' vistas por post contra '+f0(im.v)+' de una imagen ('+f1(r.v/Math.max(1,im.v))+' veces). Los anuncios con el fundador y los testimonios están entre los que generan leads.','Autoridad de marca y piezas que sirven también para pauta, LinkedIn y TikTok.','2 testimonios de clientes EOS y 1 videopodcast corto al mes; ER ≥ 3 %.']);
-  rows.push(['TikTok con cadencia fija antes de juzgarlo','La cuenta publicó su primer video el 16 de diciembre: un solo video no alcanza para decidir si la red trae empresarios.','Saber en 8 semanas si TikTok atrae a dueños jóvenes al diagnóstico o si conviene invertir ese tiempo en Reels.','3 videos por semana durante 8 semanas; vistas completas ≥ 25 % y visitas al diagnóstico desde TikTok.']);
+  {const A=(window.TT||{}).all||[],a6=A.filter(v=>v.d>='2026'),tst=a6.filter(v=>/Leyser|William|Univetsa|Concreto|Distelsa|testimon/i.test(v.copy)),av=a=>a.length?sum(a.map(v=>v.views))/a.length:0;
+  rows.push(['TikTok: constancia y testimonios','En 2026 la cuenta publicó '+f0(a6.length)+' videos con '+f0(sum(a6.map(v=>v.views)))+' vistas, pero tuvo meses sin publicar. Los '+f0(tst.length)+' testimonios de clientes promedian '+f0(av(tst))+' vistas, frente a '+f0(av(a6))+' del promedio.','Un canal de alcance barato para llegar a dueños de empresa jóvenes, con piezas que también sirven para Reels y pauta.','1 video por semana sin pausas y 1 testimonio de cliente al mes; vistas promedio ≥ 2,500 por video.']);}
  } else {
   const liC=sum(M26.map(m=>(LIM[m]||{}).co||0)),mInt=sum(M26.map(m=>((MR.fb[m]||{}).int||0)+((MR.ig[m]||{}).int||0))),doc=liF('Documento'),img=liF('Imagen');
   const top=LIP.slice().sort((a,b)=>b.clk-a.clk)[0];
