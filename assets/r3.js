@@ -193,7 +193,7 @@ function spark(vals,color){const v=vals.map(x=>x==null?0:+x),mx=Math.max(...v,1)
 })();
 
 /* 3 · ER */
-add('er','ER: qué mide y si funciona','Orgánico',sh('Orgánico','La tasa de interacción (ER) separada por red','El ER responde una sola pregunta: de cada 100 personas que vieron un post, ¿cuántas reaccionaron? Se calcula por publicación orgánica para no mezclarlo con anuncios.')+
+add('er','ER: qué mide y si funciona','Orgánico',sh('Orgánico','La tasa de interacción (ER) separada por red','El ER responde una sola pregunta: de cada 100 personas que vieron un post, ¿cuántas reaccionaron? '+(FT?'Se calcula por publicación orgánica para no mezclarlo con anuncios.':'Se calcula por publicación orgánica.'))+
  `<div class="grid r3g2"><div class="card"><h4>ER mensual por red (publicaciones orgánicas 2026)</h4><p class="sub">Facebook e Instagram: interacciones ÷ visualizaciones del post. LinkedIn: reacciones + comentarios + reposts ÷ impresiones (sin clics).</p><div class="ch"><canvas id="cEr"></canvas></div></div><div class="card" id="erTbl"></div></div><div class="r3find" id="erFind"></div>`);
 
 /* 4 · Formatos */
@@ -230,7 +230,7 @@ if(FT)add('web','Sitio web (GA4)','Sitio web',sh('GA4','Sitio web: eventos clave
  <div class="card r3mt"><h4>Detalle mensual del sitio</h4><div class="tw" id="gT"></div></div><div class="r3find" id="gFind"></div>`);
 
 /* 11 · Histórico */
-add('historico','Histórico 2025 vs 2026','Histórico',sh(null,'Histórico: 2025 frente a 2026','Totales anuales por red, orgánico y pauta. 2025 viene directo de Meta Business Suite y Ads Manager.')+`<div class="card" id="hT"></div><div class="r3find" id="hFind"></div>`);
+add('historico','Histórico 2025 vs 2026','Histórico',sh(null,'Histórico: 2025 frente a 2026',(FT?'Totales anuales por red, orgánico y pauta. ':'Totales anuales por red. ')+(FT?'2025 viene directo de Meta Business Suite y Ads Manager.':'2025 viene directo de Meta Business Suite.'))+`<div class="card" id="hT"></div><div class="r3find" id="hFind"></div>`);
 
 /* 12 · Recomendaciones */
 add('reco','Recomendaciones','Plan',sh(null,'Recomendaciones','Las prioridades del próximo periodo en una sola lista. El detalle y el dato de cada una están en el hallazgo de su sección.')+`<div class="r3reco" id="rG"></div>`);
@@ -381,7 +381,7 @@ fillMet();$('oMet').value='vo';renderOrg();
   <li><b>Sí funciona, medido por publicación.</b> ${FT?'El ER mensual de página mezcla interacciones de anuncios con vistas orgánicas y llega a valores imposibles (más de 100 %). Por eso aquí se calcula por post orgánico.':'Se calcula con las interacciones y vistas de cada post, que es la forma comparable entre redes.'}</li>
   <li><b>${NETN[best[0]]} tiene el ER más alto (${pct(best[1])}):</b> es la red donde el contenido genera más respuesta por cada persona que lo ve.</li>
   <li><b>ER alto no es crecimiento:</b> un post con 6 % de ER y 150 vistas aporta menos que uno con 2 % y 3,000 vistas. El ER dice qué contenido repetir; las vistas dicen cuánto se distribuyó.</li>
-  <li><b>Para qué usarlo:</b> elegir cada mes los 2 posts con mejor ER y convertirlos en anuncio o en Reel; dejar de producir los formatos que quedan bajo la referencia dos meses seguidos.</li></ul></div>`;
+  <li><b>Para qué usarlo:</b> elegir cada mes los 2 posts con mejor ER y ${FT?'convertirlos en anuncio o en Reel':'repetir su tema y formato'}; dejar de producir los formatos que quedan bajo la referencia dos meses seguidos.</li></ul></div>`;
 })();
 
 /* ---------- Formatos ---------- */
@@ -587,7 +587,7 @@ $('nG').innerHTML=`<ul class="r3ul">
  ${FT?`<li><b>GA4:</b> formularios = evento clave generate_lead; WhatsApp = evento clave whatsapp_click. Se excluyen sesiones de tagassistant.google.com, vercel.com y sin fuente con leads (pruebas). Tiempo medio = tiempo de interacción por usuario activo.</li>
  <li><b>CPL:</b> Meta = inversión ÷ leads del píxel. Real = inversión ÷ formularios GA4 atribuidos a Meta (fuente meta, fb o ig con medio pagado).</li>
  <li><b>Benchmark CPL:</b> mediana mensual de Superads para Guatemala, Costa Rica, Panamá y El Salvador (todas las industrias) y mediana global; referencias B2B de Metadata 2026.</li>`:''}
- <li><b>2025:</b> Meta Business Suite y Ads Manager (consultados el 22/12/2026). LinkedIn solo conserva 12 meses de analítica.</li>
+ <li><b>2025:</b> Meta Business Suite${FT?' y Ads Manager':''} (consultados el 22/12/2026). LinkedIn solo conserva 12 meses de analítica.</li>
  <li><b>Community Management:</b> Meta Business Suite › Insights › Mensajes, 1 ene – 21 dic 2026.</li>
  <li><b>Ciudades:</b> se retiraron por no aportar decisiones en este informe.</li></ul>`;
 
