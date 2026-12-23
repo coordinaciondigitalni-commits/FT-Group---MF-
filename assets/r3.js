@@ -346,7 +346,7 @@ if(!FT)(function(){
  {const a=P26('IG'),b=P25('IG'),ra=mr('ig','reach',MS)/Math.max(1,MS.length);
   sec('pig','Instagram','Visibilidad + interés + intención',COL.ig,
    kpi('Espectadores promedio por mes',f0(ra),'personas distintas por mes · 2025: '+f0(R25('ig')),COL.ig,vs25(ra,R25('ig')))+kpi('Engagement rate',pct(erp(a)),'interacciones ÷ vistas de cada post',COL.ig,ppd(erp(a),erp(b)))+kpi('Guardados + compartidos',f0(ssum(a,'sav')+ssum(a,'sh')),f0(ssum(a,'sav'))+' guardados · '+f0(ssum(a,'sh'))+' compartidos',COL.ig,vs25(ssum(a,'sav')+ssum(a,'sh'),ssum(b,'sav')+ssum(b,'sh')))
-   +kpi('Visualizaciones orgánicas',f0(mr('ig','vo',MS)),'vistas orgánicas · 2025 desde agosto',COL.ig,vs25(mr('ig','vo',MS),mr('ig','vo',M25)))+kpi('Visitas al perfil',f0(mr('ig','vis',MS)),'2025: '+f0(mr('ig','vis',M25)),COL.ig,vs25(mr('ig','vis',MS),mr('ig','vis',M25)))+kpi('Crecimiento',f0(mr('ig','fol',MS)),'seguidores nuevos',COL.ig,vs25(mr('ig','fol',MS),mr('ig','fol',M25))),
+   +kpi('Visualizaciones orgánicas',f0(mr('ig','vo',MS)),'vistas orgánicas · 2025 desde agosto',COL.ig,vs25(mr('ig','vo',MS),mr('ig','vo',M25)))+kpi('Visitas al perfil',f0(mr('ig','vis',MS)),'2025: '+f0(mr('ig','vis',M25)),COL.ig,vs25(mr('ig','vis',MS),mr('ig','vis',M25)))+kpi('Crecimiento',f0(mr('ig','fol',MS)),'seguidores nuevos · sin comparativo: Meta solo guarda seguidores de Instagram desde el 19 dic 2025',COL.ig),
    'Instagram mide si el contenido se ve, interesa y lleva al perfil. Datos orgánicos 2026 frente a 2025.');}
  {const a=P26('FB'),b=P25('FB'),ra=mr('fb','reach',MS)/Math.max(1,MS.length);
   sec('pfb','Facebook','Distribución + interacción','#1b3762',
