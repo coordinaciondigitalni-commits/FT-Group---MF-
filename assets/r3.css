@@ -260,3 +260,4 @@ tr.r3tot td{border-top:2px solid #101d30;background:#f5f7fa}
 .r3stg{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:#fff1e4;color:#c25e14;font-size:10.5px;font-weight:800;letter-spacing:.03em}
 @media(max-width:640px){.r3cplb .r3cb{grid-template-columns:1fr 70px}.r3cplb .r3cb>div{grid-column:1/-1;order:3}}
 .r3cbt,.r3nxc p{hyphens:manual;-webkit-hyphens:manual}
+.r3nx .r3eosc{grid-column:1/-1}
